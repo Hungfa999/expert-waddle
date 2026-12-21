@@ -3,625 +3,957 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L'ESSENCE | Công Ty Cổ Phần Hùng FA — Nước Hoa Thiên Nhiên Chính Hãng</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
+<title>L'ESSENCE | Công Ty Cổ Phần Hùng FA — Nước Hoa Thiên Nhiên Cho Thế Hệ Trẻ</title>
 <style>
+  :root {
+    --forest: #142419;
+    --forest-mid: #1F3827;
+    --gold: #D4AF37;
+    --gold-bright: #E8C552;
+    --cream: #FAF8F3;
+    --sand: #EFECE3;
+    --ink: #181A18;
+    --muted: #5C625E;
+    --border: #E2DDD2;
+  }
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  html{scroll-behavior:smooth}
-  body{background:#F7F5F0;color:#1A1A1A;line-height:1.6}
-  
-  /* Topbar & Header */
-  .topbar{background:#0D0D0D;color:#D4AF37;text-align:center;font-size:12px;padding:7px 12px;letter-spacing:.5px;font-weight:500}
-  header{background:#141414;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:60;box-shadow:0 4px 16px rgba(0,0,0,.2)}
-  .brand-wrap{display:flex;flex-direction:column}
-  .logo{color:#D4AF37;font-size:22px;font-weight:800;letter-spacing:2px;line-height:1.1}
-  .sub-logo{color:#A8A49C;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
-  nav{display:flex;gap:20px;align-items:center}
-  nav a{color:#EAE6DF;text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
-  nav a:hover{color:#D4AF37}
-  .header-actions{display:flex;gap:10px;align-items:center}
-  .btn-outline{background:transparent;color:#EAE6DF;border:1px solid #444;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}
-  .btn-outline:hover{border-color:#D4AF37;color:#D4AF37}
-  .btn-gold{background:#D4AF37;color:#141414;border:none;padding:9px 18px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;transition:opacity .2s}
-  .btn-gold:hover{opacity:.9}
+  body{background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
 
-  /* Hero Banner */
-  .hero{background:linear-gradient(135deg,#141414 0%,#1E2A1B 100%);color:#fff;text-align:center;padding:64px 20px;border-bottom:3px solid #D4AF37}
-  .hero-badge{display:inline-block;background:rgba(212,175,55,.15);border:1px solid #D4AF37;color:#D4AF37;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:14px;letter-spacing:1px}
-  .hero h1{color:#fff;font-size:34px;max-width:720px;margin:0 auto 12px;line-height:1.25}
-  .hero h1 span{color:#D4AF37}
-  .hero p{max-width:600px;margin:0 auto 24px;color:#D6D2C9;font-size:15px}
-  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  /* Marquee Topbar */
+  .marquee-bar{background:#0B140E;color:#E8DFC5;font-size:12px;padding:8px 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(212,175,55,.3)}
+  .marquee-track{display:inline-block;animation:marquee 28s linear infinite}
+  .marquee-track span{margin:0 36px}
+  .marquee-track b{color:var(--gold)}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-  /* Trust Strip */
-  .trust-bar{background:#fff;border-bottom:1px solid #E6E0D4;padding:18px 20px}
-  .trust-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-  .trust-item{display:flex;align-items:center;gap:12px;font-size:13px}
-  .trust-icon{font-size:22px;background:#F7F5F0;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0}
+  /* Header & Dropdown Menu */
+  header{background:var(--forest);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:85;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .brand-area{display:flex;align-items:center;gap:12px}
+  .mobile-toggle{display:none;background:none;border:1px solid rgba(212,175,55,.4);color:var(--gold);font-size:20px;padding:4px 10px;border-radius:8px;cursor:pointer}
+  .brand{cursor:pointer}
+  .logo{color:var(--gold);font-size:23px;font-weight:800;letter-spacing:3px;font-family:Georgia,serif;line-height:1.1}
+  .sub-logo{color:#B8C2BA;font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
 
-  /* Main Container */
-  .wrap{max-width:1140px;margin:0 auto;padding:36px 20px}
-  .sec-head{text-align:center;margin-bottom:28px}
-  .sec-head h2{font-size:26px;color:#141414;margin-bottom:6px}
-  .sec-head p{color:#666;font-size:14px}
+  .nav-menu{display:flex;gap:4px;align-items:center}
+  .nav-item{position:relative}
+  .nav-btn{background:transparent;border:none;color:#E4E8E5;font-size:13.5px;font-weight:500;padding:9px 13px;border-radius:8px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:4px}
+  .nav-btn:hover,.nav-btn.active{color:var(--gold);background:rgba(212,175,55,.12)}
+  .nav-btn.active{font-weight:700}
 
-  /* Filter & Sort Bar */
-  .toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
-  .search{flex:1;min-width:250px;padding:12px 16px;border:1px solid #DDD6C8;border-radius:10px;font-size:14px;background:#fff}
-  .sort-sel{padding:12px 14px;border:1px solid #DDD6C8;border-radius:10px;font-size:14px;background:#fff;cursor:pointer}
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-  .tab{padding:8px 16px;border-radius:99px;border:1px solid #141414;background:transparent;font-size:13px;font-weight:600;cursor:pointer}
-  .tab.active{background:#141414;color:#D4AF37}
+  /* Dropdown Menu */
+  .dropdown{position:absolute;top:100%;left:0;background:#1A2E20;border:1px solid rgba(212,175,55,.3);border-radius:12px;min-width:220px;padding:8px;display:none;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:95}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:flex}
+  .drop-link{background:none;border:none;color:#E4E8E5;text-align:left;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s}
+  .drop-link:hover{background:rgba(212,175,55,.18);color:var(--gold)}
 
-  /* Product Grid */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:22px}
-  .card{background:#fff;border:1px solid #E6E0D4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,.04);transition:transform .2s}
-  .card:hover{transform:translateY(-3px)}
-  .img-box{position:relative;height:245px;background:#EFECE6;overflow:hidden;cursor:pointer}
-  .img-box img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-  .card:hover .img-box img{transform:scale(1.06)}
-  .tag-use{position:absolute;top:10px;left:10px;background:rgba(20,20,20,.88);color:#D4AF37;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
-  .tag-best{position:absolute;top:10px;right:10px;background:#2E5A36;color:#fff;font-size:10px;font-weight:700;padding:4px 8px;border-radius:6px}
-  .info{padding:16px;flex:1;display:flex;flex-direction:column}
-  .brand{font-size:11px;color:#4B6344;text-transform:uppercase;font-weight:700;letter-spacing:1px}
-  .title{font-size:17px;font-weight:700;margin:4px 0;cursor:pointer}
-  .rating{font-size:12px;color:#D97706;margin-bottom:6px;font-weight:600}
-  .notes{font-size:13px;color:#5E5A54;margin-bottom:14px;flex:1}
-  .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #F0ECE3;padding-top:12px}
-  .price{font-size:16px;font-weight:800;color:#141414}
-  .add{background:#141414;color:#D4AF37;border:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
+  .actions{display:flex;gap:8px;align-items:center}
+  .btn-ghost{background:transparent;color:#E4E8E5;border:1px solid rgba(255,255,255,.25);padding:8px 13px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-gold{background:var(--gold);color:var(--forest);border:none;padding:9px 17px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+  .btn-gold:hover{background:var(--gold-bright);transform:translateY(-1px)}
 
-  /* Corporate Vision & About Section */
-  .corp-sec{background:#fff;border-top:1px solid #E6E0D4;border-bottom:1px solid #E6E0D4;padding:52px 20px}
-  .corp-inner{max-width:1140px;margin:0 auto}
-  .corp-story{background:#F7F5F0;padding:28px;border-radius:16px;border-left:4px solid #D4AF37;margin-bottom:28px}
-  .corp-story h3{font-size:20px;margin-bottom:8px;color:#141414}
-  .corp-story p{font-size:14.5px;color:#444;margin-bottom:8px}
-  .vmv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-  .vmv-card{background:#141414;color:#EAE6DF;padding:26px;border-radius:16px;position:relative;overflow:hidden}
-  .vmv-card h4{color:#D4AF37;font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-  .vmv-card p, .vmv-card li{font-size:14px;color:#D0CCC4;line-height:1.6}
-  .vmv-card ul{padding-left:18px;margin-top:6px}
+  /* Mobile Drawer Menu */
+  .mobile-drawer{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:110;display:none}
+  .drawer-panel{background:var(--forest);width:270px;height:100%;padding:24px 18px;display:flex;flex-direction:column;gap:8px;border-right:2px solid var(--gold)}
+  .drawer-panel button{background:none;border:none;color:#fff;text-align:left;padding:12px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
 
-  /* Reviews */
-  .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .rev-card{background:#fff;padding:20px;border-radius:14px;border:1px solid #E6E0D4}
-  .rev-stars{color:#F59E0B;font-size:14px;margin-bottom:6px}
-  .rev-text{font-size:14px;color:#333;font-style:italic;margin-bottom:10px}
-  .rev-author{font-size:12px;font-weight:700;color:#666}
+  /* Page Transitions */
+  .page-view{display:none;animation:fadeUp .35s ease}
+  .page-view.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Hero Section */
+  .hero{background:radial-gradient(circle at 80% 25%,#26422F 0%,#0F1B13 100%);color:#fff;padding:68px 24px;border-bottom:3px solid var(--gold)}
+  .hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .badge-est{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:rgba(212,175,55,.12);padding:5px 14px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:1px;margin-bottom:16px}
+  .hero h1{font-size:38px;line-height:1.2;margin-bottom:14px}
+  .hero h1 span{color:var(--gold);font-style:italic}
+  .hero p{color:#D0D7D2;font-size:15px;margin-bottom:26px;max-width:550px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-showcase{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:20px}
+  .hero-showcase img{width:100%;height:260px;object-fit:cover;border-radius:12px;margin-bottom:14px}
+
+  /* Youth Promo Banner & Combo Strip */
+  .promo-banner{background:linear-gradient(90deg,#1F3827 0%,#2F4F39 100%);color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:36px;border:1px solid var(--gold)}
+  .promo-banner h3{color:var(--gold);font-size:21px;margin-bottom:4px}
+
+  /* Container & Titles */
+  .container{max-width:1160px;margin:0 auto;padding:44px 24px}
+  .sec-title{text-align:center;margin-bottom:32px}
+  .sec-title span{color:#8C6D1F;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:6px}
+  .sec-title h2{font-size:29px;color:var(--forest);margin-bottom:8px}
+  .sec-title p{color:var(--muted);font-size:14.5px;max-width:600px;margin:0 auto}
+
+  /* Product Grid & Cards */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px;background:#fff;padding:14px;border-radius:14px;border:1px solid var(--border)}
+  .search-inp{flex:1;min-width:230px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px}
+  .cat-pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{padding:8px 15px;border-radius:99px;border:1px solid var(--border);background:var(--cream);font-size:13px;font-weight:600;cursor:pointer}
+  .pill.active{background:var(--forest);color:var(--gold);border-color:var(--forest)}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+  .p-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;box-shadow:0 4px 16px rgba(20,36,25,.04)}
+  .p-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,36,25,.12);border-color:var(--gold)}
+  .p-img{position:relative;height:250px;background:var(--sand);overflow:hidden;cursor:pointer}
+  .p-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .p-card:hover .p-img img{transform:scale(1.06)}
+  .p-badge{position:absolute;top:12px;left:12px;background:var(--forest);color:var(--gold);font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+  .p-scent{position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.94);color:var(--forest);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px}
+  .p-body{padding:18px;flex:1;display:flex;flex-direction:column}
+  .p-cat{font-size:11px;color:#7A6220;text-transform:uppercase;font-weight:700;letter-spacing:1px}
+  .p-name{font-size:18px;font-weight:700;margin:4px 0 6px;cursor:pointer;color:var(--forest)}
+  .p-notes{font-size:13px;color:var(--muted);margin-bottom:16px;flex:1}
+  .p-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--sand);padding-top:12px;gap:6px}
+  .p-price{font-size:16px;font-weight:800;color:var(--forest)}
+  .btn-quick{background:var(--forest);color:var(--gold);border:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+
+  /* Quiz Box */
+  .quiz-card{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:30px;max-width:680px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+  .quiz-opt{display:block;width:100%;text-align:left;padding:13px 16px;margin-top:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--cream);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+  .quiz-opt:hover{border-color:var(--forest);background:#EAE5D9}
+
+  /* Corporate & Tech Cards */
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .contact-grid{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+  .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .span-2{grid-column:span 2}
+  .lux-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px}
+  .lux-card h3{font-size:19px;color:var(--forest);margin-bottom:10px}
+  .lux-card p{font-size:14px;color:var(--muted)}
+  .dark-card{background:var(--forest);color:#E8ECE9;border-radius:16px;padding:28px;border-top:4px solid var(--gold)}
+  .dark-card h3{color:var(--gold);font-size:19px;margin-bottom:12px}
+  .dark-card p,.dark-card li{font-size:14px;color:#CFD6D1;line-height:1.65}
+
+  /* Cart Rows */
+  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sand);font-size:13.5px}
+  .qty-box{display:flex;align-items:center;gap:6px}
+  .qty-btn{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--cream);font-weight:700;cursor:pointer}
+
+  /* Floating Ads & Social Proof Toast */
+  .float-stack{position:fixed;bottom:20px;right:20px;z-index:90;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .float-pill{background:var(--forest);color:var(--gold);border:1.5px solid var(--gold);padding:11px 16px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;align-items:center;gap:6px}
+  .float-pill.promo{background:var(--gold);color:var(--forest);border-color:var(--forest)}
+
+  .social-toast{position:fixed;bottom:20px;left:20px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;box-shadow:0 10px 25px rgba(0,0,0,.15);z-index:88;max-width:310px;font-size:12.5px;display:none;animation:fadeUp .4s ease}
 
   /* Modals */
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;justify-content:center;align-items:center;padding:16px;z-index:100}
-  .box{background:#fff;padding:24px;border-radius:16px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
-  .close{position:absolute;top:14px;right:16px;border:none;background:none;font-size:26px;cursor:pointer;line-height:1}
-  .detail-img{width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:12px;background:#EFECE6}
-  .sz-wrap{display:flex;gap:8px;margin:12px 0}
-  .sz{padding:8px 16px;border:1px solid #ccc;border-radius:8px;background:#fff;font-weight:600;cursor:pointer;font-size:13px}
-  .sz.active{background:#141414;color:#D4AF37;border-color:#141414}
-  .inp{width:100%;padding:11px 12px;margin-top:8px;border:1px solid #D5CFC2;border-radius:8px;font-size:14px}
-  .cart-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:14px;gap:10px}
-  .qty-box{display:flex;align-items:center;gap:6px}
-  .qty-btn{width:24px;height:24px;border:1px solid #ccc;background:#f9f9f9;border-radius:4px;cursor:pointer;font-weight:bold}
-  .promo-row{display:flex;gap:8px;margin-top:12px}
-  .summary-box{background:#F7F5F0;padding:12px;border-radius:10px;margin:12px 0;font-size:14px}
-  .summary-line{display:flex;justify-content:space-between;margin-bottom:4px}
+  .modal{position:fixed;inset:0;background:rgba(10,18,13,.78);display:none;justify-content:center;align-items:center;padding:16px;z-index:120;backdrop-filter:blur(3px)}
+  .m-box{background:#fff;padding:26px;border-radius:18px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .close{position:absolute;top:14px;right:18px;border:none;background:none;font-size:26px;cursor:pointer;color:#666}
+  .sz-row{display:flex;gap:10px;margin:14px 0}
+  .sz-btn{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-weight:700;cursor:pointer;font-size:13px}
+  .sz-btn.active{border-color:var(--forest);background:var(--forest);color:var(--gold)}
+  .inp{width:100%;padding:11px 13px;margin-top:9px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--cream)}
+  .hp-trap{position:absolute;left:-9999px;opacity:0;pointer-events:none}
 
   /* Footer */
-  footer{background:#111;color:#A8A49C;padding:44px 20px 24px;font-size:13px}
-  .foot-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding-bottom:28px;border-bottom:1px solid #2A2A2A}
-  .foot-col h4{color:#D4AF37;font-size:15px;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
-  .foot-col p, .foot-col a{color:#A8A49C;text-decoration:none;display:block;margin-bottom:8px;line-height:1.5}
-  .foot-col a:hover{color:#D4AF37}
-  .copy{text-align:center;padding-top:20px;font-size:12px;color:#777}
+  footer{background:#0B140E;color:#A8B2AB;padding:48px 24px 24px;font-size:13.5px;border-top:3px solid var(--gold)}
+  .f-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .f-col h4{color:var(--gold);font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+  .f-col p,.f-col a{color:#A8B2AB;text-decoration:none;display:block;margin-bottom:8px;cursor:pointer}
+  .f-col a:hover{color:var(--gold)}
+  .f-copy{text-align:center;padding-top:20px;font-size:12px;color:#6E7871}
 
-  @media(max-width:768px){
-    nav{display:none}
-    .hero h1{font-size:26px}
+  @media(max-width:900px){
+    .nav-menu{display:none}
+    .mobile-toggle{display:block}
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .hero p{margin:0 auto 24px}
+    .hero-cta{justify-content:center}
+    .contact-grid,.contact-form{grid-template-columns:1fr}
+    .span-2{grid-column:span 1}
+    .social-toast{display:none !important}
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">🎁 MỪNG THÀNH LẬP CÔNG TY CỔ PHẦN HÙNG FA (21/12/2026) — NHẬP MÃ <b>HUNGFA10</b> GIẢM NGAY 10% + FREESHIP ĐƠN TỪ 500K</div>
-
-<header>
-  <div class="brand-wrap">
-    <div class="logo">L'ESSENCE</div>
-    <div class="sub-logo">Công Ty Cổ Phần Hùng FA</div>
-  </div>
-  <nav>
-    <a href="#san-pham">Sản phẩm</a>
-    <a href="#ve-chung-toi">Về Hùng FA</a>
-    <a href="#tam-nhin">Tầm nhìn & Sứ mệnh</a>
-    <a href="#danh-gia">Đánh giá</a>
-    <a href="#lien-he">Liên hệ</a>
-  </nav>
-  <div class="header-actions">
-    <button class="btn-outline" onclick="openTrack()">📦 Tra cứu đơn</button>
-    <button class="btn-gold" onclick="openCart()">🛒 Giỏ hàng (<span id="cnt">0</span>)</button>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-badge">THƯƠNG HIỆU THUỘC CÔNG TY CỔ PHẦN HÙNG FA • EST. 21/12/2026</div>
-  <h1>Tinh Hoa Hương Thơm <span>Thiên Nhiên Việt</span></h1>
-  <p>Nước hoa chiết xuất thuần khiết từ hoa cỏ, vỏ bưởi, trà xanh và gỗ quý tự nhiên. An toàn cho làn da, lưu hương tinh tế 8–10 giờ, đồng hành cùng phong thái tự tin mỗi ngày.</p>
-  <div class="hero-btns">
-    <a href="#san-pham"><button class="btn-gold" style="padding:12px 24px;font-size:14px">Khám phá bộ sưu tập</button></a>
-    <a href="#ve-chung-toi"><button class="btn-outline" style="padding:12px 24px;font-size:14px">Câu chuyện Hùng FA</button></a>
-  </div>
-</section>
-
-<div class="trust-bar">
-  <div class="trust-grid">
-    <div class="trust-item"><div class="trust-icon">🌿</div><div><b>100% Tinh Dầu Thiên Nhiên</b><br><span style="color:#666">Không cồn công nghiệp độc hại</span></div></div>
-    <div class="trust-item"><div class="trust-icon">🚚</div><div><b>Giao Hàng Toàn Quốc (COD)</b><br><span style="color:#666">Kiểm tra hàng trước khi thanh toán</span></div></div>
-    <div class="trust-item"><div class="trust-icon">🛡️</div><div><b>Bảo Hành Mùi Hương 30 Ngày</b><br><span style="color:#666">Đổi trả miễn phí nếu lỗi nhà sản xuất</span></div></div>
-    <div class="trust-item"><div class="trust-icon">🏢</div><div><b>Công Ty Cổ Phần Hùng FA</b><br><span style="color:#666">Thành lập chính thức 21/12/2026</span></div></div>
+<!-- Dải băng quảng cáo chạy ngang -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>CÔNG TY CỔ PHẦN HÙNG FA (21/12/2026)</b></span>
+    <span>🎁 NHẬP MÃ <b>HUNGFA10</b> GIẢM NGAY 10% CHO MỌI ĐƠN HÀNG</span>
+    <span>🚚 MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO ĐƠN TỪ <b>500.000Đ</b></span>
+    <span>🌿 100% CHIẾT XUẤT THIÊN NHIÊN: HOA HỒNG • VỎ BƯỞI • TRÀ XANH • GỖ ĐÀN HƯƠNG • OẢI HƯƠNG</span>
+    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>CÔNG TY CỔ PHẦN HÙNG FA (21/12/2026)</b></span>
+    <span>🎁 NHẬP MÃ <b>HUNGFA10</b> GIẢM NGAY 10% CHO MỌI ĐƠN HÀNG</span>
   </div>
 </div>
 
-<section id="san-pham" class="wrap">
-  <div class="sec-head">
-    <h2>Bộ Sưu Tập Nước Hoa Thiên Nhiên L'ESSENCE</h2>
-    <p>5 dòng hương chủ đạo được nghiên cứu và phát triển độc quyền bởi Công ty Cổ phần Hùng FA</p>
+<!-- Header với Menu Đa Cấp -->
+<header>
+  <div class="brand-area">
+    <button class="mobile-toggle" onclick="toggleDrawer(true)" aria-label="Mở menu">☰</button>
+    <div class="brand" onclick="goPage('home')">
+      <div class="logo">L'ESSENCE</div>
+      <div class="sub-logo">Công Ty Cổ Phần Hùng FA</div>
+    </div>
   </div>
 
-  <div class="toolbar">
-    <input id="kw" class="search" placeholder="Tìm theo tên sản phẩm, thành phần (VD: hoa hồng, bưởi, trà xanh, gỗ...)" onkeyup="render()">
-    <select id="sortSel" class="sort-sel" onchange="render()">
-      <option value="default">Sắp xếp: Nổi bật nhất</option>
-      <option value="asc">Giá: Thấp đến Cao</option>
-      <option value="desc">Giá: Cao đến Thấp</option>
-    </select>
-  </div>
+  <nav class="nav-menu">
+    <div class="nav-item"><button class="nav-btn active" data-p="home" onclick="goPage('home')">Trang chủ</button></div>
+    <div class="nav-item">
+      <button class="nav-btn" data-p="shop" onclick="goPage('shop')">Bộ sưu tập ▾</button>
+      <div class="dropdown">
+        <button class="drop-link" onclick="jumpFilter('All')">✨ Tất cả 5 dòng hương</button>
+        <button class="drop-link" onclick="jumpFilter('Hoa cỏ')">🌹 Hương Hoa Hồng & Oải Hương</button>
+        <button class="drop-link" onclick="jumpFilter('Cam chanh')">🍊 Hương Vỏ Bưởi & Trà Xanh</button>
+        <button class="drop-link" onclick="jumpFilter('Gỗ ấm')">🪵 Hương Gỗ Đàn Hương</button>
+      </div>
+    </div>
+    <div class="nav-item"><button class="nav-btn" data-p="quiz" onclick="goPage('quiz')">✨ Tìm mùi hợp gu</button></div>
+    <div class="nav-item"><button class="nav-btn" data-p="tech" onclick="goPage('tech')">Công nghệ & Lab</button></div>
+    <div class="nav-item"><button class="nav-btn" data-p="about" onclick="goPage('about')">Về Hùng FA</button></div>
+    <div class="nav-item"><button class="nav-btn" data-p="contact" onclick="goPage('contact')">Hợp tác & Liên hệ</button></div>
+  </nav>
 
-  <div class="tabs">
-    <button class="tab active" onclick="setCat('All',this)">Tất cả (5 dòng)</button>
-    <button class="tab" onclick="setCat('Hoa cỏ',this)">Hương Hoa Cỏ</button>
-    <button class="tab" onclick="setCat('Cam chanh',this)">Hương Bưởi & Trà</button>
-    <button class="tab" onclick="setCat('Gỗ ấm',this)">Hương Gỗ Thiên Nhiên</button>
+  <div class="actions">
+    <button class="btn-ghost" onclick="openTrack()">📦 Tra đơn</button>
+    <button class="btn-gold" onclick="openCart()">🛒 Giỏ (<span id="cnt">0</span>)</button>
   </div>
+</header>
 
-  <div id="list" class="grid"></div>
+<!-- Menu Mobile Drawer -->
+<div id="mobileDrawer" class="mobile-drawer" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawer-panel">
+    <div style="color:var(--gold);font-weight:800;font-size:18px;margin-bottom:10px">MENU L'ESSENCE</div>
+    <button onclick="goPage('home');toggleDrawer(false)">🏠 Trang chủ</button>
+    <button onclick="goPage('shop');toggleDrawer(false)">🧴 Bộ sưu tập nước hoa</button>
+    <button onclick="goPage('quiz');toggleDrawer(false)">✨ Trắc nghiệm tìm mùi hợp gu</button>
+    <button onclick="goPage('tech');toggleDrawer(false)">🔬 Công nghệ chiết xuất lạnh</button>
+    <button onclick="goPage('about');toggleDrawer(false)">🏢 Về Công ty CP Hùng FA</button>
+    <button onclick="goPage('contact');toggleDrawer(false)">🤝 Hợp tác & Liên hệ</button>
+  </div>
+</div>
+
+<!-- TRANG 1: TRANG CHỦ -->
+<main id="page-home" class="page-view active">
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-est">CÔNG TY CỔ PHẦN HÙNG FA • EST. 21/12/2026</div>
+        <h1>Hương Thơm Bản Sắc <span>Thế Hệ Trẻ Việt</span></h1>
+        <p>Bộ sưu tập 5 mùi hương thiên nhiên thuần khiết từ Hoa Hồng, Vỏ Bưởi, Trà Xanh, Gỗ Đàn Hương và Oải Hương — đồng hành cùng bạn tự tin đi làm, hẹn hò và tỏa sáng.</p>
+        <div class="hero-cta">
+          <button class="btn-gold" style="padding:13px 24px;font-size:14px" onclick="goPage('shop')">Khám phá 5 dòng hương</button>
+          <button class="btn-ghost" style="padding:13px 24px;font-size:14px" onclick="goPage('quiz')">✨ Test mùi hương hợp gu (30s)</button>
+        </div>
+      </div>
+      <div class="hero-showcase">
+        <img id="heroImg" alt="L'ESSENCE Collection">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <div style="color:var(--gold);font-size:11px;font-weight:700">BEST-SELLER 2026</div>
+            <div style="font-weight:700;font-size:15px">Tinh Dầu Thiên Nhiên L'ESSENCE</div>
+          </div>
+          <button class="btn-gold" onclick="addCombo3()">+ Combo 3 chai 10ml (399k)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="promo-banner">
+      <div>
+        <span style="background:var(--gold);color:var(--forest);font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px">DEAL ĐỘC QUYỀN GEN Z</span>
+        <h3 style="margin-top:8px">Combo Discovery Set — Trải Nghiệm 3 Mùi Hương Tự Nhiên</h3>
+        <p style="font-size:13.5px;color:#DCE3DE">Sở hữu ngay 3 chai chiết 10ml (Hoa Hồng + Vỏ Bưởi + Trà Xanh) tiện bỏ túi đi làm, đi chơi chỉ với <b>399.000đ</b> (Tiết kiệm 61.000đ).</p>
+      </div>
+      <button class="btn-gold" style="padding:13px 22px;font-size:14px" onclick="addCombo3()">Chốt ngay Combo 399k</button>
+    </div>
+
+    <div class="sec-title">
+      <span>Bộ Sưu Tập Chủ Lực</span>
+      <h2>5 Tuyệt Tác Hương Thơm L'ESSENCE</h2>
+      <p>Nghiên cứu và phát triển độc quyền bởi Công ty Cổ phần Hùng FA</p>
+    </div>
+    <div id="homeGrid" class="prod-grid"></div>
+  </div>
+</main>
+
+<!-- TRANG 2: CỬA HÀNG BỘ SƯU TẬP -->
+<section id="page-shop" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Cửa Hàng Trực Tuyến Chính Hãng</span>
+      <h2>Bộ Sưu Tập Nước Hoa Thiên Nhiên</h2>
+      <p>Tùy chọn chai chiết 10ml nhỏ gọn hoặc Fullbox 50ml sang trọng</p>
+    </div>
+    <div class="filter-bar">
+      <input id="kw" class="search-inp" placeholder="Tìm mùi hương (VD: hoa hồng, bưởi, trà xanh, gỗ...)" oninput="renderShop()">
+      <div class="cat-pills">
+        <button class="pill active" onclick="setCat('All',this)">Tất cả (5)</button>
+        <button class="pill" onclick="setCat('Hoa cỏ',this)">Hương Hoa Cỏ</button>
+        <button class="pill" onclick="setCat('Cam chanh',this)">Bưởi & Trà Xanh</button>
+        <button class="pill" onclick="setCat('Gỗ ấm',this)">Gỗ Đàn Hương</button>
+      </div>
+    </div>
+    <div id="shopGrid" class="prod-grid"></div>
+  </div>
 </section>
 
-<section id="ve-chung-toi" class="corp-sec">
-  <div class="corp-inner">
-    <div class="sec-head">
-      <h2>Về Công Ty Cổ Phần Hùng FA</h2>
-      <p>Khởi nguồn từ khát vọng nâng tầm tinh dầu và hương liệu thiên nhiên Việt Nam</p>
+<!-- TRANG 3: TRẮC NGHIỆM TÌM MÙI HỢP GU -->
+<section id="page-quiz" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Cá Nhân Hóa Trải Nghiệm</span>
+      <h2>Bạn Hợp Với Mùi Hương Nào Của L'ESSENCE?</h2>
+      <p>Chọn phong cách của bạn dưới đây để chuyên gia Hùng FA gợi ý mùi hương chuẩn xác nhất</p>
     </div>
-
-    <div class="corp-story">
-      <h3>Câu chuyện thương hiệu (Thành lập ngày 21/12/2026)</h3>
-      <p><b>Công ty Cổ phần Hùng FA</b> chính thức ra đời vào ngày <b>21/12/2026</b> với sứ mệnh kiến tạo dòng nước hoa thiên nhiên cao cấp mang thương hiệu <b>L'ESSENCE</b>. Nhận thấy người tiêu dùng hiện đại ngày càng ưu tiên sự lành tính, gần gũi với tự nhiên nhưng vẫn đòi hỏi sự sang trọng và độ lưu hương bền bỉ, đội ngũ sáng lập Hùng FA đã đầu tư nghiên cứu công nghệ chiết xuất lạnh giữ trọn vẹn nốt hương nguyên bản từ hoa hồng, vỏ bưởi, búp trà xanh, gỗ đàn hương và oải hương.</p>
-      <p>Mỗi chai nước hoa xuất xưởng từ Công ty Cổ phần Hùng FA không chỉ là một sản phẩm làm đẹp, mà còn là lời cam kết về chất lượng minh bạch, chi phí hợp lý và niềm tự hào của doanh nghiệp Việt trẻ trung, bản lĩnh.</p>
+    <div class="quiz-card">
+      <h3 style="color:var(--forest);margin-bottom:6px">Mục đích sử dụng nước hoa chính của bạn hôm nay là gì?</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">Bấm chọn 1 phương án phù hợp nhất với cá tính của bạn:</p>
+      <button class="quiz-opt" onclick="showQuizResult(2)">🍊 Đi làm văn phòng, học tập — cần sự tươi mát, tỉnh táo, năng động</button>
+      <button class="quiz-opt" onclick="showQuizResult(1)">🌹 Hẹn hò, dạo phố — thích sự ngọt ngào, tinh tế và thu hút ánh nhìn</button>
+      <button class="quiz-opt" onclick="showQuizResult(3)">🍵 Giao tiếp hằng ngày — ưu tiên sự nhẹ nhàng, thanh khiết, thư giãn</button>
+      <button class="quiz-opt" onclick="showQuizResult(4)">🪵 Gặp gỡ đối tác, tiệc tối — muốn tạo dấu ấn trưởng thành, sang trọng</button>
+      <button class="quiz-opt" onclick="showQuizResult(5)">🪻 Dùng mọi lúc (Unisex) — yêu thích hương thảo mộc sạch sẽ, cân bằng</button>
+      <div id="quizRes" style="margin-top:20px"></div>
     </div>
+  </div>
+</section>
 
-    <div id="tam-nhin" class="vmv-grid">
-      <div class="vmv-card">
-        <h4>🔭 Tầm Nhìn & Kỳ Vọng</h4>
-        <p>Đến năm 2030, <b>Công ty Cổ phần Hùng FA</b> kỳ vọng đưa <b>L'ESSENCE</b> trở thành thương hiệu nước hoa thiên nhiên được tin dùng hàng đầu tại Việt Nam và từng bước xuất khẩu sang thị trường Đông Nam Á, khẳng định vị thế của hương liệu thảo mộc Việt trên bản đồ ngành điều chế mùi hương.</p>
+<!-- TRANG 4: CÔNG NGHỆ & LAB -->
+<section id="page-tech" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Tiêu Chuẩn Sản Xuất Quốc Tế</span>
+      <h2>Công Nghệ Chiết Xuất Lạnh & Vùng Nguyên Liệu Sạch</h2>
+    </div>
+    <div class="grid-3">
+      <div class="lux-card">
+        <h3>❄️ Công Nghệ Cold-Extraction</h3>
+        <p>Chưng cất ở nhiệt độ thấp giúp bảo toàn 99% cấu trúc phân tử hương thơm nguyên bản từ cánh hoa hồng, vỏ bưởi đào và búp trà xanh.</p>
       </div>
-      <div class="vmv-card">
-        <h4>🎯 Sứ Mệnh Doanh Nghiệp</h4>
-        <p>Mang đến giải pháp hương thơm an toàn, tinh tế và dễ tiếp cận cho mọi người Việt. Đồng thời xây dựng chuỗi cung ứng bền vững, hợp tác trực tiếp với các vùng trồng nguyên liệu hoa và thảo mộc sạch trong nước để gia tăng giá trị nông sản Việt.</p>
+      <div class="lux-card">
+        <h3>🌱 Nông Trại Thảo Mộc Việt</h3>
+        <p>Hợp tác trực tiếp với vùng trồng hoa Đà Lạt, đồi trà Thái Nguyên và vườn bưởi miền Tây để thu hoạch nguyên liệu đạt chuẩn tinh dầu cao nhất.</p>
       </div>
-      <div class="vmv-card">
-        <h4>💎 Giá Trị Cốt Lõi</h4>
-        <ul>
-          <li><b>Thuần khiết:</b> Ưu tiên nguồn chiết xuất tự nhiên, minh bạch thành phần.</li>
-          <li><b>Tận tâm:</b> Đặt trải nghiệm và sự hài lòng của khách hàng làm trọng tâm.</li>
-          <li><b>Sáng tạo:</b> Không ngừng cải tiến công thức để phù hợp khí hậu nhiệt đới.</li>
+      <div class="lux-card">
+        <h3>🔬 Chuẩn Eau De Parfum (EDP)</h3>
+        <p>Tỷ lệ tinh dầu nguyên chất 18%–20% giúp lưu hương bền bỉ 8–12 giờ mà vẫn thoáng nhẹ, không gây gắt mũi trong thời tiết nhiệt đới.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANG 5: VỀ CÔNG TY CỔ PHẦN HÙNG FA -->
+<section id="page-about" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Hồ Sơ Doanh Nghiệp</span>
+      <h2>Công Ty Cổ Phần Hùng FA</h2>
+      <p>Thành lập ngày 21/12/2026 — Tiên phong kiến tạo ngành nước hoa thiên nhiên hiện đại tại Việt Nam</p>
+    </div>
+    <div class="lux-card" style="margin-bottom:24px;border-left:5px solid var(--gold)">
+      <h3>Câu Chuyện Khởi Nghiệp (21/12/2026)</h3>
+      <p style="margin-top:8px">Chính thức ra đời vào ngày <b>21/12/2026</b>, <b>Công ty Cổ phần Hùng FA</b> mang khát vọng đưa hương liệu thảo mộc Việt Nam vươn tầm quốc tế thông qua thương hiệu <b>L'ESSENCE</b>. Chúng tôi kết hợp tư duy thẩm mỹ trẻ trung với quy trình điều chế chuẩn mực để mỗi người trẻ đều có thể sở hữu mùi hương đẳng cấp với chi phí hợp lý.</p>
+    </div>
+    <div class="grid-3">
+      <div class="dark-card">
+        <h3>🔭 Tầm Nhìn & Kỳ Vọng 2030</h3>
+        <p>Trở thành Top 3 thương hiệu nước hoa thiên nhiên được giới trẻ Việt yêu thích nhất và xuất khẩu chính ngạch sang thị trường Đông Nam Á vào năm 2030.</p>
+      </div>
+      <div class="dark-card">
+        <h3>🎯 Sứ Mệnh Doanh Nghiệp</h3>
+        <p>Mang lại sự tự tin cho thế hệ trẻ bằng sản phẩm lành tính, đồng thời nâng cao giá trị kinh tế cho nông sản thảo mộc bản địa Việt Nam.</p>
+      </div>
+      <div class="dark-card">
+        <h3>💎 Giá Trị Cốt Lõi</h3>
+        <ul style="padding-left:18px">
+          <li><b>Thuần khiết:</b> Minh bạch 100% thành phần tự nhiên.</li>
+          <li><b>Sáng tạo:</b> Luôn bắt nhịp xu hướng thẩm mỹ hiện đại.</li>
+          <li><b>Tận tâm:</b> Bảo hành mùi hương 30 ngày cho mọi khách hàng.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="danh-gia" class="wrap">
-  <div class="sec-head">
-    <h2>Khách Hàng Nói Gì Về L'ESSENCE?</h2>
-    <p>Hơn 2.500+ khách hàng cá nhân và doanh nghiệp đã tin chọn sản phẩm của Công ty Cổ phần Hùng FA</p>
-  </div>
-  <div class="rev-grid">
-    <div class="rev-card">
-      <div class="rev-stars">★★★★★</div>
-      <div class="rev-text">"Mùi Bưởi Hồng cực kỳ chân thật, xịt buổi sáng đi làm thấy tỉnh táo hẳn mà không hề bị gắt cồn. Đóng gói của Công ty Hùng FA rất chỉn chu."</div>
-      <div class="rev-author">Minh Anh (26 tuổi, TP. Hồ Chí Minh) • Đã mua Pomelo Zest 50ml</div>
+<!-- TRANG 6: HỢP TÁC & LIÊN HỆ -->
+<section id="page-contact" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Kết Nối Cùng Hùng FA</span>
+      <h2>Hợp Tác Kinh Doanh & Chăm Sóc Khách Hàng</h2>
     </div>
-    <div class="rev-card">
-      <div class="rev-stars">★★★★★</div>
-      <div class="rev-text">"Mình chọn chai Gỗ Đàn Hương để đi gặp đối tác, mùi trầm ấm rất sang và bám trên áo từ sáng đến tối. Giá cả cực kỳ hợp lý cho chất lượng này."</div>
-      <div class="rev-author">Hoàng Nam (31 tuổi, Hà Nội) • Đã mua Sandalwood 50ml</div>
-    </div>
-    <div class="rev-card">
-      <div class="rev-stars">★★★★★</div>
-      <div class="rev-text">"Mình mua thử bộ chiết 10ml Hoa Hồng và Trà Xanh về dùng thử, mùi nhẹ nhàng thanh khiết đúng chuẩn thiên nhiên. Sẽ ủng hộ công ty dài lâu!"</div>
-      <div class="rev-author">Thu Thảo (24 tuổi, Đà Nẵng) • Đã mua Rose Damask & Matcha</div>
+    <div class="contact-grid">
+      <div class="lux-card">
+        <h3>🏢 Thông Tin Pháp Lý</h3>
+        <p style="margin-top:8px"><b>Công Ty Cổ Phần Hùng FA</b></p>
+        <p><b>Ngày thành lập:</b> 21/12/2026</p>
+        <p><b>Trụ sở:</b> TP. Hồ Chí Minh, Việt Nam</p>
+        <p><b>Hotline:</b> 1900 2112 • <b>Email:</b> cskh@hungfa.vn</p>
+      </div>
+      <div class="lux-card">
+        <h3>📩 Đăng Ký Tư Vấn / Đại Lý / Quà Tặng Doanh Nghiệp</h3>
+        <form onsubmit="sendContact(event)" class="contact-form">
+          <input id="hp_contact" type="text" tabindex="-1" autocomplete="off" class="hp-trap" aria-hidden="true">
+          <input class="inp" placeholder="Họ và tên / Doanh nghiệp *" required>
+          <input class="inp" placeholder="Số điện thoại *" required>
+          <textarea class="inp span-2" rows="3" placeholder="Lời nhắn hoặc nhu cầu hợp tác..." required></textarea>
+          <button class="btn-gold span-2" style="padding:12px">Gửi thông tin đến Hùng FA</button>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Modal Chi tiết sản phẩm -->
+<!-- QUẢNG CÁO NỔI (POPUP ƯU ĐÃI KHAI TRƯƠNG) -->
+<div id="promoPopup" class="modal" onclick="if(event.target===this)closePromo()">
+  <div class="m-box" style="text-align:center;border:2px solid var(--gold);background:linear-gradient(180deg,#142419 0%,#1E3525 100%);color:#fff">
+    <button class="close" style="color:#fff" onclick="closePromo()">×</button>
+    <div style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1.5px;margin-bottom:6px">CÔNG TY CỔ PHẦN HÙNG FA • EST. 21/12/2026</div>
+    <h2 style="color:#fff;font-size:26px;margin-bottom:10px">Quà Tặng Làm Quen <span style="color:var(--gold)">Giảm 10%</span></h2>
+    <p style="font-size:14px;color:#D4DDD7;margin-bottom:18px">Dành riêng cho khách hàng trải nghiệm bộ sưu tập nước hoa thiên nhiên L'ESSENCE hôm nay!</p>
+    <div style="background:rgba(255,255,255,.1);border:1px dashed var(--gold);padding:12px;border-radius:10px;margin-bottom:16px">
+      <div style="font-size:12px;color:#ccc">Mã ưu đãi của bạn:</div>
+      <div style="font-size:22px;font-weight:800;color:var(--gold);letter-spacing:2px">HUNGFA10</div>
+    </div>
+    <button class="btn-gold" style="width:100%;padding:13px;font-size:14px" onclick="copyCodeAndShop()">Sao chép mã & Mua sắm ngay</button>
+  </div>
+</div>
+
+<!-- THÔNG BÁO KHÁCH VỪA MUA HÀNG (SOCIAL PROOF) -->
+<div id="socialToast" class="social-toast"></div>
+
+<!-- NÚT QUẢNG CÁO & TƯ VẤN NỔI GÓC PHẢI -->
+<div class="float-stack">
+  <button class="float-pill promo" onclick="document.getElementById('promoPopup').style.display='flex'">🎁 Nhận mã giảm 10%</button>
+  <button class="float-pill" onclick="goPage('quiz')">✨ Test mùi hợp gu</button>
+</div>
+
+<!-- MODAL CHI TIẾT SẢN PHẨM -->
 <div id="detailModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="box">
+  <div class="m-box">
     <button class="close" onclick="document.getElementById('detailModal').style.display='none'">×</button>
-    <img id="dImg" class="detail-img" alt="">
-    <div id="dBrand" class="brand"></div>
-    <h2 id="dName" style="margin:4px 0 4px"></h2>
-    <div id="dRating" class="rating"></div>
-    <p id="dDesc" style="font-size:14px;color:#555;margin-bottom:10px"></p>
-    <div style="font-size:13px;background:#F7F5F0;padding:10px;border-radius:8px;margin-bottom:8px">
-      <div><b>Chiết xuất tự nhiên:</b> <span id="dNotes"></span></div>
-      <div style="margin-top:4px"><b>Độ lưu hương:</b> <span id="dStay"></span></div>
+    <img id="dImg" style="width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px" alt="">
+    <div id="dCat" class="p-cat"></div>
+    <h2 id="dName" style="margin:4px 0 6px;color:var(--forest)"></h2>
+    <p id="dDesc" style="font-size:13.5px;color:var(--muted);margin-bottom:10px"></p>
+    <div style="background:var(--cream);padding:10px;border-radius:10px;font-size:13px;border:1px solid var(--border)">
+      <div><b>• Hương đầu:</b> <span id="dTop"></span></div>
+      <div><b>• Hương giữa:</b> <span id="dMid"></span></div>
+      <div><b>• Hương cuối:</b> <span id="dBase"></span></div>
     </div>
-    <div class="sz-wrap">
-      <button id="b10" class="sz active" onclick="pick(10)">Chai chiết 10ml</button>
-      <button id="b50" class="sz" onclick="pick(50)">Fullbox 50ml</button>
+    <div class="sz-row">
+      <button id="b10" class="sz-btn active" onclick="pick(10)">Chiết 10ml</button>
+      <button id="b50" class="sz-btn" onclick="pick(50)">Fullbox 50ml</button>
     </div>
-    <div id="dPrice" style="font-size:22px;font-weight:800;margin-bottom:12px;color:#141414"></div>
+    <div id="dPrice" style="font-size:22px;font-weight:800;color:var(--forest);margin-bottom:12px"></div>
     <button class="btn-gold" style="width:100%;padding:13px;font-size:14px" onclick="addFromDetail()">Thêm vào giỏ hàng</button>
   </div>
 </div>
 
-<!-- Modal Giỏ hàng & Thanh toán -->
+<!-- MODAL GIỎ HÀNG -->
 <div id="cartBox" class="modal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="box">
+  <div class="m-box">
     <button class="close" onclick="document.getElementById('cartBox').style.display='none'">×</button>
-    <h3 style="margin-bottom:10px">Giỏ hàng của bạn</h3>
+    <h3 style="margin-bottom:10px;color:var(--forest)">Giỏ Hàng L'ESSENCE</h3>
     <div id="cartItems"></div>
-    
-    <div class="promo-row">
-      <input id="promoInp" class="inp" style="margin-top:0" placeholder="Nhập mã giảm giá (VD: HUNGFA10)">
-      <button type="button" class="btn-gold" onclick="applyPromo()">Áp dụng</button>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <input id="promoInp" class="inp" style="margin-top:0" placeholder="Nhập mã HUNGFA10">
+      <button class="btn-gold" type="button" onclick="applyPromo()">Áp dụng</button>
     </div>
-    <div id="promoMsg" style="font-size:12px;color:#2E5A36;margin-top:4px;font-weight:600"></div>
-
-    <div class="summary-box">
-      <div class="summary-line"><span>Tạm tính:</span><span id="subTotal">0đ</span></div>
-      <div class="summary-line"><span>Giảm giá:</span><span id="discVal">-0đ</span></div>
-      <div class="summary-line"><span>Phí vận chuyển:</span><span id="shipVal">0đ</span></div>
-      <div class="summary-line" style="border-top:1px solid #DDD6C8;padding-top:6px;margin-top:6px;font-size:16px"><b>Tổng thanh toán:</b><b id="total" style="color:#B45309">0đ</b></div>
+    <div id="promoMsg" style="font-size:12px;margin-top:4px;font-weight:600"></div>
+    <div style="background:var(--cream);padding:12px;border-radius:10px;margin:12px 0;font-size:13.5px">
+      <div style="display:flex;justify-content:space-between"><span>Tạm tính:</span><span id="subTotal">0đ</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Giảm giá:</span><span id="discVal">-0đ</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Phí ship:</span><span id="shipVal">0đ</span></div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:6px;margin-top:6px;font-size:16px"><b>Tổng thanh toán:</b><b id="total" style="color:#8C6D1F">0đ</b></div>
     </div>
-
     <form onsubmit="datHang(event)">
+      <input id="hp_order" type="text" tabindex="-1" autocomplete="off" class="hp-trap" aria-hidden="true">
       <input id="ten" class="inp" placeholder="Họ và tên người nhận *" required>
-      <input id="sdt" class="inp" placeholder="Số điện thoại liên hệ *" required>
-      <input id="dc" class="inp" placeholder="Địa chỉ giao hàng chi tiết *" required>
-      <select id="pttt" class="inp">
-        <option value="COD">Thanh toán tiền mặt khi nhận hàng (COD)</option>
-        <option value="BANK">Chuyển khoản ngân hàng (Công ty CP Hùng FA)</option>
-      </select>
-      <button class="btn-gold" style="width:100%;margin-top:12px;padding:13px;font-size:14px">Xác nhận đặt hàng</button>
+      <input id="sdt" class="inp" placeholder="Số điện thoại *" required>
+      <input id="dc" class="inp" placeholder="Địa chỉ giao hàng *" required>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:9px">
+        <span id="capCode" style="background:var(--forest);color:var(--gold);padding:9px 12px;border-radius:8px;font-weight:800;letter-spacing:3px;user-select:none;font-size:14px">----</span>
+        <input id="capInp" class="inp" style="margin-top:0" placeholder="Nhập mã xác nhận *" maxlength="4" required>
+        <button type="button" class="qty-btn" style="width:36px;height:36px" onclick="genCaptcha()" title="Đổi mã">↻</button>
+      </div>
+      <button class="btn-gold" style="width:100%;margin-top:12px;padding:13px">Đặt hàng ngay (COD)</button>
     </form>
   </div>
 </div>
 
-<!-- Modal Tra cứu đơn hàng -->
+<!-- MODAL TRA CỨU ĐƠN -->
 <div id="trackModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="box">
+  <div class="m-box">
     <button class="close" onclick="document.getElementById('trackModal').style.display='none'">×</button>
-    <h3 style="margin-bottom:8px">Tra Cứu Đơn Hàng</h3>
-    <p style="font-size:13px;color:#666;margin-bottom:10px">Nhập mã đơn hàng (VD: HFA-...) được cấp sau khi đặt hàng để kiểm tra trạng thái.</p>
+    <h3 style="margin-bottom:8px;color:var(--forest)">Tra Cứu Đơn Hàng Hùng FA</h3>
     <div style="display:flex;gap:8px">
-      <input id="trackCode" class="inp" style="margin-top:0" placeholder="Nhập mã đơn hàng...">
-      <button class="btn-gold" onclick="doTrack()">Kiểm tra</button>
+      <input id="trackCode" class="inp" style="margin-top:0" placeholder="Nhập mã HFA-...">
+      <button class="btn-gold" type="button" onclick="doTrack()">Kiểm tra</button>
     </div>
-    <div id="trackResult" style="margin-top:14px;font-size:14px"></div>
+    <div id="trackResult" style="margin-top:14px;font-size:13.5px"></div>
   </div>
 </div>
 
-<footer id="lien-he">
-  <div class="foot-grid">
-    <div class="foot-col">
+<footer>
+  <div class="f-grid">
+    <div class="f-col">
       <h4>CÔNG TY CỔ PHẦN HÙNG FA</h4>
-      <p><b>Thương hiệu:</b> L'ESSENCE Natural Perfumery</p>
-      <p><b>Ngày thành lập:</b> 21/12/2026</p>
-      <p><b>Trụ sở chính:</b> TP. Hồ Chí Minh, Việt Nam</p>
-      <p><b>Hotline CSKH:</b> 1900 2112 (8:00 – 21:00)</p>
-      <p><b>Email:</b> cskh@hungfa.vn</p>
+      <p>Thương hiệu: <b>L'ESSENCE Natural Perfumery</b></p>
+      <p>Ngày thành lập: <b>21/12/2026</b></p>
+      <p>Trụ sở: TP. Hồ Chí Minh, Việt Nam</p>
+      <p>Hotline: 1900 2112 • Email: cskh@hungfa.vn</p>
     </div>
-    <div class="foot-col">
-      <h4>CHÍNH SÁCH DOANH NGHIỆP</h4>
-      <a href="#san-pham">Chính sách bảo hành mùi hương 30 ngày</a>
-      <a href="#san-pham">Chính sách kiểm hàng & Đổi trả COD</a>
-      <a href="#ve-chung-toi">Cam kết nguyên liệu thiên nhiên sạch</a>
-      <a href="#tam-nhin">Hợp tác đại lý & Quà tặng doanh nghiệp</a>
+    <div class="f-col">
+      <h4>KHÁM PHÁ</h4>
+      <a onclick="goPage('shop')">Bộ sưu tập 5 mùi hương</a>
+      <a onclick="goPage('quiz')">Trắc nghiệm chọn mùi hợp gu</a>
+      <a onclick="goPage('tech')">Công nghệ chiết xuất lạnh</a>
+      <a onclick="goPage('about')">Tầm nhìn & Kỳ vọng Hùng FA</a>
     </div>
-    <div class="foot-col">
-      <h4>HỖ TRỢ KHÁCH HÀNG</h4>
-      <p>Tư vấn chọn mùi hương phù hợp với cá tính và môi trường làm việc.</p>
-      <button class="btn-gold" style="margin-top:8px" onclick="openTrack()">Tra cứu vận đơn trực tuyến</button>
+    <div class="f-col">
+      <h4>CHÍNH SÁCH</h4>
+      <a onclick="openTrack()">Tra cứu vận đơn trực tuyến</a>
+      <a onclick="goPage('contact')">Hợp tác đại lý phân phối</a>
+      <p>Đổi trả miễn phí 30 ngày • Kiểm hàng trước khi thanh toán.</p>
     </div>
   </div>
-  <div class="copy">© 2026 Bản quyền thuộc về <b>Công Ty Cổ Phần Hùng FA</b>. Thành lập ngày 21/12/2026.</div>
+  <div class="f-copy">© 2026 Bản quyền thuộc về <b>Công Ty Cổ Phần Hùng FA</b> (Thành lập 21/12/2026).</div>
 </footer>
 
 <script>
+// ===== LỚP 1: CHỐNG XSS & VALIDATION =====
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[m]));
+const isValidVNPhone = p => /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/.test(p.replace(/\s+/g,''));
+
+// ===== LỚP 2: RATE LIMIT & TOÀN VẸN GIÁ =====
+const _rate = {};
+function checkRate(key, maxCount, windowMs){
+  const now = Date.now();
+  const rec = _rate[key] || {count:0, resetAt:now + windowMs};
+  if(now > rec.resetAt){ rec.count = 0; rec.resetAt = now + windowMs; }
+  rec.count++;
+  _rate[key] = rec;
+  return rec.count <= maxCount;
+}
+
+function makePlaceholder(label, accent){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#142419"/><stop offset="100%" stop-color="#294733"/></linearGradient></defs>
+    <rect width="600" height="420" fill="url(#g)"/>
+    <circle cx="300" cy="180" r="95" fill="none" stroke="${accent}" stroke-width="2" opacity="0.65"/>
+    <rect x="262" y="120" width="76" height="125" rx="14" fill="#FAF8F3" opacity="0.92"/>
+    <rect x="282" y="92" width="36" height="28" rx="5" fill="${accent}"/>
+    <text x="300" y="315" text-anchor="middle" fill="#E8C552" font-family="Georgia,serif" font-size="24" font-weight="bold">L'ESSENCE</text>
+    <text x="300" y="348" text-anchor="middle" fill="#E4E8E5" font-family="sans-serif" font-size="16">${label}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
 const sp = [
-  {
-    id: 1,
-    n: "L'Essence Rose Damask (Hoa Hồng)",
-    b: "Tinh Dầu Hoa Hồng Tự Nhiên",
-    c: "Hoa cỏ",
-    u: "Thanh lịch / Hẹn hò",
-    tag: "Bán chạy #1",
-    rate: "4.9 ★ (412 đánh giá)",
-    stay: "8 – 10 giờ trên da, 12+ giờ trên quần áo",
-    p10: 165000,
-    p50: 680000,
-    m: "Cánh hoa hồng Damask, Phong lữ, Xạ hương trắng",
-    d: "Chưng cất từ cánh hoa hồng tươi buổi sớm, mang lại nét dịu dàng, nữ tính và sang trọng tự nhiên.",
-    img: encodeURI("tải xuống.jfif")
-  },
-  {
-    id: 2,
-    n: "L'Essence Pomelo Zest (Vỏ Bưởi Hồng)",
-    b: "Tinh Dầu Bưởi & Cam Chanh",
-    c: "Cam chanh",
-    u: "Đi làm / Năng động",
-    tag: "Yêu thích nhất",
-    rate: "4.9 ★ (385 đánh giá)",
-    stay: "6 – 8 giờ, tỏa hương tươi mát sảng khoái",
-    p10: 145000,
-    p50: 590000,
-    m: "Vỏ bưởi đào, Cam Bergamot, Lá bạc hà tươi",
-    d: "Hương vỏ bưởi thanh mát sảng khoái giúp giải tỏa căng thẳng, cực kỳ phù hợp với thời tiết nóng ẩm.",
-    img: encodeURI("tải xuống (1).jfif")
-  },
-  {
-    id: 3,
-    n: "L'Essence Matcha Leaf (Trà Xanh)",
-    b: "Chiết Xuất Lá Trà Xanh",
-    c: "Cam chanh",
-    u: "Công sở / Thư giãn",
-    tag: "Chuẩn công sở",
-    rate: "4.8 ★ (290 đánh giá)",
-    stay: "7 – 9 giờ, mùi hương tinh khiết dễ chịu",
-    p10: 150000,
-    p50: 620000,
-    m: "Búp trà xanh Thái Nguyên, Hoa nhài, Cỏ hương bài",
-    d: "Mùi hương thanh khiết, nhẹ nhàng và tinh tế tạo cảm giác dễ chịu cho người đối diện.",
-    img: encodeURI("tải xuống (2).jfif")
-  },
-  {
-    id: 4,
-    n: "L'Essence Sandalwood (Gỗ Đàn Hương)",
-    b: "Tinh Dầu Gỗ Ấm Tự Nhiên",
-    c: "Gỗ ấm",
-    u: "Gặp đối tác / Tiệc tối",
-    tag: "Lưu hương lâu",
-    rate: "5.0 ★ (318 đánh giá)",
-    stay: "10 – 12 giờ, trầm ấm và đầy bản lĩnh",
-    p10: 185000,
-    p50: 790000,
-    m: "Gỗ đàn hương, Tuyết tùng, Hổ phách tự nhiên",
-    d: "Trầm ấm, chững chạc và lưu hương sâu lắng trên da suốt cả ngày dài làm việc.",
-    img: encodeURI("tải xuống (3).jfif")
-  },
-  {
-    id: 5,
-    n: "L'Essence Lavender Field (Oải Hương)",
-    b: "Tinh Dầu Hoa Oải Hương",
-    c: "Hoa cỏ",
-    u: "Hằng ngày / Unisex",
-    tag: "Unisex",
-    rate: "4.8 ★ (245 đánh giá)",
-    stay: "8 – 9 giờ, thư giãn và sạch sẽ",
-    p10: 155000,
-    p50: 640000,
-    m: "Hoa oải hương tím, Hương thảo, Đậu Tonka",
-    d: "Hương thảo mộc thư thái, sạch sẽ, dùng được cho cả nam và nữ trong mọi hoàn cảnh.",
-    img: encodeURI("tải xuống (4).jfif")
-  }
+  {id:1, n:"L'Essence Rose Damask", scent:"Hoa Hồng Tự Nhiên", c:"Hoa cỏ", u:"Thanh lịch / Hẹn hò", p10:165000, p50:680000, top:"Sương sớm, Cam Bergamot", mid:"Cánh hoa hồng Damask, Phong lữ", base:"Xạ hương trắng, Gỗ tuyết tùng", d:"Chưng cất lạnh từ cánh hoa hồng tươi buổi sớm, mang lại nét dịu dàng, nữ tính và sang trọng tự nhiên.", img:encodeURI("tải xuống.jfif"), fb:makePlaceholder("Rose Damask","#E8A0B0")},
+  {id:2, n:"L'Essence Pomelo Zest", scent:"Vỏ Bưởi Hồng", c:"Cam chanh", u:"Đi làm / Năng động", p10:145000, p50:590000, top:"Vỏ bưởi đào, Chanh vàng", mid:"Hoa bưởi trắng, Lá bạc hà tươi", base:"Cỏ hương bài, Hổ phách nhẹ", d:"Hương vỏ bưởi thanh mát sảng khoái giúp giải tỏa căng thẳng, cực kỳ phù hợp với khí hậu nóng ẩm.", img:encodeURI("tải xuống (1).jfif"), fb:makePlaceholder("Pomelo Zest","#F2B84B")},
+  {id:3, n:"L'Essence Matcha Leaf", scent:"Trà Xanh Thái Nguyên", c:"Cam chanh", u:"Công sở / Thư giãn", p10:150000, p50:620000, top:"Lá trà xanh non, Cam chanh", mid:"Hoa nhài trắng, Trà Sen", base:"Xạ hương sạch, Gỗ guaiac", d:"Mùi hương thanh khiết, nhẹ nhàng và tinh tế tạo cảm giác dễ chịu cho người đối diện trong văn phòng.", img:encodeURI("tải xuống (2).jfif"), fb:makePlaceholder("Matcha Leaf","#8CC67E")},
+  {id:4, n:"L'Essence Sandalwood", scent:"Gỗ Đàn Hương", c:"Gỗ ấm", u:"Gặp đối tác / Tiệc tối", p10:185000, p50:790000, top:"Bạch đậu khấu, Tiêu hồng", mid:"Gỗ đàn hương, Tuyết tùng Atlas", base:"Hổ phách, Nhựa thơm Benzoin", d:"Trầm ấm, chững chạc và lưu hương sâu lắng trên da suốt 10–12 giờ làm việc và gặp gỡ đối tác.", img:encodeURI("tải xuống (3).jfif"), fb:makePlaceholder("Sandalwood","#D4AF37")},
+  {id:5, n:"L'Essence Lavender Field", scent:"Hoa Oải Hương", c:"Hoa cỏ", u:"Hằng ngày / Unisex", p10:155000, p50:640000, top:"Oải hương tím, Hương thảo", mid:"Xô thơm, Hoa diên vĩ", base:"Đậu Tonka, Rêu sồi", d:"Hương thảo mộc thư thái, sạch sẽ, cân bằng hoàn hảo cho cả nam và nữ trong mọi hoàn cảnh.", img:encodeURI("tải xuống (4).jfif"), fb:makePlaceholder("Lavender Field","#B29CE8")}
 ];
 
 let curCat = 'All';
-let cart = JSON.parse(localStorage.getItem('hungfa_cart') || '[]');
-let orders = JSON.parse(localStorage.getItem('hungfa_orders') || '[]');
+let cart = [];
+let orders = [];
 let curItem = null;
 let curSize = 10;
-let discountRate = 0;
+let promoRate = 0;
+let curCap = '';
 
-const fmt = n => n.toLocaleString('vi-VN') + 'đ';
+const fmt = v => v.toLocaleString('vi-VN') + 'đ';
 
-function saveCart() {
-  localStorage.setItem('hungfa_cart', JSON.stringify(cart));
-  updateCartCount();
+function sanitizeCart(raw){
+  if(!Array.isArray(raw)) return [];
+  const valid = [];
+  for(const row of raw){
+    const qty = Math.min(20, Math.max(1, parseInt(row.qty, 10) || 1));
+    if(row.key === 'combo-3x10'){
+      valid.push({key:'combo-3x10', id:0, name:"Combo Discovery 3x10ml (Hồng + Bưởi + Trà)", price:399000, qty});
+      continue;
+    }
+    const prod = sp.find(p => p.id === Number(row.id));
+    if(!prod) continue;
+    const size = String(row.key).endsWith('-50') ? 50 : 10;
+    valid.push({
+      key: `${prod.id}-${size}`,
+      id: prod.id,
+      name: `${prod.n} (${size}ml)`,
+      price: size === 50 ? prod.p50 : prod.p10,
+      qty
+    });
+  }
+  return valid;
 }
 
-function render() {
-  const kw = document.getElementById('kw').value.toLowerCase().trim();
-  const sortType = document.getElementById('sortSel').value;
+// ===== LỚP 3: CHECKSUM SHA-256 & CAPTCHA =====
+async function signData(payload){
+  const salt = 'HUNGFA_2026_LESSENCE_V1';
+  const enc = new TextEncoder().encode(JSON.stringify(payload) + '|' + salt);
+  if(crypto?.subtle){
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+  return String(JSON.stringify(payload).length) + '-' + salt.length;
+}
 
-  let filtered = sp.filter(x => {
-    const matchCat = curCat === 'All' || x.c === curCat;
-    const matchKw = !kw || x.n.toLowerCase().includes(kw) || x.b.toLowerCase().includes(kw) || x.u.toLowerCase().includes(kw) || x.m.toLowerCase().includes(kw);
-    return matchCat && matchKw;
+async function saveSecure(key, data){
+  const sig = await signData(data);
+  localStorage.setItem(key, JSON.stringify({data, sig}));
+}
+
+async function loadSecure(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    if(!parsed || !('data' in parsed) || !parsed.sig) return fallback;
+    const expected = await signData(parsed.data);
+    return parsed.sig === expected ? parsed.data : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function genCaptcha(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  curCap = Array.from({length:4}, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+  const el = document.getElementById('capCode');
+  if(el) el.textContent = curCap;
+}
+
+function toggleDrawer(open){
+  document.getElementById('mobileDrawer').style.display = open ? 'block' : 'none';
+}
+
+function goPage(page){
+  document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('page-' + page) || document.getElementById('page-home');
+  target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.p === page);
   });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-  if (sortType === 'asc') filtered.sort((a, b) => a.p10 - b.p10);
-  if (sortType === 'desc') filtered.sort((a, b) => b.p10 - a.p10);
+function jumpFilter(cat){
+  curCat = cat;
+  document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.textContent.includes(cat) || (cat === 'All' && p.textContent.startsWith('Tất cả'))));
+  goPage('shop');
+  renderShop();
+}
 
-  document.getElementById('list').innerHTML = filtered.map(x => `
-    <div class="card">
-      <div class="img-box" onclick="openDetail(${x.id})">
-        <span class="tag-use">${x.u}</span>
-        <span class="tag-best">${x.tag}</span>
-        <img src="${x.img}" alt="${x.n}">
+function setCat(cat, el){
+  curCat = cat;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderShop();
+}
+
+function cardHTML(item){
+  return `
+    <article class="p-card">
+      <div class="p-img" onclick="openDetail(${item.id})">
+        <img src="${item.img}" alt="${esc(item.n)}" onerror="this.onerror=null;this.src='${item.fb}'">
+        <span class="p-badge">${esc(item.u)}</span>
+        <span class="p-scent">${esc(item.scent)}</span>
       </div>
-      <div class="info">
-        <div class="brand">${x.b}</div>
-        <div class="title" onclick="openDetail(${x.id})">${x.n}</div>
-        <div class="rating">${x.rate}</div>
-        <div class="notes">${x.m}</div>
-        <div class="row">
-          <div class="price">Từ ${fmt(x.p10)}</div>
-          <button class="add" onclick="openDetail(${x.id})">Chọn mua</button>
+      <div class="p-body">
+        <div class="p-cat">${esc(item.c)}</div>
+        <div class="p-name" onclick="openDetail(${item.id})">${esc(item.n)}</div>
+        <div class="p-notes">${esc(item.d)}</div>
+        <div class="p-foot">
+          <div class="p-price">Từ ${fmt(item.p10)}</div>
+          <button class="btn-quick" onclick="addToCart(${item.id},10)">+ 10ml</button>
         </div>
       </div>
-    </div>
-  `).join('') || '<p style="grid-column:1/-1;text-align:center;color:#777">Không tìm thấy sản phẩm phù hợp.</p>';
+    </article>`;
 }
 
-function setCat(cat, btn) {
-  curCat = cat;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  render();
+function renderHome(){
+  const hero = document.getElementById('heroImg');
+  hero.src = sp[0].img;
+  hero.onerror = function(){ this.onerror = null; this.src = sp[0].fb; };
+  document.getElementById('homeGrid').innerHTML = sp.map(cardHTML).join('');
 }
 
-function openDetail(id) {
-  curItem = sp.find(x => x.id === id);
-  document.getElementById('dImg').src = curItem.img;
-  document.getElementById('dBrand').innerText = curItem.b;
-  document.getElementById('dName').innerText = curItem.n;
-  document.getElementById('dRating').innerText = curItem.rate;
-  document.getElementById('dDesc').innerText = curItem.d;
-  document.getElementById('dNotes').innerText = curItem.m;
-  document.getElementById('dStay').innerText = curItem.stay;
+function renderShop(){
+  const q = (document.getElementById('kw')?.value || '').trim().toLowerCase();
+  const list = sp.filter(item => {
+    const matchCat = curCat === 'All' || item.c === curCat;
+    const hay = `${item.n} ${item.scent} ${item.c} ${item.u} ${item.d} ${item.top} ${item.mid} ${item.base}`.toLowerCase();
+    return matchCat && (!q || hay.includes(q));
+  });
+  document.getElementById('shopGrid').innerHTML = list.length
+    ? list.map(cardHTML).join('')
+    : '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px">Không tìm thấy mùi hương phù hợp.</p>';
+}
+
+function openDetail(id){
+  const item = sp.find(x => x.id === id);
+  if(!item) return;
+  curItem = item;
+  const img = document.getElementById('dImg');
+  img.src = item.img;
+  img.alt = item.n;
+  img.onerror = function(){ this.onerror = null; this.src = item.fb; };
+  document.getElementById('dCat').textContent = `${item.c} • ${item.scent}`;
+  document.getElementById('dName').textContent = item.n;
+  document.getElementById('dDesc').textContent = item.d;
+  document.getElementById('dTop').textContent = item.top;
+  document.getElementById('dMid').textContent = item.mid;
+  document.getElementById('dBase').textContent = item.base;
   pick(10);
   document.getElementById('detailModal').style.display = 'flex';
 }
 
-function pick(sz) {
-  curSize = sz;
-  document.getElementById('b10').classList.toggle('active', sz === 10);
-  document.getElementById('b50').classList.toggle('active', sz === 50);
-  document.getElementById('dPrice').innerText = fmt(sz === 10 ? curItem.p10 : curItem.p50);
+function pick(size){
+  curSize = size;
+  document.getElementById('b10').classList.toggle('active', size === 10);
+  document.getElementById('b50').classList.toggle('active', size === 50);
+  if(curItem){
+    document.getElementById('dPrice').textContent = fmt(size === 50 ? curItem.p50 : curItem.p10);
+  }
 }
 
-function addFromDetail() {
-  const price = curSize === 10 ? curItem.p10 : curItem.p50;
-  const key = curItem.id + '-' + curSize;
-  const exist = cart.find(i => i.key === key);
-  if (exist) exist.qty++;
-  else cart.push({ key, name: `${curItem.n} (${curSize}ml)`, price, qty: 1 });
-  
-  saveCart();
+function addFromDetail(){
+  if(!curItem) return;
+  addToCart(curItem.id, curSize);
   document.getElementById('detailModal').style.display = 'none';
+}
+
+function addToCart(id, size){
+  const item = sp.find(x => x.id === id);
+  if(!item) return;
+  const price = size === 50 ? item.p50 : item.p10;
+  const key = `${id}-${size}`;
+  const found = cart.find(x => x.key === key);
+  if(found) found.qty = Math.min(20, found.qty + 1);
+  else cart.push({key, id, name:`${item.n} (${size}ml)`, price, qty:1});
+  saveCart();
   openCart();
 }
 
-function updateCartCount() {
-  document.getElementById('cnt').innerText = cart.reduce((s, i) => s + i.qty, 0);
+function addCombo3(){
+  const key = 'combo-3x10';
+  const found = cart.find(x => x.key === key);
+  if(found) found.qty = Math.min(20, found.qty + 1);
+  else cart.push({key, id:0, name:"Combo Discovery 3x10ml (Hồng + Bưởi + Trà)", price:399000, qty:1});
+  saveCart();
+  openCart();
 }
 
-function applyPromo() {
-  const code = document.getElementById('promoInp').value.trim().toUpperCase();
-  const msg = document.getElementById('promoMsg');
-  if (code === 'HUNGFA10' || code === 'CHAOBAN') {
-    discountRate = 0.1;
-    msg.style.color = '#2E5A36';
-    msg.innerText = '✓ Áp dụng thành công mã giảm 10% mừng thành lập Công ty CP Hùng FA!';
-  } else {
-    discountRate = 0;
-    msg.style.color = '#c00';
-    msg.innerText = 'Mã giảm giá không hợp lệ. Thử nhập: HUNGFA10';
-  }
-  renderCart();
-}
-
-function changeQty(idx, delta) {
+function changeQty(key, delta){
+  const idx = cart.findIndex(x => x.key === key);
+  if(idx === -1) return;
   cart[idx].qty += delta;
-  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  if(cart[idx].qty <= 0) cart.splice(idx, 1);
   saveCart();
   renderCart();
 }
 
-function renderCart() {
-  const box = document.getElementById('cartItems');
-  if (!cart.length) {
-    box.innerHTML = '<p style="color:#777;font-size:14px;padding:10px 0">Giỏ hàng đang trống.</p>';
-    document.getElementById('subTotal').innerText = '0đ';
-    document.getElementById('discVal').innerText = '-0đ';
-    document.getElementById('shipVal').innerText = '0đ';
-    document.getElementById('total').innerText = '0đ';
-    return;
-  }
-
-  box.innerHTML = cart.map((i, idx) => `
-    <div class="cart-row">
-      <div style="flex:1"><b>${i.name}</b><br><small style="color:#666">${fmt(i.price)}</small></div>
-      <div class="qty-box">
-        <button class="qty-btn" onclick="changeQty(${idx},-1)">-</button>
-        <span>${i.qty}</span>
-        <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
-      </div>
-      <div style="font-weight:700;min-width:75px;text-align:right">${fmt(i.price * i.qty)}</div>
-    </div>
-  `).join('');
-
-  const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const disc = Math.round(sub * discountRate);
-  const afterDisc = sub - disc;
-  const ship = afterDisc >= 500000 ? 0 : 30000;
-  const grandTotal = afterDisc + ship;
-
-  document.getElementById('subTotal').innerText = fmt(sub);
-  document.getElementById('discVal').innerText = '-' + fmt(disc);
-  document.getElementById('shipVal').innerText = ship === 0 ? 'Miễn phí' : fmt(ship);
-  document.getElementById('total').innerText = fmt(grandTotal);
+function saveCart(){
+  cart = sanitizeCart(cart);
+  saveSecure('hungfa_cart_sec', cart);
+  document.getElementById('cnt').textContent = cart.reduce((s, x) => s + x.qty, 0);
 }
 
-function openCart() {
+function openCart(){
+  cart = sanitizeCart(cart);
+  genCaptcha();
   renderCart();
   document.getElementById('cartBox').style.display = 'flex';
 }
 
-function datHang(e) {
-  e.preventDefault();
-  if (!cart.length) return alert('Vui lòng thêm sản phẩm vào giỏ hàng trước!');
-  const orderId = 'HFA-' + Math.floor(10000 + Math.random() * 90000);
-  const name = document.getElementById('ten').value;
-  const totalTxt = document.getElementById('total').innerText;
-  
-  orders.push({
-    id: orderId,
-    customer: name,
-    total: totalTxt,
-    items: cart.map(i => `${i.name} x${i.qty}`).join(', '),
-    status: 'Đang chuẩn bị hàng tại kho Công ty CP Hùng FA',
-    date: '21/12/2026'
-  });
-  localStorage.setItem('hungfa_orders', JSON.stringify(orders));
-
-  alert(`🎉 ĐẶT HÀNG THÀNH CÔNG!\nMã đơn hàng của bạn: ${orderId}\nCảm ơn ${name} đã tin tưởng Công ty Cổ phần Hùng FA. Bạn có thể dùng mã này ở mục "Tra cứu đơn" trên đầu trang.`);
-  
-  cart = [];
-  discountRate = 0;
-  saveCart();
-  e.target.reset();
-  document.getElementById('promoInp').value = '';
-  document.getElementById('promoMsg').innerText = '';
-  document.getElementById('cartBox').style.display = 'none';
+function applyPromo(){
+  const msg = document.getElementById('promoMsg');
+  if(!checkRate('promo', 5, 60000)){
+    msg.style.color = '#B02A37';
+    msg.textContent = 'Bạn nhập sai quá nhiều lần. Vui lòng thử lại sau 60 giây.';
+    return;
+  }
+  const code = document.getElementById('promoInp').value.trim().toUpperCase();
+  if(code === 'HUNGFA10'){
+    promoRate = 0.1;
+    msg.style.color = '#1F3827';
+    msg.textContent = 'Đã áp dụng mã HUNGFA10 — Giảm 10% đơn hàng.';
+  } else {
+    promoRate = 0;
+    msg.style.color = '#B02A37';
+    msg.textContent = 'Mã không hợp lệ. Thử nhập HUNGFA10.';
+  }
+  renderCart();
 }
 
-function openTrack() {
-  document.getElementById('trackResult').innerHTML = '';
+function renderCart(){
+  const box = document.getElementById('cartItems');
+  if(!cart.length){
+    box.innerHTML = '<p style="color:var(--muted);padding:12px 0">Giỏ hàng đang trống.</p>';
+  } else {
+    box.innerHTML = cart.map(x => `
+      <div class="cart-row">
+        <div>
+          <div style="font-weight:700;color:var(--forest)">${esc(x.name)}</div>
+          <div style="color:var(--muted);font-size:12px">${fmt(x.price)}</div>
+        </div>
+        <div class="qty-box">
+          <button class="qty-btn" type="button" onclick="changeQty('${esc(x.key)}',-1)">-</button>
+          <span>${x.qty}</span>
+          <button class="qty-btn" type="button" onclick="changeQty('${esc(x.key)}',1)">+</button>
+        </div>
+      </div>`).join('');
+  }
+  const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  const disc = Math.round(sub * promoRate);
+  const afterDisc = sub - disc;
+  const ship = sub === 0 || afterDisc >= 500000 ? 0 : 30000;
+  document.getElementById('subTotal').textContent = fmt(sub);
+  document.getElementById('discVal').textContent = '-' + fmt(disc);
+  document.getElementById('shipVal').textContent = ship === 0 ? 'Miễn phí' : fmt(ship);
+  document.getElementById('total').textContent = fmt(afterDisc + ship);
+}
+
+function datHang(e){
+  e.preventDefault();
+  if(document.getElementById('hp_order')?.value) return;
+  if(!checkRate('order', 2, 30000)) return alert('Bạn thao tác quá nhanh. Vui lòng đợi 30 giây.');
+  if(!cart.length) return alert('Vui lòng thêm sản phẩm vào giỏ hàng.');
+
+  const capInp = document.getElementById('capInp').value.trim().toUpperCase();
+  if(capInp !== curCap){
+    genCaptcha();
+    return alert('Mã xác nhận chưa đúng. Vui lòng nhập lại.');
+  }
+
+  const name = document.getElementById('ten').value.trim();
+  const phone = document.getElementById('sdt').value.trim();
+  const addr = document.getElementById('dc').value.trim();
+
+  if(name.length < 2) return alert('Họ tên không hợp lệ.');
+  if(!isValidVNPhone(phone)) return alert('Số điện thoại Việt Nam chưa đúng định dạng (VD: 0901234567).');
+  if(addr.length < 8) return alert('Vui lòng nhập địa chỉ giao hàng chi tiết hơn.');
+
+  cart = sanitizeCart(cart);
+  const code = 'HFA-' + Math.floor(100000 + Math.random() * 900000);
+  const order = {
+    code,
+    name: esc(name),
+    phone: esc(phone),
+    addr: esc(addr),
+    total: document.getElementById('total').textContent,
+    status: 'Đã tiếp nhận (COD)',
+    createdAt: new Date().toLocaleString('vi-VN')
+  };
+  orders.unshift(order);
+  saveSecure('hungfa_orders_sec', orders);
+  cart = [];
+  promoRate = 0;
+  saveCart();
+  document.getElementById('cartBox').style.display = 'none';
+  e.target.reset();
+  genCaptcha();
+  alert(`Đặt hàng thành công! Mã đơn của bạn: ${code}`);
+}
+
+function openTrack(){
+  const res = document.getElementById('trackResult');
+  if(orders.length){
+    document.getElementById('trackCode').value = orders[0].code;
+    doTrack();
+  } else {
+    res.innerHTML = '<p style="color:var(--muted)">Chưa có đơn hàng nào được lưu trên trình duyệt này.</p>';
+  }
   document.getElementById('trackModal').style.display = 'flex';
 }
 
-function doTrack() {
-  const code = document.getElementById('trackCode').value.trim().toUpperCase();
+function doTrack(){
   const res = document.getElementById('trackResult');
-  const found = orders.find(o => o.id === code);
-  if (found) {
-    res.innerHTML = `<div style="background:#F7F5F0;padding:12px;border-radius:10px;border-left:4px solid #2E5A36">
-      <b>Mã đơn: ${found.id}</b><br>
-      Khách hàng: ${found.customer}<br>
-      Sản phẩm: ${found.items}<br>
-      Tổng tiền: <b>${found.total}</b><br>
-      Trạng thái: <span style="color:#2E5A36;font-weight:bold">${found.status}</span>
-    </div>`;
-  } else {
-    res.innerHTML = `<p style="color:#c00">Không tìm thấy mã đơn <b>${code}</b>. Vui lòng kiểm tra lại hoặc đặt hàng để nhận mã vận đơn mới.</p>`;
+  if(!checkRate('track', 6, 60000)){
+    res.innerHTML = '<p style="color:#B02A37">Bạn tra cứu quá nhiều lần. Vui lòng thử lại sau 60 giây.</p>';
+    return;
   }
+  const code = document.getElementById('trackCode').value.trim().toUpperCase();
+  if(!/^HFA-\d{6}$/.test(code)){
+    res.innerHTML = '<p style="color:#B02A37">Định dạng mã không hợp lệ (VD: HFA-123456).</p>';
+    return;
+  }
+  const found = orders.find(o => o.code === code);
+  if(!found){
+    res.innerHTML = `<p style="color:#B02A37">Không tìm thấy mã <b>${esc(code)}</b>.</p>`;
+    return;
+  }
+  res.innerHTML = `
+    <div style="background:var(--cream);padding:12px;border-radius:10px;border:1px solid var(--border)">
+      <div><b>Mã đơn:</b> ${esc(found.code)}</div>
+      <div><b>Trạng thái:</b> ${esc(found.status)}</div>
+      <div><b>Người nhận:</b> ${esc(found.name)} (${esc(found.phone)})</div>
+      <div><b>Tổng tiền:</b> ${esc(found.total)}</div>
+      <div><b>Thời gian:</b> ${esc(found.createdAt)}</div>
+    </div>`;
 }
 
-updateCartCount();
-render();
+function showQuizResult(id){
+  const item = sp.find(x => x.id === id);
+  if(!item) return;
+  document.getElementById('quizRes').innerHTML = `
+    <div style="background:var(--cream);border:1px solid var(--gold);border-radius:12px;padding:16px">
+      <div style="font-size:12px;font-weight:700;color:#8C6D1F">GỢI Ý DÀNH RIÊNG CHO BẠN</div>
+      <h4 style="color:var(--forest);font-size:18px;margin:4px 0">${esc(item.n)} (${esc(item.scent)})</h4>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">${esc(item.d)}</p>
+      <button class="btn-gold" onclick="addToCart(${item.id},10)">Thêm chai 10ml (${fmt(item.p10)})</button>
+    </div>`;
+}
+
+function closePromo(){
+  document.getElementById('promoPopup').style.display = 'none';
+}
+
+function copyCodeAndShop(){
+  navigator.clipboard?.writeText('HUNGFA10').catch(() => {});
+  document.getElementById('promoInp').value = 'HUNGFA10';
+  applyPromo();
+  closePromo();
+  goPage('shop');
+}
+
+function sendContact(e){
+  e.preventDefault();
+  if(document.getElementById('hp_contact')?.value) return;
+  if(!checkRate('contact', 2, 30000)) return alert('Vui lòng đợi 30 giây trước khi gửi lại.');
+  alert('Cảm ơn bạn đã liên hệ Công Ty Cổ Phần Hùng FA. Đội ngũ tư vấn sẽ phản hồi sớm nhất.');
+  e.target.reset();
+}
+
+const proofSamples = [
+  "Minh Anh (Q.1, TP.HCM) vừa đặt Combo Discovery 3x10ml",
+  "Hoàng Nam (Thủ Đức) vừa chốt L'Essence Sandalwood 50ml",
+  "Thảo Vy (Đà Nẵng) vừa áp dụng mã HUNGFA10 cho Pomelo Zest"
+];
+let proofIdx = 0;
+function startSocialProof(){
+  const toast = document.getElementById('socialToast');
+  setInterval(() => {
+    toast.textContent = "✨ " + proofSamples[proofIdx % proofSamples.length];
+    toast.style.display = 'block';
+    proofIdx++;
+    setTimeout(() => { toast.style.display = 'none'; }, 4200);
+  }, 9000);
+}
+
+renderHome();
+renderShop();
+genCaptcha();
+startSocialProof();
+
+(async function initSecureState(){
+  cart = sanitizeCart(await loadSecure('hungfa_cart_sec', []));
+  orders = await loadSecure('hungfa_orders_sec', []);
+  saveCart();
+})();
 </script>
 </body>
 </html>
