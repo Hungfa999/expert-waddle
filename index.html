@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self';">
-<title>L'ESSENCE | Công Ty Cổ Phần Hùng FA — Nước Hoa Thiên Nhiên Cho Thế Hệ Trẻ</title>
+<title>L'ESSENCE | Công ty Cổ phần Hùng FA — Nước Hoa Thiên Nhiên Cho Thế Hệ Trẻ</title>
 <style>
   :root {
     --forest: #142419;
@@ -16,9 +16,10 @@
     --ink: #181A18;
     --muted: #5C625E;
     --border: #E2DDD2;
+    --sale-red: #D92D20;
   }
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  body{background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  body{background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:76px}
   h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
 
   /* Marquee Topbar */
@@ -54,6 +55,12 @@
   .btn-gold{background:var(--gold);color:var(--forest);border:none;padding:9px 17px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
   .btn-gold:hover{background:var(--gold-bright);transform:translateY(-1px)}
 
+  /* Flash Sale Strip (Shopee / TGDĐ style) */
+  .flash-strip{background:linear-gradient(90deg,#7A1212 0%,#B42318 50%,#7A1212 100%);color:#fff;padding:9px 20px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.18)}
+  .flash-tag{background:var(--gold);color:var(--forest);font-weight:900;padding:2px 8px;border-radius:99px;font-size:11px;letter-spacing:.6px}
+  .cd-group{display:inline-flex;align-items:center;gap:4px;font-weight:800}
+  .cd-box{background:#142419;color:var(--gold);padding:2px 6px;border-radius:5px;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+
   /* Mobile Drawer Menu */
   .mobile-drawer{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:110;display:none}
   .drawer-panel{background:var(--forest);width:270px;height:100%;padding:24px 18px;display:flex;flex-direction:column;gap:8px;border-right:2px solid var(--gold)}
@@ -65,7 +72,7 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
   /* Hero Section */
-  .hero{background:radial-gradient(circle at 80% 25%,#26422F 0%,#0F1B13 100%);color:#fff;padding:68px 24px;border-bottom:3px solid var(--gold)}
+  .hero{background:radial-gradient(circle at 80% 25%,#26422F 0%,#0F1B13 100%);color:#fff;padding:64px 24px;border-bottom:3px solid var(--gold)}
   .hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
   .badge-est{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:rgba(212,175,55,.12);padding:5px 14px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:1px;margin-bottom:16px}
   .hero h1{font-size:38px;line-height:1.2;margin-bottom:14px}
@@ -131,12 +138,23 @@
   .qty-box{display:flex;align-items:center;gap:6px}
   .qty-btn{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--cream);font-weight:700;cursor:pointer}
 
-  /* Floating Ads & Social Proof Toast */
-  .float-stack{position:fixed;bottom:20px;right:20px;z-index:90;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
-  .float-pill{background:var(--forest);color:var(--gold);border:1.5px solid var(--gold);padding:11px 16px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;align-items:center;gap:6px}
+  /* Floating Ad Card (TGDĐ/Shopee style) + Controls */
+  .float-stack{position:fixed;bottom:78px;right:18px;z-index:92;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .float-ad-card{width:228px;background:#fff;border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.28);animation:fadeUp .35s ease}
+  .float-ad-head{background:var(--forest);color:var(--gold);padding:7px 11px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+  .float-ad-close{background:none;border:none;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
+  .float-ad-body{padding:11px 12px}
+  .float-ad-title{font-size:13px;font-weight:800;color:var(--forest);margin-bottom:3px}
+  .float-ad-sub{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+  .float-pill{background:var(--forest);color:var(--gold);border:1.5px solid var(--gold);padding:10px 15px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;align-items:center;gap:6px}
   .float-pill.promo{background:var(--gold);color:var(--forest);border-color:var(--forest)}
 
-  .social-toast{position:fixed;bottom:20px;left:20px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;box-shadow:0 10px 25px rgba(0,0,0,.15);z-index:88;max-width:310px;font-size:12.5px;display:none;animation:fadeUp .4s ease}
+  /* Sticky Bottom Ad Bar */
+  .sticky-ad-bar{position:fixed;left:0;right:0;bottom:0;z-index:91;background:linear-gradient(90deg,#0F1B13 0%,#1F3827 55%,#0F1B13 100%);color:#fff;border-top:2px solid var(--gold);padding:10px 18px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.28)}
+  .sticky-ad-bar.hidden{display:none}
+  .sticky-ad-close{background:rgba(255,255,255,.12);border:none;color:#fff;width:26px;height:26px;border-radius:99px;cursor:pointer;font-size:15px;line-height:1}
+
+  .social-toast{position:fixed;bottom:78px;left:18px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;box-shadow:0 10px 25px rgba(0,0,0,.15);z-index:88;max-width:310px;font-size:12.5px;display:none;animation:fadeUp .4s ease}
 
   /* Modals */
   .modal{position:fixed;inset:0;background:rgba(10,18,13,.78);display:none;justify-content:center;align-items:center;padding:16px;z-index:120;backdrop-filter:blur(3px)}
@@ -165,30 +183,29 @@
     .contact-grid,.contact-form{grid-template-columns:1fr}
     .span-2{grid-column:span 1}
     .social-toast{display:none !important}
+    .float-ad-card{width:196px}
   }
 </style>
 </head>
 <body>
 
-<!-- Dải băng quảng cáo chạy ngang -->
 <div class="marquee-bar">
   <div class="marquee-track">
-    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>CÔNG TY CỔ PHẦN HÙNG FA (21/12/2026)</b></span>
+    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>Công ty Cổ phần Hùng FA (21/12/2026)</b></span>
     <span>🎁 NHẬP MÃ <b>HUNGFA10</b> GIẢM NGAY 10% CHO MỌI ĐƠN HÀNG</span>
     <span>🚚 MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO ĐƠN TỪ <b>500.000Đ</b></span>
     <span>🌿 100% CHIẾT XUẤT THIÊN NHIÊN: HOA HỒNG • VỎ BƯỞI • TRÀ XANH • GỖ ĐÀN HƯƠNG • OẢI HƯƠNG</span>
-    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>CÔNG TY CỔ PHẦN HÙNG FA (21/12/2026)</b></span>
+    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>Công ty Cổ phần Hùng FA (21/12/2026)</b></span>
     <span>🎁 NHẬP MÃ <b>HUNGFA10</b> GIẢM NGAY 10% CHO MỌI ĐƠN HÀNG</span>
   </div>
 </div>
 
-<!-- Header với Menu Đa Cấp -->
 <header>
   <div class="brand-area">
     <button class="mobile-toggle" onclick="toggleDrawer(true)" aria-label="Mở menu">☰</button>
     <div class="brand" onclick="goPage('home')">
       <div class="logo">L'ESSENCE</div>
-      <div class="sub-logo">Công Ty Cổ Phần Hùng FA</div>
+      <div class="sub-logo">Công ty Cổ phần Hùng FA</div>
     </div>
   </div>
 
@@ -215,7 +232,19 @@
   </div>
 </header>
 
-<!-- Menu Mobile Drawer -->
+<!-- Flash Sale Countdown Strip -->
+<div class="flash-strip">
+  <span class="flash-tag">FLASH SALE 21.12</span>
+  <span>Combo 3x10ml chỉ <b>399.000đ</b> + Mã <b>HUNGFA10</b> giảm thêm 10%</span>
+  <span class="cd-group">
+    Kết thúc sau:
+    <span id="cdH" class="cd-box">02</span>:
+    <span id="cdM" class="cd-box">45</span>:
+    <span id="cdS" class="cd-box">18</span>
+  </span>
+  <button class="btn-gold" style="padding:4px 12px;font-size:11.5px" onclick="addCombo3()">Săn deal ngay</button>
+</div>
+
 <div id="mobileDrawer" class="mobile-drawer" onclick="if(event.target===this)toggleDrawer(false)">
   <div class="drawer-panel">
     <div style="color:var(--gold);font-weight:800;font-size:18px;margin-bottom:10px">MENU L'ESSENCE</div>
@@ -223,12 +252,11 @@
     <button onclick="goPage('shop');toggleDrawer(false)">🧴 Bộ sưu tập nước hoa</button>
     <button onclick="goPage('quiz');toggleDrawer(false)">✨ Trắc nghiệm tìm mùi hợp gu</button>
     <button onclick="goPage('tech');toggleDrawer(false)">🔬 Công nghệ chiết xuất lạnh</button>
-    <button onclick="goPage('about');toggleDrawer(false)">🏢 Về Công ty CP Hùng FA</button>
+    <button onclick="goPage('about');toggleDrawer(false)">🏢 Về Công ty Cổ phần Hùng FA</button>
     <button onclick="goPage('contact');toggleDrawer(false)">🤝 Hợp tác & Liên hệ</button>
   </div>
 </div>
 
-<!-- TRANG 1: TRANG CHỦ -->
 <main id="page-home" class="page-view active">
   <section class="hero">
     <div class="hero-inner">
@@ -273,7 +301,6 @@
   </div>
 </main>
 
-<!-- TRANG 2: CỬA HÀNG BỘ SƯU TẬP -->
 <section id="page-shop" class="page-view">
   <div class="container">
     <div class="sec-title">
@@ -294,7 +321,6 @@
   </div>
 </section>
 
-<!-- TRANG 3: TRẮC NGHIỆM TÌM MÙI HỢP GU -->
 <section id="page-quiz" class="page-view">
   <div class="container">
     <div class="sec-title">
@@ -315,7 +341,6 @@
   </div>
 </section>
 
-<!-- TRANG 4: CÔNG NGHỆ & LAB -->
 <section id="page-tech" class="page-view">
   <div class="container">
     <div class="sec-title">
@@ -339,12 +364,11 @@
   </div>
 </section>
 
-<!-- TRANG 5: VỀ CÔNG TY CỔ PHẦN HÙNG FA -->
 <section id="page-about" class="page-view">
   <div class="container">
     <div class="sec-title">
       <span>Hồ Sơ Doanh Nghiệp</span>
-      <h2>Công Ty Cổ Phần Hùng FA</h2>
+      <h2>Công ty Cổ phần Hùng FA</h2>
       <p>Thành lập ngày 21/12/2026 — Tiên phong kiến tạo ngành nước hoa thiên nhiên hiện đại tại Việt Nam</p>
     </div>
     <div class="lux-card" style="margin-bottom:24px;border-left:5px solid var(--gold)">
@@ -372,7 +396,6 @@
   </div>
 </section>
 
-<!-- TRANG 6: HỢP TÁC & LIÊN HỆ -->
 <section id="page-contact" class="page-view">
   <div class="container">
     <div class="sec-title">
@@ -382,7 +405,7 @@
     <div class="contact-grid">
       <div class="lux-card">
         <h3>🏢 Thông Tin Pháp Lý</h3>
-        <p style="margin-top:8px"><b>Công Ty Cổ Phần Hùng FA</b></p>
+        <p style="margin-top:8px"><b>Công ty Cổ phần Hùng FA</b></p>
         <p><b>Ngày thành lập:</b> 21/12/2026</p>
         <p><b>Trụ sở:</b> TP. Hồ Chí Minh, Việt Nam</p>
         <p><b>Hotline:</b> 1900 2112 • <b>Email:</b> cskh@hungfa.vn</p>
@@ -401,7 +424,7 @@
   </div>
 </section>
 
-<!-- QUẢNG CÁO NỔI (POPUP ƯU ĐÃI KHAI TRƯƠNG) -->
+<!-- Popup Quảng Cáo Khai Trương -->
 <div id="promoPopup" class="modal" onclick="if(event.target===this)closePromo()">
   <div class="m-box" style="text-align:center;border:2px solid var(--gold);background:linear-gradient(180deg,#142419 0%,#1E3525 100%);color:#fff">
     <button class="close" style="color:#fff" onclick="closePromo()">×</button>
@@ -416,16 +439,36 @@
   </div>
 </div>
 
-<!-- THÔNG BÁO KHÁCH VỪA MUA HÀNG (SOCIAL PROOF) -->
+<!-- Social Proof Toast -->
 <div id="socialToast" class="social-toast"></div>
 
-<!-- NÚT QUẢNG CÁO & TƯ VẤN NỔI GÓC PHẢI -->
+<!-- Floating Ad Card + Quick Buttons -->
 <div class="float-stack">
-  <button class="float-pill promo" onclick="document.getElementById('promoPopup').style.display='flex'">🎁 Nhận mã giảm 10%</button>
+  <div id="floatAdCard" class="float-ad-card">
+    <div class="float-ad-head">
+      <span>⚡ DEAL HOT HÙNG FA</span>
+      <button class="float-ad-close" onclick="toggleFloatAd(false)" aria-label="Thu gọn quảng cáo">×</button>
+    </div>
+    <div class="float-ad-body">
+      <div class="float-ad-title">Combo 3x10ml • 399.000đ</div>
+      <div class="float-ad-sub">Freeship từ 500k + mã HUNGFA10</div>
+      <button class="btn-gold" style="width:100%;padding:7px 10px;font-size:12px" onclick="addCombo3()">Mua ngay</button>
+    </div>
+  </div>
+  <button id="floatAdReopen" class="float-pill promo" style="display:none" onclick="toggleFloatAd(true)">⚡ Deal 399k</button>
+  <button class="float-pill promo" onclick="document.getElementById('promoPopup').style.display='flex'">🎁 Mã -10%</button>
   <button class="float-pill" onclick="goPage('quiz')">✨ Test mùi hợp gu</button>
 </div>
 
-<!-- MODAL CHI TIẾT SẢN PHẨM -->
+<!-- Sticky Bottom Ad Bar (Shopee / TGDĐ style) -->
+<div id="stickyAdBar" class="sticky-ad-bar">
+  <span class="flash-tag">ƯU ĐÃI TÂN GIA</span>
+  <span style="font-size:13px">Nhập <b>HUNGFA10</b> giảm <b>10%</b> • Tặng mẫu thử khi đặt Combo Discovery</span>
+  <button class="btn-gold" style="padding:6px 14px;font-size:12px" onclick="copyCodeAndShop()">Áp mã & Mua ngay</button>
+  <button class="sticky-ad-close" onclick="document.getElementById('stickyAdBar').classList.add('hidden')" aria-label="Đóng banner">×</button>
+</div>
+
+<!-- Modal Chi Tiết Sản Phẩm -->
 <div id="detailModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
     <button class="close" onclick="document.getElementById('detailModal').style.display='none'">×</button>
@@ -447,7 +490,7 @@
   </div>
 </div>
 
-<!-- MODAL GIỎ HÀNG -->
+<!-- Modal Giỏ Hàng -->
 <div id="cartBox" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
     <button class="close" onclick="document.getElementById('cartBox').style.display='none'">×</button>
@@ -479,7 +522,7 @@
   </div>
 </div>
 
-<!-- MODAL TRA CỨU ĐƠN -->
+<!-- Modal Tra Cứu Đơn -->
 <div id="trackModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
     <button class="close" onclick="document.getElementById('trackModal').style.display='none'">×</button>
@@ -515,7 +558,7 @@
       <p>Đổi trả miễn phí 30 ngày • Kiểm hàng trước khi thanh toán.</p>
     </div>
   </div>
-  <div class="f-copy">© 2026 Bản quyền thuộc về <b>Công Ty Cổ Phần Hùng FA</b> (Thành lập 21/12/2026).</div>
+  <div class="f-copy">© 2026 Bản quyền thuộc về <b>Công ty Cổ phần Hùng FA</b> (Thành lập 21/12/2026).</div>
 </footer>
 
 <script>
@@ -564,6 +607,7 @@ let curItem = null;
 let curSize = 10;
 let promoRate = 0;
 let curCap = '';
+let flashSec = 2 * 3600 + 45 * 60 + 18;
 
 const fmt = v => v.toLocaleString('vi-VN') + 'đ';
 
@@ -920,11 +964,31 @@ function copyCodeAndShop(){
   goPage('shop');
 }
 
+function toggleFloatAd(show){
+  document.getElementById('floatAdCard').style.display = show ? 'block' : 'none';
+  document.getElementById('floatAdReopen').style.display = show ? 'none' : 'flex';
+}
+
+function startCountdown(){
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const h = Math.floor(flashSec / 3600);
+    const m = Math.floor((flashSec % 3600) / 60);
+    const s = flashSec % 60;
+    document.getElementById('cdH').textContent = pad(h);
+    document.getElementById('cdM').textContent = pad(m);
+    document.getElementById('cdS').textContent = pad(s);
+    flashSec = flashSec > 0 ? flashSec - 1 : 2 * 3600 + 45 * 60;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
 function sendContact(e){
   e.preventDefault();
   if(document.getElementById('hp_contact')?.value) return;
   if(!checkRate('contact', 2, 30000)) return alert('Vui lòng đợi 30 giây trước khi gửi lại.');
-  alert('Cảm ơn bạn đã liên hệ Công Ty Cổ Phần Hùng FA. Đội ngũ tư vấn sẽ phản hồi sớm nhất.');
+  alert('Cảm ơn bạn đã liên hệ Công ty Cổ phần Hùng FA. Đội ngũ tư vấn sẽ phản hồi sớm nhất.');
   e.target.reset();
 }
 
@@ -947,7 +1011,15 @@ function startSocialProof(){
 renderHome();
 renderShop();
 genCaptcha();
+startCountdown();
 startSocialProof();
+
+if(!sessionStorage.getItem('hungfa_popup_shown')){
+  setTimeout(() => {
+    document.getElementById('promoPopup').style.display = 'flex';
+    sessionStorage.setItem('hungfa_popup_shown', '1');
+  }, 2800);
+}
 
 (async function initSecureState(){
   cart = sanitizeCart(await loadSecure('hungfa_cart_sec', []));
