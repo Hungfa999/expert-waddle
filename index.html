@@ -10,7 +10,8 @@
   header{background:#141414;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
   .logo{color:#D4AF37;font-size:22px;font-weight:800;letter-spacing:2px}
   .btn-gold{background:#D4AF37;color:#141414;border:none;padding:9px 16px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer}
-  .hero{background:linear-gradient(rgba(20,20,20,.78),rgba(20,20,20,.88)),url('https://unsplash.com') center/cover;color:#fff;text-align:center;padding:52px 20px}
+  .btn-gold:hover{opacity:.9}
+  .hero{background:linear-gradient(135deg,#141414 0%,#2C2518 100%);color:#fff;text-align:center;padding:52px 20px}
   .hero h1{color:#D4AF37;font-size:30px;margin-bottom:10px}
   .hero p{max-width:540px;margin:0 auto;color:#EAE6DF;font-size:15px}
   .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 60px}
@@ -20,10 +21,10 @@
   .tab.active{background:#141414;color:#fff}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
   .card{background:#fff;border:1px solid #E6E0D4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(0,0,0,.03)}
-  .img-box{position:relative;height:210px;background:#EFECE6;overflow:hidden;cursor:pointer}
+  .img-box{position:relative;height:210px;background:#EFECE6;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .img-box img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
   .card:hover .img-box img{transform:scale(1.05)}
-  .tag-use{position:absolute;top:10px;left:10px;background:rgba(20,20,20,.85);color:#D4AF37;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+  .tag-use{position:absolute;top:10px;left:10px;background:rgba(20,20,20,.85);color:#D4AF37;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;z-index:2}
   .info{padding:15px;flex:1;display:flex;flex-direction:column}
   .brand{font-size:11px;color:#7A746B;text-transform:uppercase;font-weight:700;letter-spacing:1px}
   .title{font-size:17px;font-weight:700;margin:4px 0;cursor:pointer}
@@ -38,6 +39,7 @@
   .sz{padding:7px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
   .sz.active{background:#141414;color:#D4AF37;border-color:#141414}
   .inp{width:100%;padding:11px;margin-top:8px;border:1px solid #D5CFC2;border-radius:8px;font-size:14px}
+  .cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
   footer{background:#141414;color:#A8A49C;text-align:center;padding:24px 16px;font-size:13px}
 </style>
 </head>
@@ -60,10 +62,11 @@
   </div>
   <div id="list" class="grid"></div>
 </div>
+
 <div id="detailModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="box">
     <button class="close" onclick="document.getElementById('detailModal').style.display='none'">×</button>
-    <img id="dImg" style="width:100%;height:210px;object-fit:cover;border-radius:10px;margin-bottom:12px" onerror="this.onerror=null;this.src='https://unsplash.com'">
+    <img id="dImg" style="width:100%;height:210px;object-fit:cover;border-radius:10px;margin-bottom:12px">
     <div id="dBrand" class="brand"></div>
     <h2 id="dName" style="margin:4px 0 8px"></h2>
     <p id="dDesc" style="font-size:14px;color:#555;margin-bottom:10px"></p>
@@ -76,6 +79,7 @@
     <button class="btn-gold" style="width:100%;padding:12px" onclick="addFromDetail()">Thêm vào giỏ hàng</button>
   </div>
 </div>
+
 <div id="cartBox" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="box">
     <button class="close" onclick="document.getElementById('cartBox').style.display='none'">×</button>
@@ -90,20 +94,158 @@
     </form>
   </div>
 </div>
+
 <footer>
   <div style="color:#D4AF37;font-weight:bold;font-size:16px;margin-bottom:4px">L'ESSENCE PERFUMERY</div>
   <div>Chuyên nước hoa chính hãng cho giới trẻ 20–35 tuổi • Giao hàng toàn quốc</div>
 </footer>
+
 <script>
-const FALLBACK_IMG = "https://unsplash.com";
+// Hàm tạo ảnh vector chai nước hoa sắc nét, không phụ thuộc link mạng
+function makeBottleImg(bg1, bg2, bottleColor, labelText) {
+  const svg = `<svg xmlns="http://w3.org" width="400" height="300" viewBox="0 0 400 300">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${bg1}"/>
+        <stop offset="100%" stop-color="${bg2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="300" fill="url(#bg)"/>
+    <circle cx="200" cy="155" r="95" fill="rgba(255,255,255,0.18)"/>
+    <rect x="182" y="55" width="36" height="24" rx="4" fill="#1A1A1A"/>
+    <rect x="190" y="79" width="20" height="14" fill="#D4AF37"/>
+    <rect x="145" y="93" width="110" height="145" rx="14" fill="${bottleColor}" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+    <rect x="160" y="125" width="80" height="75" rx="6" fill="#FFFFFF" fill-opacity="0.92"/>
+    <text x="200" y="156" font-family="sans-serif" font-size="11" font-weight="bold" fill="#141414" text-anchor="middle">L'ESSENCE</text>
+    <text x="200" y="175" font-family="sans-serif" font-size="10" fill="#666666" text-anchor="middle">${labelText}</text>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
 
 const sp = [
-  {id:1, n:"Club de Nuit Intense Man", b:"Armaf", c:"Nam", u:"Gặp đối tác / Tiệc", p10:145000, p100:890000, m:"Chanh vàng, Dứa, Gỗ bạch dương, Xạ hương", d:"Mùi hương nam tính, chững chạc và thu hút ánh nhìn ngay lần đầu gặp mặt.", img:"https://unsplash.com"},
-  {id:2, n:"Nautica Voyage EDT", b:"Nautica", c:"Nam", u:"Đi làm văn phòng", p10:110000, p100:650000, m:"Táo xanh, Lá sen, Gỗ tuyết tùng, Xạ hương", d:"Tươi mát, sạch sẽ như áo sơ mi trắng, cực kỳ dễ chịu trong phòng máy lạnh.", img:"https://unsplash.com"},
-  {id:3, n:"Zara Seoul 532-8", b:"Zara", c:"Nam", u:"Năng động hằng ngày", p10:120000, p100:590000, m:"Quýt hồng, Hoa oải hương, Hổ phách", d:"Trẻ trung, hiện đại, phù hợp cho các bạn nam 20–30 tuổi đi làm và cà phê.", img:"https://unsplash.com"},
-  {id:4, n:"Zara Femme EDP", b:"Zara", c:"Nữ", u:"Đi làm văn phòng", p10:120000, p100:580000, m:"Hoa mẫu đơn, Vani, Gỗ đàn hương, Xạ hương", d:"Nhẹ nhàng, ấm áp và thanh lịch, tạo cảm giác gần gũi với đồng nghiệp.", img:"https://unsplash.com"},
-  {id:5, n:"Elizabeth Arden White Tea", b:"Elizabeth Arden", c:"Nữ", u:"Giao tiếp / Công sở", p10:135000, p100:780000, m:"Trà trắng, Cam Bergamot, Hoa diên vĩ", d:"Hương trà trắng tinh khôi, thư giãn và tạo thiện cảm tốt khi trò chuyện.", img:"https://unsplash.com"},
-  {id:6, n:"Lattafa Yara Pink", b:"Lattafa", c:"Nữ", u:"Hẹn hò / Dạo phố", p10:130000, p100:750000, m:"Hoa lan, Quả nhiệt đới, Vani kem, Xạ hương", d:"Ngọt ngào, nữ tính và cuốn hút dành cho những buổi hẹn hò cuối tuần.", img:"https://unsplash.com"},
-  {id:7, n:"CK One EDT", b:"Calvin Klein", c:"Unisex", u:"Năng động hằng ngày", p10:125000, p100:720000, m:"Cam chanh, Trà xanh, Hoa nhài, Xạ hương", d:"Mùi hương quốc dân tươi mát, phóng khoáng cho cả nam và nữ.", img:"https://unsplash.com"},
-  {id:8, n:"Lattafa Khamrah", b:"Lattafa", c:"Unisex", u:"Tiệc tối / Sự kiện", p10:150000, p100:890000, m:"Quế, Nhục đậu khấu, Chà là, Vani, Đậu Tonka", d:"Ấm áp, sang trọng và nổi bật giữa đám đông trong các buổi tiệc tối.", img:"https://unsplash.com"},
-  {id:9, n:"Afnan 9PM EDP", b:"Afnan", c:"Nam", u:"Hẹn hò / Giao lưu", p10:140000, p100:820000, m:"Táo, Quế, Hoa oải hương, Vani, Hổ phách", d:"Ngọt ấm quyến rũ, giúp các chàng trai tự tin ghi điểm khi giao tiếp.", img:"https://unsplash.com"},
+  {id:1, n:"Club de Nuit Intense Man", b:"Armaf", c:"Nam", u:"Gặp đối tác / Tiệc", p10:145000, p100:890000, m:"Chanh vàng, Dứa, Gỗ bạch dương, Xạ hương", d:"Mùi hương nam tính, chững chạc và thu hút ánh nhìn ngay lần đầu gặp mặt.", img:makeBottleImg("#232526","#414345","#1E1E1E","ARMAF")},
+  {id:2, n:"Nautica Voyage EDT", b:"Nautica", c:"Nam", u:"Đi làm văn phòng", p10:110000, p100:650000, m:"Táo xanh, Lá sen, Gỗ tuyết tùng, Xạ hương", d:"Tươi mát, sạch sẽ như áo sơ mi trắng, cực kỳ dễ chịu trong phòng máy lạnh.", img:makeBottleImg("#E0F2FE","#BAE6FD","#38BDF8","NAUTICA")},
+  {id:3, n:"Zara Seoul 532-8", b:"Zara", c:"Nam", u:"Năng động hằng ngày", p10:120000, p100:590000, m:"Quýt hồng, Hoa oải hương, Hổ phách", d:"Trẻ trung, hiện đại, phù hợp cho các bạn nam 20–30 tuổi đi làm và cà phê.", img:makeBottleImg("#E2E8F0","#CBD5E1","#475569","ZARA SEOUL")},
+  {id:4, n:"Zara Femme EDP", b:"Zara", c:"Nữ", u:"Đi làm văn phòng", p10:120000, p100:580000, m:"Hoa mẫu đơn, Vani, Gỗ đàn hương, Xạ hương", d:"Nhẹ nhàng, ấm áp và thanh lịch, tạo cảm giác gần gũi với đồng nghiệp.", img:makeBottleImg("#FCE7F3","#FBCFE8","#F472B6","ZARA FEMME")},
+  {id:5, n:"Elizabeth Arden White Tea", b:"Elizabeth Arden", c:"Nữ", u:"Giao tiếp / Công sở", p10:135000, p100:780000, m:"Trà trắng, Cam Bergamot, Hoa diên vĩ", d:"Hương trà trắng tinh khôi, thư giãn và tạo thiện cảm tốt khi trò chuyện.", img:makeBottleImg("#F8FAFC","#E2E8F0","#CBD5E1","WHITE TEA")},
+  {id:6, n:"Lattafa Yara Pink", b:"Lattafa", c:"Nữ", u:"Hẹn hò / Dạo phố", p10:130000, p100:750000, m:"Hoa lan, Quả nhiệt đới, Vani kem, Xạ hương", d:"Ngọt ngào, nữ tính và cuốn hút dành cho những buổi hẹn hò cuối tuần.", img:makeBottleImg("#FFE4E6","#FECDD3","#FB7185","YARA PINK")},
+  {id:7, n:"CK One EDT", b:"Calvin Klein", c:"Unisex", u:"Năng động hằng ngày", p10:125000, p100:720000, m:"Cam chanh, Trà xanh, Hoa nhài, Xạ hương", d:"Mùi hương quốc dân tươi mát, phóng khoáng cho cả nam và nữ.", img:makeBottleImg("#ECFDF5","#D1FAE5","#34D399","CK ONE")},
+  {id:8, n:"Lattafa Khamrah", b:"Lattafa", c:"Unisex", u:"Tiệc tối / Sự kiện", p10:150000, p100:890000, m:"Quế, Nhục đậu khấu, Chà là, Vani, Đậu Tonka", d:"Ấm áp, sang trọng và nổi bật giữa đám đông trong các buổi tiệc tối.", img:makeBottleImg("#FEF3C7","#FDE68A","#D97706","KHAMRAH")},
+  {id:9, n:"Afnan 9PM EDP", b:"Afnan", c:"Nam", u:"Hẹn hò / Giao lưu", p10:140000, p100:820000, m:"Táo, Quế, Hoa oải hương, Vani, Hổ phách", d:"Ngọt ấm quyến rũ, giúp các chàng trai tự tin ghi điểm khi giao tiếp.", img:makeBottleImg("#1E1B4B","#312E81","#1E293B","AFNAN 9PM")},
+  {id:10, n:"Salvatore Ferragamo Signorina", b:"Ferragamo", c:"Nữ", u:"Thanh lịch / Dự tiệc", p10:155000, p100:950000, m:"Lý chua đỏ, Hoa nhài, Bánh Panna Cotta", d:"Ngọt ngào tinh tế chuẩn phong cách tiểu thư Ý hiện đại.", img:makeBottleImg("#FFF1F2","#FFE4E6","#FDA4AF","SIGNORINA")},
+  {id:11, n:"Zara Vibrant Leather", b:"Zara", c:"Nam", u:"Công sở / Lịch lãm", p10:130000, p100:690000, m:"Cam Bergamot, Tre, Da thuộc", d:"Tươi sáng, nam tính và gọn gàng, rất dễ dùng trong môi trường công sở.", img:makeBottleImg("#F5F5F4","#E7E5E4","#78716C","VIBRANT")},
+  {id:12, n:"Al Haramain Amber Oud Gold", b:"Al Haramain", c:"Unisex", u:"Nổi bật / Hẹn hò", p10:165000, p100:990000, m:"Cam Bergamot, Dưa lưới, Dứa, Vani, Xạ hương", d:"Hương trái cây nhiệt đới ngọt thanh, lưu hương cực lâu suốt cả ngày.", img:makeBottleImg("#FEF9C3","#FEF08A","#EAB308","AMBER OUD")}
+];
+
+let curCat = 'All';
+let cart = [];
+let curItem = null;
+let curSize = 10;
+
+const fmt = n => n.toLocaleString('vi-VN') + 'đ';
+
+function render() {
+  const kw = document.getElementById('kw').value.toLowerCase().trim();
+  const filtered = sp.filter(x => {
+    const matchCat = curCat === 'All' || x.c === curCat;
+    const matchKw = !kw || x.n.toLowerCase().includes(kw) || x.b.toLowerCase().includes(kw) || x.u.toLowerCase().includes(kw) || x.m.toLowerCase().includes(kw);
+    return matchCat && matchKw;
+  });
+
+  document.getElementById('list').innerHTML = filtered.map(x => `
+    <div class="card">
+      <div class="img-box" onclick="openDetail(${x.id})">
+        <span class="tag-use">${x.u}</span>
+        <img src="${x.img}" alt="${x.n}">
+      </div>
+      <div class="info">
+        <div class="brand">${x.b} • ${x.c}</div>
+        <div class="title" onclick="openDetail(${x.id})">${x.n}</div>
+        <div class="notes">${x.m}</div>
+        <div class="row">
+          <div class="price">Từ ${fmt(x.p10)}</div>
+          <button class="add" onclick="openDetail(${x.id})">Chọn mua</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<p style="grid-column:1/-1;text-align:center;color:#777">Không tìm thấy sản phẩm phù hợp.</p>';
+}
+
+function setCat(cat, btn) {
+  curCat = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function openDetail(id) {
+  curItem = sp.find(x => x.id === id);
+  document.getElementById('dImg').src = curItem.img;
+  document.getElementById('dBrand').innerText = curItem.b + ' • ' + curItem.c;
+  document.getElementById('dName').innerText = curItem.n;
+  document.getElementById('dDesc').innerText = curItem.d;
+  document.getElementById('dNotes').innerText = curItem.m;
+  pick(10);
+  document.getElementById('detailModal').style.display = 'flex';
+}
+
+function pick(sz) {
+  curSize = sz;
+  document.getElementById('b10').classList.toggle('active', sz === 10);
+  document.getElementById('b100').classList.toggle('active', sz === 100);
+  document.getElementById('dPrice').innerText = fmt(sz === 10 ? curItem.p10 : curItem.p100);
+}
+
+function addFromDetail() {
+  const price = curSize === 10 ? curItem.p10 : curItem.p100;
+  const key = curItem.id + '-' + curSize;
+  const exist = cart.find(i => i.key === key);
+  if (exist) exist.qty++;
+  else cart.push({ key, name: `${curItem.n} (${curSize}ml)`, price, qty: 1 });
+  
+  updateCartCount();
+  document.getElementById('detailModal').style.display = 'none';
+}
+
+function updateCartCount() {
+  document.getElementById('cnt').innerText = cart.reduce((s, i) => s + i.qty, 0);
+}
+
+function openCart() {
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<p style="color:#777;font-size:14px">Giỏ hàng đang trống.</p>';
+    document.getElementById('total').innerText = '0đ';
+  } else {
+    box.innerHTML = cart.map((i, idx) => `
+      <div class="cart-row">
+        <div><b>${i.name}</b><br><small>${fmt(i.price)} x ${i.qty}</small></div>
+        <button onclick="removeCart(${idx})" style="border:none;background:none;color:#c00;cursor:pointer;font-weight:bold">Xóa</button>
+      </div>
+    `).join('');
+    const sum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('total').innerText = fmt(sum);
+  }
+  document.getElementById('cartBox').style.display = 'flex';
+}
+
+function removeCart(idx) {
+  cart.splice(idx, 1);
+  updateCartCount();
+  openCart();
+}
+
+function datHang(e) {
+  e.preventDefault();
+  if (!cart.length) return alert('Vui lòng thêm sản phẩm vào giỏ hàng trước!');
+  alert('Đặt hàng thành công! Cảm ơn ' + document.getElementById('ten').value + ', L\'ESSENCE sẽ sớm liên hệ xác nhận.');
+  cart = [];
+  updateCartCount();
+  e.target.reset();
+  document.getElementById('cartBox').style.display = 'none';
+}
+
+render();
+</script>
+</body>
+</html>
