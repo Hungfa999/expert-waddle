@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ESSENCE - Thế Giới Nước Hoa Chính Hãng</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c59d5f;
+            --bg: #f8f7f4;
+            --white: #ffffff;
+            --gray: #666666;
+            --border: #e5e5e5;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--primary); line-height: 1.6; }
+        
+        /* Header */
+        header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; color: var(--accent); }
+        .cart-btn {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Banner */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://unsplash.com') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 10px; color: var(--accent); }
+        .hero p { font-size: 1rem; max-width: 600px; margin: 0 auto; opacity: 0.9; }
+
+        /* Controls: Search & Filter */
+        .controls {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Product Grid */
+        .container { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #eee;
+            cursor: pointer;
+        }
+        .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+        .brand { font-size: 0.8rem; color: var(--accent); font-weight: bold; text-transform: uppercase; }
+        .title { font-size: 1.05rem; font-weight: bold; margin: 4px 0; cursor: pointer; }
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--gray);
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        .price { font-size: 1.1rem; font-weight: bold; color: #b12704; margin-top: auto; margin-bottom: 12px; }
+        .btn-group { display: flex; gap: 8px; }
+        .btn-add {
+            flex: 1;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-add:hover { background: var(--accent); color: var(--primary); }
+        .btn-detail {
+            background: #f0f0f0;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Modal (Cart & Product Detail) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+        }
+        .qty-controls button {
+            width: 26px; height: 26px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+        }
+        .checkout-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+        .btn-checkout {
+            width: 100%;
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            position: fixed;
+            z-index: 300;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 4px solid var(--accent);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.3s, fadeout 0.3s 2.2s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        footer { background: var(--primary); color: #aaa; text-align: center; padding: 25px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">L'ESSENCE</div>
+        <button class="cart-btn" onclick="openCart()">
+            🛒 Giỏ hàng (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <section class="hero">
+        <h1>Nghệ Thuật Mùi Hương Đích Thực</h1>
+        <p>Bộ sưu tập 20 dòng nước hoa kinh điển dành cho phái mạnh, phái đẹp và phong cách Unisex hiện đại.</p>
+    </section>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="Tìm tên nước hoa, thương hiệu (VD: Dior, Chanel...)" oninput="filterProducts()">
+        <div class="filters">
+            <button class="filter-btn active" onclick="setCategory('All', this)">Tất cả (20)</button>
+            <button class="filter-btn" onclick="setCategory('Nam', this)">Nước hoa Nam</button>
+            <button class="filter-btn" onclick="setCategory('Nữ', this)">Nước hoa Nữ</button>
+            <button class="filter-btn" onclick="setCategory('Unisex', this)">Unisex</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <!-- Modal Chi tiết sản phẩm -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+            <div id="detailBody"></div>
+        </div>
+    </div>
+
+    <!-- Modal Giỏ hàng & Thanh toán -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+            <h2 style="margin-bottom: 15px;">Giỏ Hàng Của Bạn</h2>
+            <div id="cartItems"></div>
+            <h3 style="margin: 15px 0; text-align: right;">Tổng cộng: <span id="cartTotal" style="color: #b12704;">0₫</span></h3>
+            
+            <form class="checkout-form" onsubmit="placeOrder(event)">
+                <h4>Thông tin giao hàng</h4>
+                <input type="text" id="custName" placeholder="Họ và tên người nhận" required>
+                <input type="tel" id="custPhone" placeholder="Số điện thoại" required>
