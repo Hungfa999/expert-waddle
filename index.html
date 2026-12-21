@@ -18,23 +18,21 @@
     --border: #E2DDD2;
     --sale-red: #D92D20;
   }
-  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  body{background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:76px}
-  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+  body{background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:76px;text-rendering:optimizeLegibility}
+  h1,h2,h3,.serif{font-family:"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-0.01em}
 
-  /* Marquee Topbar */
   .marquee-bar{background:#0B140E;color:#E8DFC5;font-size:12px;padding:8px 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(212,175,55,.3)}
   .marquee-track{display:inline-block;animation:marquee 28s linear infinite}
   .marquee-track span{margin:0 36px}
   .marquee-track b{color:var(--gold)}
   @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-  /* Header & Dropdown Menu */
   header{background:var(--forest);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:85;box-shadow:0 4px 20px rgba(0,0,0,.25)}
   .brand-area{display:flex;align-items:center;gap:12px}
   .mobile-toggle{display:none;background:none;border:1px solid rgba(212,175,55,.4);color:var(--gold);font-size:20px;padding:4px 10px;border-radius:8px;cursor:pointer}
   .brand{cursor:pointer}
-  .logo{color:var(--gold);font-size:23px;font-weight:800;letter-spacing:3px;font-family:Georgia,serif;line-height:1.1}
+  .logo{color:var(--gold);font-size:23px;font-weight:800;letter-spacing:3px;line-height:1.1}
   .sub-logo{color:#B8C2BA;font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
 
   .nav-menu{display:flex;gap:4px;align-items:center}
@@ -43,7 +41,6 @@
   .nav-btn:hover,.nav-btn.active{color:var(--gold);background:rgba(212,175,55,.12)}
   .nav-btn.active{font-weight:700}
 
-  /* Dropdown Menu */
   .dropdown{position:absolute;top:100%;left:0;background:#1A2E20;border:1px solid rgba(212,175,55,.3);border-radius:12px;min-width:220px;padding:8px;display:none;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:95}
   .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:flex}
   .drop-link{background:none;border:none;color:#E4E8E5;text-align:left;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s}
@@ -55,23 +52,19 @@
   .btn-gold{background:var(--gold);color:var(--forest);border:none;padding:9px 17px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
   .btn-gold:hover{background:var(--gold-bright);transform:translateY(-1px)}
 
-  /* Flash Sale Strip (Shopee / TGDĐ style) */
   .flash-strip{background:linear-gradient(90deg,#7A1212 0%,#B42318 50%,#7A1212 100%);color:#fff;padding:9px 20px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.18)}
   .flash-tag{background:var(--gold);color:var(--forest);font-weight:900;padding:2px 8px;border-radius:99px;font-size:11px;letter-spacing:.6px}
   .cd-group{display:inline-flex;align-items:center;gap:4px;font-weight:800}
   .cd-box{background:#142419;color:var(--gold);padding:2px 6px;border-radius:5px;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
 
-  /* Mobile Drawer Menu */
   .mobile-drawer{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:110;display:none}
   .drawer-panel{background:var(--forest);width:270px;height:100%;padding:24px 18px;display:flex;flex-direction:column;gap:8px;border-right:2px solid var(--gold)}
   .drawer-panel button{background:none;border:none;color:#fff;text-align:left;padding:12px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
 
-  /* Page Transitions */
   .page-view{display:none;animation:fadeUp .35s ease}
   .page-view.active{display:block}
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
-  /* Hero Section */
   .hero{background:radial-gradient(circle at 80% 25%,#26422F 0%,#0F1B13 100%);color:#fff;padding:64px 24px;border-bottom:3px solid var(--gold)}
   .hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
   .badge-est{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:rgba(212,175,55,.12);padding:5px 14px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:1px;margin-bottom:16px}
@@ -82,18 +75,15 @@
   .hero-showcase{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:20px}
   .hero-showcase img{width:100%;height:260px;object-fit:cover;border-radius:12px;margin-bottom:14px}
 
-  /* Youth Promo Banner & Combo Strip */
   .promo-banner{background:linear-gradient(90deg,#1F3827 0%,#2F4F39 100%);color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:36px;border:1px solid var(--gold)}
   .promo-banner h3{color:var(--gold);font-size:21px;margin-bottom:4px}
 
-  /* Container & Titles */
   .container{max-width:1160px;margin:0 auto;padding:44px 24px}
   .sec-title{text-align:center;margin-bottom:32px}
   .sec-title span{color:#8C6D1F;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:6px}
   .sec-title h2{font-size:29px;color:var(--forest);margin-bottom:8px}
   .sec-title p{color:var(--muted);font-size:14.5px;max-width:600px;margin:0 auto}
 
-  /* Product Grid & Cards */
   .filter-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px;background:#fff;padding:14px;border-radius:14px;border:1px solid var(--border)}
   .search-inp{flex:1;min-width:230px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px}
   .cat-pills{display:flex;gap:8px;flex-wrap:wrap}
@@ -116,12 +106,10 @@
   .p-price{font-size:16px;font-weight:800;color:var(--forest)}
   .btn-quick{background:var(--forest);color:var(--gold);border:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
 
-  /* Quiz Box */
   .quiz-card{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:30px;max-width:680px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.06)}
   .quiz-opt{display:block;width:100%;text-align:left;padding:13px 16px;margin-top:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--cream);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
   .quiz-opt:hover{border-color:var(--forest);background:#EAE5D9}
 
-  /* Corporate & Tech Cards */
   .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
   .contact-grid{display:grid;grid-template-columns:1fr 2fr;gap:24px}
   .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
@@ -133,12 +121,10 @@
   .dark-card h3{color:var(--gold);font-size:19px;margin-bottom:12px}
   .dark-card p,.dark-card li{font-size:14px;color:#CFD6D1;line-height:1.65}
 
-  /* Cart Rows */
   .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sand);font-size:13.5px}
   .qty-box{display:flex;align-items:center;gap:6px}
   .qty-btn{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--cream);font-weight:700;cursor:pointer}
 
-  /* Floating Ad Card (TGDĐ/Shopee style) + Controls */
   .float-stack{position:fixed;bottom:78px;right:18px;z-index:92;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
   .float-ad-card{width:228px;background:#fff;border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.28);animation:fadeUp .35s ease}
   .float-ad-head{background:var(--forest);color:var(--gold);padding:7px 11px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
@@ -149,14 +135,12 @@
   .float-pill{background:var(--forest);color:var(--gold);border:1.5px solid var(--gold);padding:10px 15px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;align-items:center;gap:6px}
   .float-pill.promo{background:var(--gold);color:var(--forest);border-color:var(--forest)}
 
-  /* Sticky Bottom Ad Bar */
   .sticky-ad-bar{position:fixed;left:0;right:0;bottom:0;z-index:91;background:linear-gradient(90deg,#0F1B13 0%,#1F3827 55%,#0F1B13 100%);color:#fff;border-top:2px solid var(--gold);padding:10px 18px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.28)}
   .sticky-ad-bar.hidden{display:none}
   .sticky-ad-close{background:rgba(255,255,255,.12);border:none;color:#fff;width:26px;height:26px;border-radius:99px;cursor:pointer;font-size:15px;line-height:1}
 
   .social-toast{position:fixed;bottom:78px;left:18px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;box-shadow:0 10px 25px rgba(0,0,0,.15);z-index:88;max-width:310px;font-size:12.5px;display:none;animation:fadeUp .4s ease}
 
-  /* Modals */
   .modal{position:fixed;inset:0;background:rgba(10,18,13,.78);display:none;justify-content:center;align-items:center;padding:16px;z-index:120;backdrop-filter:blur(3px)}
   .m-box{background:#fff;padding:26px;border-radius:18px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)}
   .close{position:absolute;top:14px;right:18px;border:none;background:none;font-size:26px;cursor:pointer;color:#666}
@@ -166,7 +150,6 @@
   .inp{width:100%;padding:11px 13px;margin-top:9px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--cream)}
   .hp-trap{position:absolute;left:-9999px;opacity:0;pointer-events:none}
 
-  /* Footer */
   footer{background:#0B140E;color:#A8B2AB;padding:48px 24px 24px;font-size:13.5px;border-top:3px solid var(--gold)}
   .f-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
   .f-col h4{color:var(--gold);font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
@@ -232,7 +215,6 @@
   </div>
 </header>
 
-<!-- Flash Sale Countdown Strip -->
 <div class="flash-strip">
   <span class="flash-tag">FLASH SALE 21.12</span>
   <span>Combo 3x10ml chỉ <b>399.000đ</b> + Mã <b>HUNGFA10</b> giảm thêm 10%</span>
@@ -424,7 +406,6 @@
   </div>
 </section>
 
-<!-- Popup Quảng Cáo Khai Trương -->
 <div id="promoPopup" class="modal" onclick="if(event.target===this)closePromo()">
   <div class="m-box" style="text-align:center;border:2px solid var(--gold);background:linear-gradient(180deg,#142419 0%,#1E3525 100%);color:#fff">
     <button class="close" style="color:#fff" onclick="closePromo()">×</button>
@@ -439,10 +420,8 @@
   </div>
 </div>
 
-<!-- Social Proof Toast -->
 <div id="socialToast" class="social-toast"></div>
 
-<!-- Floating Ad Card + Quick Buttons -->
 <div class="float-stack">
   <div id="floatAdCard" class="float-ad-card">
     <div class="float-ad-head">
@@ -460,7 +439,6 @@
   <button class="float-pill" onclick="goPage('quiz')">✨ Test mùi hợp gu</button>
 </div>
 
-<!-- Sticky Bottom Ad Bar (Shopee / TGDĐ style) -->
 <div id="stickyAdBar" class="sticky-ad-bar">
   <span class="flash-tag">ƯU ĐÃI TÂN GIA</span>
   <span style="font-size:13px">Nhập <b>HUNGFA10</b> giảm <b>10%</b> • Tặng mẫu thử khi đặt Combo Discovery</span>
@@ -468,7 +446,6 @@
   <button class="sticky-ad-close" onclick="document.getElementById('stickyAdBar').classList.add('hidden')" aria-label="Đóng banner">×</button>
 </div>
 
-<!-- Modal Chi Tiết Sản Phẩm -->
 <div id="detailModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
     <button class="close" onclick="document.getElementById('detailModal').style.display='none'">×</button>
@@ -490,7 +467,6 @@
   </div>
 </div>
 
-<!-- Modal Giỏ Hàng -->
 <div id="cartBox" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
     <button class="close" onclick="document.getElementById('cartBox').style.display='none'">×</button>
@@ -522,7 +498,6 @@
   </div>
 </div>
 
-<!-- Modal Tra Cứu Đơn -->
 <div id="trackModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
     <button class="close" onclick="document.getElementById('trackModal').style.display='none'">×</button>
@@ -562,13 +537,11 @@
 </footer>
 
 <script>
-// ===== LỚP 1: CHỐNG XSS & VALIDATION =====
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[m]));
 const isValidVNPhone = p => /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/.test(p.replace(/\s+/g,''));
 
-// ===== LỚP 2: RATE LIMIT & TOÀN VẸN GIÁ =====
 const _rate = {};
 function checkRate(key, maxCount, windowMs){
   const now = Date.now();
@@ -586,8 +559,8 @@ function makePlaceholder(label, accent){
     <circle cx="300" cy="180" r="95" fill="none" stroke="${accent}" stroke-width="2" opacity="0.65"/>
     <rect x="262" y="120" width="76" height="125" rx="14" fill="#FAF8F3" opacity="0.92"/>
     <rect x="282" y="92" width="36" height="28" rx="5" fill="${accent}"/>
-    <text x="300" y="315" text-anchor="middle" fill="#E8C552" font-family="Georgia,serif" font-size="24" font-weight="bold">L'ESSENCE</text>
-    <text x="300" y="348" text-anchor="middle" fill="#E4E8E5" font-family="sans-serif" font-size="16">${label}</text>
+    <text x="300" y="315" text-anchor="middle" fill="#E8C552" font-family="Arial,sans-serif" font-size="24" font-weight="bold">L'ESSENCE</text>
+    <text x="300" y="348" text-anchor="middle" fill="#E4E8E5" font-family="Arial,sans-serif" font-size="16">${label}</text>
   </svg>`;
   return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
 }
@@ -634,7 +607,6 @@ function sanitizeCart(raw){
   return valid;
 }
 
-// ===== LỚP 3: CHECKSUM SHA-256 & CAPTCHA =====
 async function signData(payload){
   const salt = 'HUNGFA_2026_LESSENCE_V1';
   const enc = new TextEncoder().encode(JSON.stringify(payload) + '|' + salt);
@@ -837,195 +809,4 @@ function renderCart(){
   const box = document.getElementById('cartItems');
   if(!cart.length){
     box.innerHTML = '<p style="color:var(--muted);padding:12px 0">Giỏ hàng đang trống.</p>';
-  } else {
-    box.innerHTML = cart.map(x => `
-      <div class="cart-row">
-        <div>
-          <div style="font-weight:700;color:var(--forest)">${esc(x.name)}</div>
-          <div style="color:var(--muted);font-size:12px">${fmt(x.price)}</div>
-        </div>
-        <div class="qty-box">
-          <button class="qty-btn" type="button" onclick="changeQty('${esc(x.key)}',-1)">-</button>
-          <span>${x.qty}</span>
-          <button class="qty-btn" type="button" onclick="changeQty('${esc(x.key)}',1)">+</button>
-        </div>
-      </div>`).join('');
-  }
-  const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
-  const disc = Math.round(sub * promoRate);
-  const afterDisc = sub - disc;
-  const ship = sub === 0 || afterDisc >= 500000 ? 0 : 30000;
-  document.getElementById('subTotal').textContent = fmt(sub);
-  document.getElementById('discVal').textContent = '-' + fmt(disc);
-  document.getElementById('shipVal').textContent = ship === 0 ? 'Miễn phí' : fmt(ship);
-  document.getElementById('total').textContent = fmt(afterDisc + ship);
-}
-
-function datHang(e){
-  e.preventDefault();
-  if(document.getElementById('hp_order')?.value) return;
-  if(!checkRate('order', 2, 30000)) return alert('Bạn thao tác quá nhanh. Vui lòng đợi 30 giây.');
-  if(!cart.length) return alert('Vui lòng thêm sản phẩm vào giỏ hàng.');
-
-  const capInp = document.getElementById('capInp').value.trim().toUpperCase();
-  if(capInp !== curCap){
-    genCaptcha();
-    return alert('Mã xác nhận chưa đúng. Vui lòng nhập lại.');
-  }
-
-  const name = document.getElementById('ten').value.trim();
-  const phone = document.getElementById('sdt').value.trim();
-  const addr = document.getElementById('dc').value.trim();
-
-  if(name.length < 2) return alert('Họ tên không hợp lệ.');
-  if(!isValidVNPhone(phone)) return alert('Số điện thoại Việt Nam chưa đúng định dạng (VD: 0901234567).');
-  if(addr.length < 8) return alert('Vui lòng nhập địa chỉ giao hàng chi tiết hơn.');
-
-  cart = sanitizeCart(cart);
-  const code = 'HFA-' + Math.floor(100000 + Math.random() * 900000);
-  const order = {
-    code,
-    name: esc(name),
-    phone: esc(phone),
-    addr: esc(addr),
-    total: document.getElementById('total').textContent,
-    status: 'Đã tiếp nhận (COD)',
-    createdAt: new Date().toLocaleString('vi-VN')
-  };
-  orders.unshift(order);
-  saveSecure('hungfa_orders_sec', orders);
-  cart = [];
-  promoRate = 0;
-  saveCart();
-  document.getElementById('cartBox').style.display = 'none';
-  e.target.reset();
-  genCaptcha();
-  alert(`Đặt hàng thành công! Mã đơn của bạn: ${code}`);
-}
-
-function openTrack(){
-  const res = document.getElementById('trackResult');
-  if(orders.length){
-    document.getElementById('trackCode').value = orders[0].code;
-    doTrack();
-  } else {
-    res.innerHTML = '<p style="color:var(--muted)">Chưa có đơn hàng nào được lưu trên trình duyệt này.</p>';
-  }
-  document.getElementById('trackModal').style.display = 'flex';
-}
-
-function doTrack(){
-  const res = document.getElementById('trackResult');
-  if(!checkRate('track', 6, 60000)){
-    res.innerHTML = '<p style="color:#B02A37">Bạn tra cứu quá nhiều lần. Vui lòng thử lại sau 60 giây.</p>';
-    return;
-  }
-  const code = document.getElementById('trackCode').value.trim().toUpperCase();
-  if(!/^HFA-\d{6}$/.test(code)){
-    res.innerHTML = '<p style="color:#B02A37">Định dạng mã không hợp lệ (VD: HFA-123456).</p>';
-    return;
-  }
-  const found = orders.find(o => o.code === code);
-  if(!found){
-    res.innerHTML = `<p style="color:#B02A37">Không tìm thấy mã <b>${esc(code)}</b>.</p>`;
-    return;
-  }
-  res.innerHTML = `
-    <div style="background:var(--cream);padding:12px;border-radius:10px;border:1px solid var(--border)">
-      <div><b>Mã đơn:</b> ${esc(found.code)}</div>
-      <div><b>Trạng thái:</b> ${esc(found.status)}</div>
-      <div><b>Người nhận:</b> ${esc(found.name)} (${esc(found.phone)})</div>
-      <div><b>Tổng tiền:</b> ${esc(found.total)}</div>
-      <div><b>Thời gian:</b> ${esc(found.createdAt)}</div>
-    </div>`;
-}
-
-function showQuizResult(id){
-  const item = sp.find(x => x.id === id);
-  if(!item) return;
-  document.getElementById('quizRes').innerHTML = `
-    <div style="background:var(--cream);border:1px solid var(--gold);border-radius:12px;padding:16px">
-      <div style="font-size:12px;font-weight:700;color:#8C6D1F">GỢI Ý DÀNH RIÊNG CHO BẠN</div>
-      <h4 style="color:var(--forest);font-size:18px;margin:4px 0">${esc(item.n)} (${esc(item.scent)})</h4>
-      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">${esc(item.d)}</p>
-      <button class="btn-gold" onclick="addToCart(${item.id},10)">Thêm chai 10ml (${fmt(item.p10)})</button>
-    </div>`;
-}
-
-function closePromo(){
-  document.getElementById('promoPopup').style.display = 'none';
-}
-
-function copyCodeAndShop(){
-  navigator.clipboard?.writeText('HUNGFA10').catch(() => {});
-  document.getElementById('promoInp').value = 'HUNGFA10';
-  applyPromo();
-  closePromo();
-  goPage('shop');
-}
-
-function toggleFloatAd(show){
-  document.getElementById('floatAdCard').style.display = show ? 'block' : 'none';
-  document.getElementById('floatAdReopen').style.display = show ? 'none' : 'flex';
-}
-
-function startCountdown(){
-  const pad = n => String(n).padStart(2, '0');
-  const tick = () => {
-    const h = Math.floor(flashSec / 3600);
-    const m = Math.floor((flashSec % 3600) / 60);
-    const s = flashSec % 60;
-    document.getElementById('cdH').textContent = pad(h);
-    document.getElementById('cdM').textContent = pad(m);
-    document.getElementById('cdS').textContent = pad(s);
-    flashSec = flashSec > 0 ? flashSec - 1 : 2 * 3600 + 45 * 60;
-  };
-  tick();
-  setInterval(tick, 1000);
-}
-
-function sendContact(e){
-  e.preventDefault();
-  if(document.getElementById('hp_contact')?.value) return;
-  if(!checkRate('contact', 2, 30000)) return alert('Vui lòng đợi 30 giây trước khi gửi lại.');
-  alert('Cảm ơn bạn đã liên hệ Công ty Cổ phần Hùng FA. Đội ngũ tư vấn sẽ phản hồi sớm nhất.');
-  e.target.reset();
-}
-
-const proofSamples = [
-  "Minh Anh (Q.1, TP.HCM) vừa đặt Combo Discovery 3x10ml",
-  "Hoàng Nam (Thủ Đức) vừa chốt L'Essence Sandalwood 50ml",
-  "Thảo Vy (Đà Nẵng) vừa áp dụng mã HUNGFA10 cho Pomelo Zest"
-];
-let proofIdx = 0;
-function startSocialProof(){
-  const toast = document.getElementById('socialToast');
-  setInterval(() => {
-    toast.textContent = "✨ " + proofSamples[proofIdx % proofSamples.length];
-    toast.style.display = 'block';
-    proofIdx++;
-    setTimeout(() => { toast.style.display = 'none'; }, 4200);
-  }, 9000);
-}
-
-renderHome();
-renderShop();
-genCaptcha();
-startCountdown();
-startSocialProof();
-
-if(!sessionStorage.getItem('hungfa_popup_shown')){
-  setTimeout(() => {
-    document.getElementById('promoPopup').style.display = 'flex';
-    sessionStorage.setItem('hungfa_popup_shown', '1');
-  }, 2800);
-}
-
-(async function initSecureState(){
-  cart = sanitizeCart(await loadSecure('hungfa_cart_sec', []));
-  orders = await loadSecure('hungfa_orders_sec', []);
-  saveCart();
-})();
-</script>
-</body>
-</html>
+  } else
