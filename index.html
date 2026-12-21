@@ -22,8 +22,8 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
   .card{background:#fff;border:1px solid #E6E0D4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px rgba(0,0,0,.03)}
   .img-box{position:relative;height:210px;background:#EFECE6;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .img-box img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-  .card:hover .img-box img{transform:scale(1.05)}
+  .img-box svg{width:100%;height:100%;display:block;transition:transform .3s}
+  .card:hover .img-box svg{transform:scale(1.05)}
   .tag-use{position:absolute;top:10px;left:10px;background:rgba(20,20,20,.85);color:#D4AF37;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;z-index:2}
   .info{padding:15px;flex:1;display:flex;flex-direction:column}
   .brand{font-size:11px;color:#7A746B;text-transform:uppercase;font-weight:700;letter-spacing:1px}
@@ -34,7 +34,9 @@
   .add{background:#141414;color:#D4AF37;border:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;justify-content:center;align-items:center;padding:16px;z-index:99}
   .box{background:#fff;padding:20px;border-radius:16px;max-width:420px;width:100%;max-height:88vh;overflow-y:auto;position:relative}
-  .close{position:absolute;top:12px;right:14px;border:none;background:none;font-size:24px;cursor:pointer}
+  .close{position:absolute;top:12px;right:14px;border:none;background:none;font-size:24px;cursor:pointer;z-index:10}
+  .detail-img{width:100%;height:210px;border-radius:10px;overflow:hidden;margin-bottom:12px}
+  .detail-img svg{width:100%;height:100%;display:block}
   .sz-wrap{display:flex;gap:8px;margin:12px 0}
   .sz{padding:7px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
   .sz.active{background:#141414;color:#D4AF37;border-color:#141414}
@@ -66,7 +68,7 @@
 <div id="detailModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="box">
     <button class="close" onclick="document.getElementById('detailModal').style.display='none'">×</button>
-    <img id="dImg" style="width:100%;height:210px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+    <div id="dImg" class="detail-img"></div>
     <div id="dBrand" class="brand"></div>
     <h2 id="dName" style="margin:4px 0 8px"></h2>
     <p id="dDesc" style="font-size:14px;color:#555;margin-bottom:10px"></p>
@@ -101,40 +103,40 @@
 </footer>
 
 <script>
-// Hàm tạo ảnh vector chai nước hoa sắc nét, không phụ thuộc link mạng
-function makeBottleImg(bg1, bg2, bottleColor, labelText) {
-  const svg = `<svg xmlns="http://w3.org" width="400" height="300" viewBox="0 0 400 300">
+// Vẽ SVG trực tiếp vào HTML (không cần xmlns hay link ngoài, hiển thị 100% trên mọi trình duyệt)
+function makeBottleSVG(id, bg1, bg2, bottleColor, labelText) {
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
     <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="bg_${id}" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="${bg1}"/>
         <stop offset="100%" stop-color="${bg2}"/>
       </linearGradient>
     </defs>
-    <rect width="400" height="300" fill="url(#bg)"/>
-    <circle cx="200" cy="155" r="95" fill="rgba(255,255,255,0.18)"/>
-    <rect x="182" y="55" width="36" height="24" rx="4" fill="#1A1A1A"/>
-    <rect x="190" y="79" width="20" height="14" fill="#D4AF37"/>
-    <rect x="145" y="93" width="110" height="145" rx="14" fill="${bottleColor}" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
-    <rect x="160" y="125" width="80" height="75" rx="6" fill="#FFFFFF" fill-opacity="0.92"/>
-    <text x="200" y="156" font-family="sans-serif" font-size="11" font-weight="bold" fill="#141414" text-anchor="middle">L'ESSENCE</text>
-    <text x="200" y="175" font-family="sans-serif" font-size="10" fill="#666666" text-anchor="middle">${labelText}</text>
+    <rect width="400" height="300" fill="url(#bg_${id})"/>
+    <circle cx="200" cy="155" r="95" fill="rgba(255,255,255,0.22)"/>
+    <rect x="182" y="52" width="36" height="25" rx="4" fill="#1A1A1A"/>
+    <rect x="190" y="77" width="20" height="14" fill="#D4AF37"/>
+    <rect x="145" y="91" width="110" height="148" rx="14" fill="${bottleColor}" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/>
+    <rect x="155" y="100" width="12" height="130" rx="6" fill="rgba(255,255,255,0.22)"/>
+    <rect x="162" y="126" width="76" height="76" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+    <text x="200" y="158" font-family="sans-serif" font-size="11" font-weight="800" fill="#141414" text-anchor="middle" letter-spacing="1">L'ESSENCE</text>
+    <text x="200" y="177" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#666666" text-anchor="middle">${labelText}</text>
   </svg>`;
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
 const sp = [
-  {id:1, n:"Club de Nuit Intense Man", b:"Armaf", c:"Nam", u:"Gặp đối tác / Tiệc", p10:145000, p100:890000, m:"Chanh vàng, Dứa, Gỗ bạch dương, Xạ hương", d:"Mùi hương nam tính, chững chạc và thu hút ánh nhìn ngay lần đầu gặp mặt.", img:makeBottleImg("#232526","#414345","#1E1E1E","ARMAF")},
-  {id:2, n:"Nautica Voyage EDT", b:"Nautica", c:"Nam", u:"Đi làm văn phòng", p10:110000, p100:650000, m:"Táo xanh, Lá sen, Gỗ tuyết tùng, Xạ hương", d:"Tươi mát, sạch sẽ như áo sơ mi trắng, cực kỳ dễ chịu trong phòng máy lạnh.", img:makeBottleImg("#E0F2FE","#BAE6FD","#38BDF8","NAUTICA")},
-  {id:3, n:"Zara Seoul 532-8", b:"Zara", c:"Nam", u:"Năng động hằng ngày", p10:120000, p100:590000, m:"Quýt hồng, Hoa oải hương, Hổ phách", d:"Trẻ trung, hiện đại, phù hợp cho các bạn nam 20–30 tuổi đi làm và cà phê.", img:makeBottleImg("#E2E8F0","#CBD5E1","#475569","ZARA SEOUL")},
-  {id:4, n:"Zara Femme EDP", b:"Zara", c:"Nữ", u:"Đi làm văn phòng", p10:120000, p100:580000, m:"Hoa mẫu đơn, Vani, Gỗ đàn hương, Xạ hương", d:"Nhẹ nhàng, ấm áp và thanh lịch, tạo cảm giác gần gũi với đồng nghiệp.", img:makeBottleImg("#FCE7F3","#FBCFE8","#F472B6","ZARA FEMME")},
-  {id:5, n:"Elizabeth Arden White Tea", b:"Elizabeth Arden", c:"Nữ", u:"Giao tiếp / Công sở", p10:135000, p100:780000, m:"Trà trắng, Cam Bergamot, Hoa diên vĩ", d:"Hương trà trắng tinh khôi, thư giãn và tạo thiện cảm tốt khi trò chuyện.", img:makeBottleImg("#F8FAFC","#E2E8F0","#CBD5E1","WHITE TEA")},
-  {id:6, n:"Lattafa Yara Pink", b:"Lattafa", c:"Nữ", u:"Hẹn hò / Dạo phố", p10:130000, p100:750000, m:"Hoa lan, Quả nhiệt đới, Vani kem, Xạ hương", d:"Ngọt ngào, nữ tính và cuốn hút dành cho những buổi hẹn hò cuối tuần.", img:makeBottleImg("#FFE4E6","#FECDD3","#FB7185","YARA PINK")},
-  {id:7, n:"CK One EDT", b:"Calvin Klein", c:"Unisex", u:"Năng động hằng ngày", p10:125000, p100:720000, m:"Cam chanh, Trà xanh, Hoa nhài, Xạ hương", d:"Mùi hương quốc dân tươi mát, phóng khoáng cho cả nam và nữ.", img:makeBottleImg("#ECFDF5","#D1FAE5","#34D399","CK ONE")},
-  {id:8, n:"Lattafa Khamrah", b:"Lattafa", c:"Unisex", u:"Tiệc tối / Sự kiện", p10:150000, p100:890000, m:"Quế, Nhục đậu khấu, Chà là, Vani, Đậu Tonka", d:"Ấm áp, sang trọng và nổi bật giữa đám đông trong các buổi tiệc tối.", img:makeBottleImg("#FEF3C7","#FDE68A","#D97706","KHAMRAH")},
-  {id:9, n:"Afnan 9PM EDP", b:"Afnan", c:"Nam", u:"Hẹn hò / Giao lưu", p10:140000, p100:820000, m:"Táo, Quế, Hoa oải hương, Vani, Hổ phách", d:"Ngọt ấm quyến rũ, giúp các chàng trai tự tin ghi điểm khi giao tiếp.", img:makeBottleImg("#1E1B4B","#312E81","#1E293B","AFNAN 9PM")},
-  {id:10, n:"Salvatore Ferragamo Signorina", b:"Ferragamo", c:"Nữ", u:"Thanh lịch / Dự tiệc", p10:155000, p100:950000, m:"Lý chua đỏ, Hoa nhài, Bánh Panna Cotta", d:"Ngọt ngào tinh tế chuẩn phong cách tiểu thư Ý hiện đại.", img:makeBottleImg("#FFF1F2","#FFE4E6","#FDA4AF","SIGNORINA")},
-  {id:11, n:"Zara Vibrant Leather", b:"Zara", c:"Nam", u:"Công sở / Lịch lãm", p10:130000, p100:690000, m:"Cam Bergamot, Tre, Da thuộc", d:"Tươi sáng, nam tính và gọn gàng, rất dễ dùng trong môi trường công sở.", img:makeBottleImg("#F5F5F4","#E7E5E4","#78716C","VIBRANT")},
-  {id:12, n:"Al Haramain Amber Oud Gold", b:"Al Haramain", c:"Unisex", u:"Nổi bật / Hẹn hò", p10:165000, p100:990000, m:"Cam Bergamot, Dưa lưới, Dứa, Vani, Xạ hương", d:"Hương trái cây nhiệt đới ngọt thanh, lưu hương cực lâu suốt cả ngày.", img:makeBottleImg("#FEF9C3","#FEF08A","#EAB308","AMBER OUD")}
+  {id:1, n:"Club de Nuit Intense Man", b:"Armaf", c:"Nam", u:"Gặp đối tác / Tiệc", p10:145000, p100:890000, m:"Chanh vàng, Dứa, Gỗ bạch dương, Xạ hương", d:"Mùi hương nam tính, chững chạc và thu hút ánh nhìn ngay lần đầu gặp mặt.", svg:makeBottleSVG(1,"#232526","#414345","#1E1E1E","ARMAF")},
+  {id:2, n:"Nautica Voyage EDT", b:"Nautica", c:"Nam", u:"Đi làm văn phòng", p10:110000, p100:650000, m:"Táo xanh, Lá sen, Gỗ tuyết tùng, Xạ hương", d:"Tươi mát, sạch sẽ như áo sơ mi trắng, cực kỳ dễ chịu trong phòng máy lạnh.", svg:makeBottleSVG(2,"#E0F2FE","#BAE6FD","#0284C7","NAUTICA")},
+  {id:3, n:"Zara Seoul 532-8", b:"Zara", c:"Nam", u:"Năng động hằng ngày", p10:120000, p100:590000, m:"Quýt hồng, Hoa oải hương, Hổ phách", d:"Trẻ trung, hiện đại, phù hợp cho các bạn nam 20–30 tuổi đi làm và cà phê.", svg:makeBottleSVG(3,"#E2E8F0","#CBD5E1","#334155","ZARA SEOUL")},
+  {id:4, n:"Zara Femme EDP", b:"Zara", c:"Nữ", u:"Đi làm văn phòng", p10:120000, p100:580000, m:"Hoa mẫu đơn, Vani, Gỗ đàn hương, Xạ hương", d:"Nhẹ nhàng, ấm áp và thanh lịch, tạo cảm giác gần gũi với đồng nghiệp.", svg:makeBottleSVG(4,"#FCE7F3","#FBCFE8","#EC4899","ZARA FEMME")},
+  {id:5, n:"Elizabeth Arden White Tea", b:"Elizabeth Arden", c:"Nữ", u:"Giao tiếp / Công sở", p10:135000, p100:780000, m:"Trà trắng, Cam Bergamot, Hoa diên vĩ", d:"Hương trà trắng tinh khôi, thư giãn và tạo thiện cảm tốt khi trò chuyện.", svg:makeBottleSVG(5,"#F8FAFC","#E2E8F0","#94A3B8","WHITE TEA")},
+  {id:6, n:"Lattafa Yara Pink", b:"Lattafa", c:"Nữ", u:"Hẹn hò / Dạo phố", p10:130000, p100:750000, m:"Hoa lan, Quả nhiệt đới, Vani kem, Xạ hương", d:"Ngọt ngào, nữ tính và cuốn hút dành cho những buổi hẹn hò cuối tuần.", svg:makeBottleSVG(6,"#FFE4E6","#FECDD3","#F43F5E","YARA PINK")},
+  {id:7, n:"CK One EDT", b:"Calvin Klein", c:"Unisex", u:"Năng động hằng ngày", p10:125000, p100:720000, m:"Cam chanh, Trà xanh, Hoa nhài, Xạ hương", d:"Mùi hương quốc dân tươi mát, phóng khoáng cho cả nam và nữ.", svg:makeBottleSVG(7,"#ECFDF5","#D1FAE5","#10B981","CK ONE")},
+  {id:8, n:"Lattafa Khamrah", b:"Lattafa", c:"Unisex", u:"Tiệc tối / Sự kiện", p10:150000, p100:890000, m:"Quế, Nhục đậu khấu, Chà là, Vani, Đậu Tonka", d:"Ấm áp, sang trọng và nổi bật giữa đám đông trong các buổi tiệc tối.", svg:makeBottleSVG(8,"#FEF3C7","#FDE68A","#B45309","KHAMRAH")},
+  {id:9, n:"Afnan 9PM EDP", b:"Afnan", c:"Nam", u:"Hẹn hò / Giao lưu", p10:140000, p100:820000, m:"Táo, Quế, Hoa oải hương, Vani, Hổ phách", d:"Ngọt ấm quyến rũ, giúp các chàng trai tự tin ghi điểm khi giao tiếp.", svg:makeBottleSVG(9,"#1E1B4B","#312E81","#1E293B","AFNAN 9PM")},
+  {id:10, n:"Salvatore Ferragamo Signorina", b:"Ferragamo", c:"Nữ", u:"Thanh lịch / Dự tiệc", p10:155000, p100:950000, m:"Lý chua đỏ, Hoa nhài, Bánh Panna Cotta", d:"Ngọt ngào tinh tế chuẩn phong cách tiểu thư Ý hiện đại.", svg:makeBottleSVG(10,"#FFF1F2","#FFE4E6","#FB7185","SIGNORINA")},
+  {id:11, n:"Zara Vibrant Leather", b:"Zara", c:"Nam", u:"Công sở / Lịch lãm", p10:130000, p100:690000, m:"Cam Bergamot, Tre, Da thuộc", d:"Tươi sáng, nam tính và gọn gàng, rất dễ dùng trong môi trường công sở.", svg:makeBottleSVG(11,"#F5F5F4","#E7E5E4","#57534E","VIBRANT")},
+  {id:12, n:"Al Haramain Amber Oud Gold", b:"Al Haramain", c:"Unisex", u:"Nổi bật / Hẹn hò", p10:165000, p100:990000, m:"Cam Bergamot, Dưa lưới, Dứa, Vani, Xạ hương", d:"Hương trái cây nhiệt đới ngọt thanh, lưu hương cực lâu suốt cả ngày.", svg:makeBottleSVG(12,"#FEF9C3","#FEF08A","#CA8A04","AMBER OUD")}
 ];
 
 let curCat = 'All';
@@ -156,7 +158,7 @@ function render() {
     <div class="card">
       <div class="img-box" onclick="openDetail(${x.id})">
         <span class="tag-use">${x.u}</span>
-        <img src="${x.img}" alt="${x.n}">
+        ${x.svg}
       </div>
       <div class="info">
         <div class="brand">${x.b} • ${x.c}</div>
@@ -180,7 +182,7 @@ function setCat(cat, btn) {
 
 function openDetail(id) {
   curItem = sp.find(x => x.id === id);
-  document.getElementById('dImg').src = curItem.img;
+  document.getElementById('dImg').innerHTML = curItem.svg;
   document.getElementById('dBrand').innerText = curItem.b + ' • ' + curItem.c;
   document.getElementById('dName').innerText = curItem.n;
   document.getElementById('dDesc').innerText = curItem.d;
