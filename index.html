@@ -516,7 +516,7 @@
 
 <script>
 const ADMIN_EMAIL = 'nguyenbuiphihung2007@gmail.com';
-const WEBHOOK_URL = ''; // Dán URL Google Apps Script Web App (/exec) vào đây
+const WEBHOOK_URL = '';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const isValidVNPhone = p => /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/.test(p.replace(/\s+/g,''));
@@ -743,9 +743,9 @@ setInterval(()=>{ const t=document.getElementById('socialToast'); t.textContent=
 renderHome(); renderShop(); genCaptcha();
 if(!sessionStorage.getItem('hfa_pop')){ setTimeout(()=>{ document.getElementById('promoPopup').style.display='flex'; sessionStorage.setItem('hfa_pop','1'); },2800); }
 (async()=>{
-  cart=sanitizeCart(await loadSec('hungfa_cart_sec',[]));
-  orders=await loadSec('hungfa_orders_sec',[]);
-  tickets=await loadSec('hungfa_tickets_sec',[]);
+  cart=sanitizeCart(await loadSecure('hungfa_cart_sec',[]));
+  orders=await loadSecure('hungfa_orders_sec',[]);
+  tickets=await loadSecure('hungfa_tickets_sec',[]);
   saveCart();
 })();
 </script>
