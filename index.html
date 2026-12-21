@@ -4,266 +4,750 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' mailto:;">
-<title>L'ESSENCE | Công ty Cổ phần Hùng FA</title>
+<title>L'ESSENCE | Công ty Cổ phần Hùng FA — Nước Hoa Thiên Nhiên Cho Thế Hệ Trẻ</title>
 <style>
-  :root{--forest:#142419;--gold:#D4AF37;--gold-b:#E8C552;--cream:#FAF8F3;--sand:#EFECE3;--ink:#181A18;--muted:#5C625E;--border:#E2DDD2}
+  :root {
+    --forest: #142419;
+    --forest-mid: #1F3827;
+    --gold: #D4AF37;
+    --gold-bright: #E8C552;
+    --cream: #FAF8F3;
+    --sand: #EFECE3;
+    --ink: #181A18;
+    --muted: #5C625E;
+    --border: #E2DDD2;
+  }
   *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Roboto,Arial,sans-serif}
-  body{background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:76px}
-  .marquee{background:#0B140E;color:#E8DFC5;font-size:12px;padding:8px 0;overflow:hidden;white-space:nowrap}
-  .marquee-t{display:inline-block;animation:mq 28s linear infinite}
-  .marquee-t span{margin:0 32px}.marquee-t b{color:var(--gold)}
-  @keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-  header{background:var(--forest);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:85}
-  .logo{color:var(--gold);font-size:22px;font-weight:800;letter-spacing:3px;cursor:pointer}
-  .sub{color:#B8C2BA;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase}
-  .nav{display:flex;gap:4px;align-items:center}
-  .nav-btn{background:none;border:none;color:#E4E8E5;font-size:13.5px;padding:8px 12px;border-radius:8px;cursor:pointer}
-  .nav-btn.active,.nav-btn:hover{color:var(--gold);background:rgba(212,175,55,.12)}
-  .btn-g{background:none;color:#E4E8E5;border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:99px;font-size:12.5px;cursor:pointer}
-  .btn-gold{background:var(--gold);color:var(--forest);border:none;padding:9px 16px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer}
-  .btn-gold:hover{background:var(--gold-b)}
-  .flash{background:linear-gradient(90deg,#7A1212,#B42318,#7A1212);color:#fff;padding:9px 16px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
-  .tag{background:var(--gold);color:var(--forest);font-weight:900;padding:2px 8px;border-radius:99px;font-size:11px}
-  .cd{background:#142419;color:var(--gold);padding:2px 6px;border-radius:5px;font-weight:800}
-  .page{display:none}.page.active{display:block}
-  .hero{background:radial-gradient(circle at 80% 25%,#26422F,#0F1B13);color:#fff;padding:56px 24px;border-bottom:3px solid var(--gold)}
-  .hero-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
-  .hero h1{font-size:36px;line-height:1.2;margin:12px 0}.hero h1 span{color:var(--gold)}
-  .hero-box{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:18px}
-  .hero-box img{width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px}
-  .wrap{max-width:1160px;margin:0 auto;padding:40px 24px}
-  .title{text-align:center;margin-bottom:28px}.title h2{font-size:28px;color:var(--forest)}
-  .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px}
-  .inp{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--cream);margin-top:8px}
-  .pill{padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--cream);font-size:13px;font-weight:600;cursor:pointer}
-  .pill.active{background:var(--forest);color:var(--gold)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:20px}
-  .card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .p-img{position:relative;height:220px;background:var(--sand);cursor:pointer}
-  .p-img img{width:100%;height:100%;object-fit:cover}
-  .p-body{padding:16px;flex:1;display:flex;flex-direction:column}
-  .p-name{font-size:17px;font-weight:700;color:var(--forest);cursor:pointer}
-  .p-desc{font-size:13px;color:var(--muted);margin:6px 0 12px;flex:1}
-  .p-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--sand);padding-top:10px}
-  .contact-g{display:grid;grid-template-columns:1fr 2fr;gap:20px}
-  .box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px}
-  .form-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.span-2{grid-column:span 2}
-  .float-stack{position:fixed;bottom:74px;right:16px;z-index:92;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-  .float-card{width:220px;background:#fff;border:2px solid var(--gold);border-radius:12px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.25)}
-  .float-h{background:var(--forest);color:var(--gold);padding:6px 10px;font-size:11px;font-weight:800;display:flex;justify-content:space-between}
-  .sticky-ad{position:fixed;left:0;right:0;bottom:0;z-index:91;background:#0F1B13;color:#fff;border-top:2px solid var(--gold);padding:10px 16px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
-  .sticky-ad.hidden{display:none}
-  .modal{position:fixed;inset:0;background:rgba(10,18,13,.75);display:none;justify-content:center;align-items:center;padding:16px;z-index:120}
-  .m-box{background:#fff;padding:24px;border-radius:16px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
-  .close{position:absolute;top:12px;right:16px;border:none;background:none;font-size:24px;cursor:pointer}
-  .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--sand);font-size:13.5px}
-  .qbtn{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--cream);font-weight:700;cursor:pointer}
-  .hp{position:absolute;left:-9999px;opacity:0;pointer-events:none}
-  footer{background:#0B140E;color:#A8B2AB;padding:32px 24px;text-align:center;font-size:13px;border-top:3px solid var(--gold)}
-  @media(max-width:900px){.nav{display:none}.hero-in,.contact-g,.form-g{grid-template-columns:1fr}.span-2{grid-column:span 1}.float-card{display:none}}
+  body{background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;padding-bottom:76px;text-rendering:optimizeLegibility}
+  h1,h2,h3,h4{font-family:"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-0.01em}
+
+  .marquee-bar{background:#0B140E;color:#E8DFC5;font-size:12px;padding:8px 0;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(212,175,55,.3)}
+  .marquee-track{display:inline-block;animation:marquee 28s linear infinite}
+  .marquee-track span{margin:0 36px}
+  .marquee-track b{color:var(--gold)}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  header{background:var(--forest);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:85;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .brand-area{display:flex;align-items:center;gap:12px}
+  .mobile-toggle{display:none;background:none;border:1px solid rgba(212,175,55,.4);color:var(--gold);font-size:20px;padding:4px 10px;border-radius:8px;cursor:pointer}
+  .brand{cursor:pointer}
+  .logo{color:var(--gold);font-size:23px;font-weight:800;letter-spacing:3px;line-height:1.1}
+  .sub-logo{color:#B8C2BA;font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
+
+  .nav-menu{display:flex;gap:4px;align-items:center}
+  .nav-item{position:relative}
+  .nav-btn{background:transparent;border:none;color:#E4E8E5;font-size:13.5px;font-weight:500;padding:9px 13px;border-radius:8px;cursor:pointer;transition:.2s}
+  .nav-btn:hover,.nav-btn.active{color:var(--gold);background:rgba(212,175,55,.12)}
+  .nav-btn.active{font-weight:700}
+
+  .dropdown{position:absolute;top:100%;left:0;background:#1A2E20;border:1px solid rgba(212,175,55,.3);border-radius:12px;min-width:230px;padding:8px;display:none;flex-direction:column;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:95}
+  .nav-item:hover .dropdown,.nav-item:focus-within .dropdown{display:flex}
+  .drop-link{background:none;border:none;color:#E4E8E5;text-align:left;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer}
+  .drop-link:hover{background:rgba(212,175,55,.18);color:var(--gold)}
+
+  .actions{display:flex;gap:8px;align-items:center}
+  .btn-ghost{background:transparent;color:#E4E8E5;border:1px solid rgba(255,255,255,.25);padding:8px 13px;border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-gold{background:var(--gold);color:var(--forest);border:none;padding:9px 17px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+  .btn-gold:hover{background:var(--gold-bright);transform:translateY(-1px)}
+
+  .flash-strip{background:linear-gradient(90deg,#7A1212 0%,#B42318 50%,#7A1212 100%);color:#fff;padding:9px 20px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.18)}
+  .flash-tag{background:var(--gold);color:var(--forest);font-weight:900;padding:2px 8px;border-radius:99px;font-size:11px;letter-spacing:.6px}
+  .cd-group{display:inline-flex;align-items:center;gap:4px;font-weight:800}
+  .cd-box{background:#142419;color:var(--gold);padding:2px 6px;border-radius:5px;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+
+  .mobile-drawer{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:110;display:none}
+  .drawer-panel{background:var(--forest);width:270px;height:100%;padding:24px 18px;display:flex;flex-direction:column;gap:8px;border-right:2px solid var(--gold)}
+  .drawer-panel button{background:none;border:none;color:#fff;text-align:left;padding:12px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}
+
+  .page-view{display:none;animation:fadeUp .35s ease}
+  .page-view.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  .hero{background:radial-gradient(circle at 80% 25%,#26422F 0%,#0F1B13 100%);color:#fff;padding:64px 24px;border-bottom:3px solid var(--gold)}
+  .hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .badge-est{display:inline-block;border:1px solid var(--gold);color:var(--gold);background:rgba(212,175,55,.12);padding:5px 14px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:1px;margin-bottom:16px}
+  .hero h1{font-size:38px;line-height:1.2;margin-bottom:14px}
+  .hero h1 span{color:var(--gold);font-style:italic}
+  .hero p{color:#D0D7D2;font-size:15px;margin-bottom:26px;max-width:550px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-showcase{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:20px}
+  .hero-showcase img{width:100%;height:260px;object-fit:cover;border-radius:12px;margin-bottom:14px}
+
+  .promo-banner{background:linear-gradient(90deg,#1F3827 0%,#2F4F39 100%);color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:36px;border:1px solid var(--gold)}
+  .promo-banner h3{color:var(--gold);font-size:21px;margin-bottom:4px}
+
+  .container{max-width:1160px;margin:0 auto;padding:44px 24px}
+  .sec-title{text-align:center;margin-bottom:32px}
+  .sec-title span{color:#8C6D1F;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:6px}
+  .sec-title h2{font-size:29px;color:var(--forest);margin-bottom:8px}
+  .sec-title p{color:var(--muted);font-size:14.5px;max-width:600px;margin:0 auto}
+
+  .filter-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px;background:#fff;padding:14px;border-radius:14px;border:1px solid var(--border)}
+  .search-inp{flex:1;min-width:230px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px}
+  .cat-pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{padding:8px 15px;border-radius:99px;border:1px solid var(--border);background:var(--cream);font-size:13px;font-weight:600;cursor:pointer}
+  .pill.active{background:var(--forest);color:var(--gold);border-color:var(--forest)}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+  .p-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;box-shadow:0 4px 16px rgba(20,36,25,.04)}
+  .p-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,36,25,.12);border-color:var(--gold)}
+  .p-img{position:relative;height:250px;background:var(--sand);overflow:hidden;cursor:pointer}
+  .p-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .p-card:hover .p-img img{transform:scale(1.06)}
+  .p-badge{position:absolute;top:12px;left:12px;background:var(--forest);color:var(--gold);font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+  .p-scent{position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.94);color:var(--forest);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px}
+  .p-body{padding:18px;flex:1;display:flex;flex-direction:column}
+  .p-cat{font-size:11px;color:#7A6220;text-transform:uppercase;font-weight:700;letter-spacing:1px}
+  .p-name{font-size:18px;font-weight:700;margin:4px 0 6px;cursor:pointer;color:var(--forest)}
+  .p-notes{font-size:13px;color:var(--muted);margin-bottom:16px;flex:1}
+  .p-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--sand);padding-top:12px;gap:6px}
+  .p-price{font-size:16px;font-weight:800;color:var(--forest)}
+  .btn-quick{background:var(--forest);color:var(--gold);border:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+
+  .quiz-card{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:30px;max-width:680px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+  .quiz-opt{display:block;width:100%;text-align:left;padding:13px 16px;margin-top:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--cream);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+  .quiz-opt:hover{border-color:var(--forest);background:#EAE5D9}
+
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .contact-grid{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+  .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .span-2{grid-column:span 2}
+  .lux-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px}
+  .lux-card h3{font-size:19px;color:var(--forest);margin-bottom:10px}
+  .lux-card p{font-size:14px;color:var(--muted)}
+  .dark-card{background:var(--forest);color:#E8ECE9;border-radius:16px;padding:28px;border-top:4px solid var(--gold)}
+  .dark-card h3{color:var(--gold);font-size:19px;margin-bottom:12px}
+  .dark-card p,.dark-card li{font-size:14px;color:#CFD6D1;line-height:1.65}
+
+  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sand);font-size:13.5px}
+  .qty-box{display:flex;align-items:center;gap:6px}
+  .qty-btn{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);background:var(--cream);font-weight:700;cursor:pointer}
+
+  .float-stack{position:fixed;bottom:78px;right:18px;z-index:92;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .float-ad-card{width:228px;background:#fff;border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.28);animation:fadeUp .35s ease}
+  .float-ad-head{background:var(--forest);color:var(--gold);padding:7px 11px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+  .float-ad-close{background:none;border:none;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
+  .float-ad-body{padding:11px 12px}
+  .float-ad-title{font-size:13px;font-weight:800;color:var(--forest);margin-bottom:3px}
+  .float-ad-sub{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+  .float-pill{background:var(--forest);color:var(--gold);border:1.5px solid var(--gold);padding:10px 15px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;align-items:center;gap:6px}
+  .float-pill.promo{background:var(--gold);color:var(--forest);border-color:var(--forest)}
+
+  .sticky-ad-bar{position:fixed;left:0;right:0;bottom:0;z-index:91;background:linear-gradient(90deg,#0F1B13 0%,#1F3827 55%,#0F1B13 100%);color:#fff;border-top:2px solid var(--gold);padding:10px 18px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 -8px 24px rgba(0,0,0,.28)}
+  .sticky-ad-bar.hidden{display:none}
+  .sticky-ad-close{background:rgba(255,255,255,.12);border:none;color:#fff;width:26px;height:26px;border-radius:99px;cursor:pointer;font-size:15px;line-height:1}
+
+  .social-toast{position:fixed;bottom:78px;left:18px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;box-shadow:0 10px 25px rgba(0,0,0,.15);z-index:88;max-width:310px;font-size:12.5px;display:none;animation:fadeUp .4s ease}
+
+  .modal{position:fixed;inset:0;background:rgba(10,18,13,.78);display:none;justify-content:center;align-items:center;padding:16px;z-index:120;backdrop-filter:blur(3px)}
+  .m-box{background:#fff;padding:26px;border-radius:18px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .close{position:absolute;top:14px;right:18px;border:none;background:none;font-size:26px;cursor:pointer;color:#666}
+  .sz-row{display:flex;gap:10px;margin:14px 0}
+  .sz-btn{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-weight:700;cursor:pointer;font-size:13px}
+  .sz-btn.active{border-color:var(--forest);background:var(--forest);color:var(--gold)}
+  .inp{width:100%;padding:11px 13px;margin-top:9px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:var(--cream)}
+  .hp-trap{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+
+  footer{background:#0B140E;color:#A8B2AB;padding:48px 24px 24px;font-size:13.5px;border-top:3px solid var(--gold)}
+  .f-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .f-col h4{color:var(--gold);font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+  .f-col p,.f-col a{color:#A8B2AB;text-decoration:none;display:block;margin-bottom:8px;cursor:pointer}
+  .f-col a:hover{color:var(--gold)}
+  .f-copy{text-align:center;padding-top:20px;font-size:12px;color:#6E7871}
+
+  @media(max-width:900px){
+    .nav-menu{display:none}
+    .mobile-toggle{display:block}
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .hero p{margin:0 auto 24px}
+    .hero-cta{justify-content:center}
+    .contact-grid,.contact-form{grid-template-columns:1fr}
+    .span-2{grid-column:span 1}
+    .social-toast{display:none !important}
+    .float-ad-card{width:196px}
+  }
 </style>
 </head>
 <body>
-<div class="marquee"><div class="marquee-t">
-  <span>HÙNG FA (21/12/2026)</span><span>MÃ <b>HUNGFA10</b> -10%</span><span>FREESHIP TỪ <b>500.000Đ</b></span>
-  <span>HÙNG FA (21/12/2026)</span><span>MÃ <b>HUNGFA10</b> -10%</span><span>FREESHIP TỪ <b>500.000Đ</b></span>
-</div></div>
+
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>Công ty Cổ phần Hùng FA (21/12/2026)</b></span>
+    <span>🎁 NHẬP MÃ <b>HUNGFA10</b> GIẢM NGAY 10% CHO MỌI ĐƠN HÀNG</span>
+    <span>🚚 MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO ĐƠN TỪ <b>500.000Đ</b></span>
+    <span>🌿 100% CHIẾT XUẤT THIÊN NHIÊN: HOA HỒNG • VỎ BƯỞI • TRÀ XANH • GỖ ĐÀN HƯƠNG • OẢI HƯƠNG</span>
+    <span>🎉 CHÀO MỪNG THÀNH LẬP <b>Công ty Cổ phần Hùng FA (21/12/2026)</b></span>
+    <span>🎁 NHẬP MÃ <b>HUNGFA10</b> GIẢM NGAY 10% CHO MỌI ĐƠN HÀNG</span>
+  </div>
+</div>
+
 <header>
-  <div><div class="logo" onclick="goPage('home')">L'ESSENCE</div><div class="sub">Công ty Cổ phần Hùng FA</div></div>
-  <nav class="nav">
-    <button class="nav-btn active" data-p="home" onclick="goPage('home')">Trang chủ</button>
-    <button class="nav-btn" data-p="shop" onclick="goPage('shop')">Bộ sưu tập</button>
-    <button class="nav-btn" data-p="contact" onclick="goPage('contact')">Khiếu nại & Liên hệ</button>
+  <div class="brand-area">
+    <button class="mobile-toggle" onclick="toggleDrawer(true)" aria-label="Mở menu">☰</button>
+    <div class="brand" onclick="goPage('home')">
+      <div class="logo">L'ESSENCE</div>
+      <div class="sub-logo">Công ty Cổ phần Hùng FA</div>
+    </div>
+  </div>
+
+  <nav class="nav-menu">
+    <div class="nav-item"><button class="nav-btn active" data-p="home" onclick="goPage('home')">Trang chủ</button></div>
+    <div class="nav-item">
+      <button class="nav-btn" data-p="shop" onclick="goPage('shop')">Bộ sưu tập ▾</button>
+      <div class="dropdown">
+        <button class="drop-link" onclick="jumpFilter('All')">✨ Tất cả 5 dòng hương</button>
+        <button class="drop-link" onclick="jumpFilter('Hoa cỏ')">🌹 Hương Hoa Hồng & Oải Hương</button>
+        <button class="drop-link" onclick="jumpFilter('Cam chanh')">🍊 Hương Vỏ Bưởi & Trà Xanh</button>
+        <button class="drop-link" onclick="jumpFilter('Gỗ ấm')">🪵 Hương Gỗ Đàn Hương</button>
+      </div>
+    </div>
+    <div class="nav-item"><button class="nav-btn" data-p="quiz" onclick="goPage('quiz')">✨ Tìm mùi hợp gu</button></div>
+    <div class="nav-item"><button class="nav-btn" data-p="tech" onclick="goPage('tech')">Công nghệ & Lab</button></div>
+    <div class="nav-item"><button class="nav-btn" data-p="about" onclick="goPage('about')">Về Hùng FA</button></div>
+    <div class="nav-item"><button class="nav-btn" data-p="contact" onclick="goPage('contact')">Khiếu nại & Liên hệ</button></div>
   </nav>
-  <div style="display:flex;gap:8px">
-    <button class="btn-g" onclick="openTrack()">Tra mã</button>
-    <button class="btn-gold" onclick="openCart()">Giỏ (<span id="cnt">0</span>)</button>
+
+  <div class="actions">
+    <button class="btn-ghost" onclick="openTrack()">📦 Tra mã</button>
+    <button class="btn-gold" onclick="openCart()">🛒 Giỏ (<span id="cnt">0</span>)</button>
   </div>
 </header>
-<div class="flash">
-  <span class="tag">FLASH SALE</span><span>Combo 3x10ml <b>399.000đ</b> + <b>HUNGFA10</b></span>
-  <span><span id="cdH" class="cd">02</span>:<span id="cdM" class="cd">45</span>:<span id="cdS" class="cd">18</span></span>
-  <button class="btn-gold" style="padding:4px 12px;font-size:11.5px" onclick="addCombo3()">Chốt ngay</button>
+
+<div class="flash-strip">
+  <span class="flash-tag">FLASH SALE 21.12</span>
+  <span>Combo 3x10ml chỉ <b>399.000đ</b> + Mã <b>HUNGFA10</b> giảm thêm 10%</span>
+  <span class="cd-group">
+    Kết thúc sau:
+    <span id="cdH" class="cd-box">02</span>:
+    <span id="cdM" class="cd-box">45</span>:
+    <span id="cdS" class="cd-box">18</span>
+  </span>
+  <button class="btn-gold" style="padding:4px 12px;font-size:11.5px" onclick="addCombo3()">Săn deal ngay</button>
 </div>
 
-<main id="page-home" class="page active">
-  <section class="hero"><div class="hero-in">
-    <div>
-      <span class="tag">EST. 21/12/2026</span>
-      <h1>Hương Thơm Thiên Nhiên <span>Cho Giới Trẻ</span></h1>
-      <p style="color:#CFD6D1;margin-bottom:18px">5 mùi hương thuần khiết từ Hoa Hồng, Vỏ Bưởi, Trà Xanh, Đàn Hương và Oải Hương.</p>
-      <button class="btn-gold" onclick="goPage('shop')">Khám phá ngay</button>
+<div id="mobileDrawer" class="mobile-drawer" onclick="if(event.target===this)toggleDrawer(false)">
+  <div class="drawer-panel">
+    <div style="color:var(--gold);font-weight:800;font-size:18px;margin-bottom:10px">MENU L'ESSENCE</div>
+    <button onclick="goPage('home');toggleDrawer(false)">🏠 Trang chủ</button>
+    <button onclick="goPage('shop');toggleDrawer(false)">🧴 Bộ sưu tập nước hoa</button>
+    <button onclick="goPage('quiz');toggleDrawer(false)">✨ Trắc nghiệm tìm mùi hợp gu</button>
+    <button onclick="goPage('tech');toggleDrawer(false)">🔬 Công nghệ chiết xuất lạnh</button>
+    <button onclick="goPage('about');toggleDrawer(false)">🏢 Về Công ty Cổ phần Hùng FA</button>
+    <button onclick="goPage('contact');toggleDrawer(false)">🤝 Khiếu nại & Liên hệ</button>
+  </div>
+</div>
+
+<main id="page-home" class="page-view active">
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-est">CÔNG TY CỔ PHẦN HÙNG FA • EST. 21/12/2026</div>
+        <h1>Hương Thơm Bản Sắc <span>Thế Hệ Trẻ Việt</span></h1>
+        <p>Bộ sưu tập 5 mùi hương thiên nhiên thuần khiết từ Hoa Hồng, Vỏ Bưởi, Trà Xanh, Gỗ Đàn Hương và Oải Hương — đồng hành cùng bạn tự tin đi làm, hẹn hò và tỏa sáng.</p>
+        <div class="hero-cta">
+          <button class="btn-gold" style="padding:13px 24px;font-size:14px" onclick="goPage('shop')">Khám phá 5 dòng hương</button>
+          <button class="btn-ghost" style="padding:13px 24px;font-size:14px" onclick="goPage('quiz')">✨ Test mùi hương hợp gu (30s)</button>
+        </div>
+      </div>
+      <div class="hero-showcase">
+        <img id="heroImg" alt="L'ESSENCE Collection">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <div style="color:var(--gold);font-size:11px;font-weight:700">BEST-SELLER 2026</div>
+            <div style="font-weight:700;font-size:15px">Tinh Dầu Thiên Nhiên L'ESSENCE</div>
+          </div>
+          <button class="btn-gold" onclick="addCombo3()">+ Combo 3 chai 10ml (399k)</button>
+        </div>
+      </div>
     </div>
-    <div class="hero-box">
-      <img id="heroImg" alt="L'ESSENCE">
-      <div style="display:flex;justify-content:space-between;align-items:center"><b>Combo 3x10ml • 399k</b><button class="btn-gold" onclick="addCombo3()">+ Thêm</button></div>
+  </section>
+
+  <div class="container">
+    <div class="promo-banner">
+      <div>
+        <span style="background:var(--gold);color:var(--forest);font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px">DEAL ĐỘC QUYỀN GEN Z</span>
+        <h3 style="margin-top:8px">Combo Discovery Set — Trải Nghiệm 3 Mùi Hương Tự Nhiên</h3>
+        <p style="font-size:13.5px;color:#DCE3DE">Sở hữu ngay 3 chai chiết 10ml (Hoa Hồng + Vỏ Bưởi + Trà Xanh) tiện bỏ túi đi làm, đi chơi chỉ với <b>399.000đ</b> (Tiết kiệm 61.000đ).</p>
+      </div>
+      <button class="btn-gold" style="padding:13px 22px;font-size:14px" onclick="addCombo3()">Chốt ngay Combo 399k</button>
     </div>
-  </div></section>
-  <div class="wrap"><div class="title"><h2>5 Mùi Hương Chủ Lực</h2></div><div id="homeGrid" class="grid"></div></div>
+
+    <div class="sec-title">
+      <span>Bộ Sưu Tập Chủ Lực</span>
+      <h2>5 Tuyệt Tác Hương Thơm L'ESSENCE</h2>
+      <p>Nghiên cứu và phát triển độc quyền bởi Công ty Cổ phần Hùng FA</p>
+    </div>
+    <div id="homeGrid" class="prod-grid"></div>
+  </div>
 </main>
 
-<section id="page-shop" class="page"><div class="wrap">
-  <div class="title"><h2>Bộ Sưu Tập L'ESSENCE</h2></div>
-  <div class="bar">
-    <input id="kw" class="inp" style="margin-top:0;flex:1;min-width:200px" placeholder="Tìm mùi hương..." oninput="renderShop()">
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button class="pill active" onclick="setCat('All',this)">Tất cả</button>
-      <button class="pill" onclick="setCat('Hoa cỏ',this)">Hoa cỏ</button>
-      <button class="pill" onclick="setCat('Cam chanh',this)">Bưởi & Trà</button>
-      <button class="pill" onclick="setCat('Gỗ ấm',this)">Gỗ ấm</button>
+<section id="page-shop" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Cửa Hàng Trực Tuyến Chính Hãng</span>
+      <h2>Bộ Sưu Tập Nước Hoa Thiên Nhiên</h2>
+      <p>Tùy chọn chai chiết 10ml nhỏ gọn hoặc Fullbox 50ml sang trọng</p>
+    </div>
+    <div class="filter-bar">
+      <input id="kw" class="search-inp" placeholder="Tìm mùi hương (VD: hoa hồng, bưởi, trà xanh, gỗ...)" oninput="renderShop()">
+      <div class="cat-pills">
+        <button class="pill active" onclick="setCat('All',this)">Tất cả (5)</button>
+        <button class="pill" onclick="setCat('Hoa cỏ',this)">Hương Hoa Cỏ</button>
+        <button class="pill" onclick="setCat('Cam chanh',this)">Bưởi & Trà Xanh</button>
+        <button class="pill" onclick="setCat('Gỗ ấm',this)">Gỗ Đàn Hương</button>
+      </div>
+    </div>
+    <div id="shopGrid" class="prod-grid"></div>
+  </div>
+</section>
+
+<section id="page-quiz" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Cá Nhân Hóa Trải Nghiệm</span>
+      <h2>Bạn Hợp Với Mùi Hương Nào Của L'ESSENCE?</h2>
+      <p>Chọn phong cách của bạn dưới đây để chuyên gia Hùng FA gợi ý mùi hương chuẩn xác nhất</p>
+    </div>
+    <div class="quiz-card">
+      <h3 style="color:var(--forest);margin-bottom:6px">Mục đích sử dụng nước hoa chính của bạn hôm nay là gì?</h3>
+      <button class="quiz-opt" onclick="showQuizResult(2)">🍊 Đi làm văn phòng, học tập — tươi mát, tỉnh táo, năng động</button>
+      <button class="quiz-opt" onclick="showQuizResult(1)">🌹 Hẹn hò, dạo phố — ngọt ngào, tinh tế, thu hút</button>
+      <button class="quiz-opt" onclick="showQuizResult(3)">🍵 Giao tiếp hằng ngày — nhẹ nhàng, thanh khiết, thư giãn</button>
+      <button class="quiz-opt" onclick="showQuizResult(4)">🪵 Gặp đối tác, tiệc tối — trầm ấm, trưởng thành, sang trọng</button>
+      <button class="quiz-opt" onclick="showQuizResult(5)">🪻 Dùng mọi lúc (Unisex) — thảo mộc sạch sẽ, cân bằng</button>
+      <div id="quizRes" style="margin-top:20px"></div>
     </div>
   </div>
-  <div id="shopGrid" class="grid"></div>
-</div></section>
+</section>
 
-<section id="page-contact" class="page"><div class="wrap">
-  <div class="title"><h2>Khiếu Nại & Liên Hệ (TCK-...)</h2></div>
-  <div class="contact-g">
-    <div class="box"><b>Hùng FA</b><p style="font-size:13.5px;color:var(--muted);margin-top:6px">Email: nguyenbuiphihung2007@gmail.com</p></div>
-    <div class="box"><form onsubmit="sendTicket(event)" class="form-g">
-      <input id="hp_t" class="hp" tabindex="-1" autocomplete="off">
-      <select id="tType" class="inp"><option>Khiếu nại đơn hàng</option><option>Đổi trả / Hoàn tiền</option><option>Thắc mắc tư vấn</option><option>Hợp tác đại lý</option></select>
-      <input id="tOrder" class="inp" placeholder="Mã đơn (VD: HFA-123456)">
-      <input id="tName" class="inp" placeholder="Họ tên *" required>
-      <input id="tPhone" class="inp" placeholder="SĐT *" required>
-      <textarea id="tMsg" class="inp span-2" rows="3" placeholder="Nội dung..." required></textarea>
-      <button class="btn-gold span-2" style="padding:12px">Gửi phiếu</button>
-    </form><div id="tNotice" style="margin-top:10px;font-size:13px"></div></div>
+<section id="page-tech" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Tiêu Chuẩn Sản Xuất Quốc Tế</span>
+      <h2>Công Nghệ Chiết Xuất Lạnh & Vùng Nguyên Liệu Sạch</h2>
+    </div>
+    <div class="grid-3">
+      <div class="lux-card"><h3>❄️ Cold-Extraction</h3><p>Chưng cất nhiệt độ thấp bảo toàn 99% cấu trúc phân tử tinh dầu tự nhiên.</p></div>
+      <div class="lux-card"><h3>🌱 Nông Trại Thảo Mộc Việt</h3><p>Liên kết vùng trồng hoa, trà và bưởi đạt chuẩn tinh dầu cao.</p></div>
+      <div class="lux-card"><h3>🔬 Chuẩn EDP</h3><p>Tỷ lệ tinh dầu 18%–20%, lưu hương 8–12 giờ phù hợp khí hậu nhiệt đới.</p></div>
+    </div>
   </div>
-</div></section>
+</section>
+
+<section id="page-about" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Hồ Sơ Doanh Nghiệp</span>
+      <h2>Công ty Cổ phần Hùng FA</h2>
+      <p>Thành lập ngày 21/12/2026 — Tiên phong kiến tạo ngành nước hoa thiên nhiên hiện đại tại Việt Nam</p>
+    </div>
+    <div class="lux-card" style="margin-bottom:24px;border-left:5px solid var(--gold)">
+      <h3>Câu Chuyện Khởi Nghiệp (21/12/2026)</h3>
+      <p style="margin-top:8px">Chính thức ra đời ngày <b>21/12/2026</b>, <b>Công ty Cổ phần Hùng FA</b> phát triển thương hiệu <b>L'ESSENCE</b> nhằm đưa hương liệu thảo mộc Việt Nam đến gần hơn với thế hệ trẻ.</p>
+    </div>
+    <div class="grid-3">
+      <div class="dark-card"><h3>🔭 Tầm Nhìn 2030</h3><p>Top 3 thương hiệu nước hoa thiên nhiên được giới trẻ Việt yêu thích nhất.</p></div>
+      <div class="dark-card"><h3>🎯 Sứ Mệnh</h3><p>Mang lại sự tự tin cho thế hệ trẻ và nâng tầm nông sản thảo mộc Việt.</p></div>
+      <div class="dark-card"><h3>💎 Giá Trị Cốt Lõi</h3><p>Minh bạch 100% thành phần, đổi trả miễn phí 30 ngày.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="page-contact" class="page-view">
+  <div class="container">
+    <div class="sec-title">
+      <span>Hỗ Trợ, Khiếu Nại & Hợp Tác</span>
+      <h2>Tạo Phiếu Xử Lý (TCK-...)</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="lux-card">
+        <h3>🏢 Kênh Tiếp Nhận</h3>
+        <p><b>Công ty Cổ phần Hùng FA</b></p>
+        <p>Email nhận đơn & khiếu nại: <b>nguyenbuiphihung2007@gmail.com</b></p>
+        <p>Hotline: 1900 2112 • Trụ sở: TP. Hồ Chí Minh</p>
+      </div>
+      <div class="lux-card">
+        <h3>📩 Gửi Khiếu Nại / Thắc Mắc / Hợp Tác</h3>
+        <form onsubmit="sendTicket(event)" class="contact-form">
+          <input id="hp_contact" type="text" tabindex="-1" autocomplete="off" class="hp-trap" aria-hidden="true">
+          <select id="tType" class="inp">
+            <option value="Khiếu nại đơn hàng">Khiếu nại (bể/rò/sai mùi/chậm ship)</option>
+            <option value="Đổi trả / Hoàn tiền">Đổi trả / Hoàn tiền</option>
+            <option value="Thắc mắc tư vấn">Thắc mắc tư vấn mùi</option>
+            <option value="Hợp tác đại lý">Hợp tác đại lý / Quà tặng</option>
+          </select>
+          <input id="tOrder" class="inp" placeholder="Mã đơn liên quan (VD: HFA-123456)">
+          <input id="tName" class="inp" placeholder="Họ và tên *" required>
+          <input id="tPhone" class="inp" placeholder="Số điện thoại *" required>
+          <textarea id="tMsg" class="inp span-2" rows="3" placeholder="Mô tả chi tiết vấn đề..." required></textarea>
+          <button class="btn-gold span-2" style="padding:12px">Gửi phiếu & thông báo email</button>
+        </form>
+        <div id="ticketNotice" style="margin-top:10px;font-size:13px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="promoPopup" class="modal" onclick="if(event.target===this)closePromo()">
+  <div class="m-box" style="text-align:center;border:2px solid var(--gold);background:linear-gradient(180deg,#142419 0%,#1E3525 100%);color:#fff">
+    <button class="close" style="color:#fff" onclick="closePromo()">×</button>
+    <div style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1.5px;margin-bottom:6px">CÔNG TY CỔ PHẦN HÙNG FA • EST. 21/12/2026</div>
+    <h2 style="color:#fff;font-size:26px;margin-bottom:10px">Quà Tặng Làm Quen <span style="color:var(--gold)">Giảm 10%</span></h2>
+    <div style="background:rgba(255,255,255,.1);border:1px dashed var(--gold);padding:12px;border-radius:10px;margin-bottom:16px">
+      <div style="font-size:22px;font-weight:800;color:var(--gold);letter-spacing:2px">HUNGFA10</div>
+    </div>
+    <button class="btn-gold" style="width:100%;padding:13px" onclick="copyCodeAndShop()">Sao chép mã & Mua sắm ngay</button>
+  </div>
+</div>
+
+<div id="socialToast" class="social-toast"></div>
 
 <div class="float-stack">
-  <div id="floatAd" class="float-card">
-    <div class="float-h"><span>⚡ DEAL 399K</span><button style="background:none;border:none;color:#fff;cursor:pointer" onclick="document.getElementById('floatAd').style.display='none'">×</button></div>
-    <div style="padding:10px"><div style="font-size:12px;color:var(--muted);margin-bottom:8px">Combo 3x10ml + HUNGFA10</div><button class="btn-gold" style="width:100%;padding:7px" onclick="addCombo3()">Mua ngay</button></div>
+  <div id="floatAdCard" class="float-ad-card">
+    <div class="float-ad-head">
+      <span>⚡ DEAL HOT HÙNG FA</span>
+      <button class="float-ad-close" onclick="toggleFloatAd(false)">×</button>
+    </div>
+    <div class="float-ad-body">
+      <div class="float-ad-title">Combo 3x10ml • 399.000đ</div>
+      <div class="float-ad-sub">Freeship từ 500k + HUNGFA10</div>
+      <button class="btn-gold" style="width:100%;padding:7px;font-size:12px" onclick="addCombo3()">Mua ngay</button>
+    </div>
   </div>
-  <button class="btn-gold" onclick="openCart()">🎁 Mã -10%</button>
+  <button id="floatAdReopen" class="float-pill promo" style="display:none" onclick="toggleFloatAd(true)">⚡ Deal 399k</button>
+  <button class="float-pill promo" onclick="document.getElementById('promoPopup').style.display='flex'">🎁 Mã -10%</button>
+  <button class="float-pill" onclick="goPage('quiz')">✨ Test mùi hợp gu</button>
 </div>
-<div id="stickyAd" class="sticky-ad">
-  <span class="tag">ƯU ĐÃI</span><span style="font-size:13px">Mã <b>HUNGFA10</b> giảm 10%</span>
-  <button class="btn-gold" style="padding:6px 12px;font-size:12px" onclick="copyCode()">Áp mã</button>
-  <button style="background:rgba(255,255,255,.15);border:none;color:#fff;width:24px;height:24px;border-radius:99px;cursor:pointer" onclick="document.getElementById('stickyAd').classList.add('hidden')">×</button>
+
+<div id="stickyAdBar" class="sticky-ad-bar">
+  <span class="flash-tag">ƯU ĐÃI TÂN GIA</span>
+  <span style="font-size:13px">Nhập <b>HUNGFA10</b> giảm <b>10%</b> • Đơn & khiếu nại đồng bộ về Hùng FA</span>
+  <button class="btn-gold" style="padding:6px 14px;font-size:12px" onclick="copyCodeAndShop()">Áp mã & Mua ngay</button>
+  <button class="sticky-ad-close" onclick="document.getElementById('stickyAdBar').classList.add('hidden')">×</button>
+</div>
+
+<div id="detailModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="m-box">
+    <button class="close" onclick="document.getElementById('detailModal').style.display='none'">×</button>
+    <img id="dImg" style="width:100%;height:230px;object-fit:cover;border-radius:12px;margin-bottom:10px" alt="">
+    <div id="dCat" class="p-cat"></div>
+    <h2 id="dName" style="color:var(--forest)"></h2>
+    <p id="dDesc" style="font-size:13.5px;color:var(--muted);margin:8px 0"></p>
+    <div style="background:var(--cream);padding:10px;border-radius:10px;font-size:13px;border:1px solid var(--border)">
+      <div><b>• Hương đầu:</b> <span id="dTop"></span></div>
+      <div><b>• Hương giữa:</b> <span id="dMid"></span></div>
+      <div><b>• Hương cuối:</b> <span id="dBase"></span></div>
+    </div>
+    <div class="sz-row">
+      <button id="b10" class="sz-btn active" onclick="pick(10)">Chiết 10ml</button>
+      <button id="b50" class="sz-btn" onclick="pick(50)">Fullbox 50ml</button>
+    </div>
+    <div id="dPrice" style="font-size:21px;font-weight:800;color:var(--forest);margin-bottom:12px"></div>
+    <button class="btn-gold" style="width:100%;padding:12px" onclick="addFromDetail()">Thêm vào giỏ hàng</button>
+  </div>
 </div>
 
 <div id="cartBox" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
-    <button class="close" onclick="this.parentElement.parentElement.style.display='none'">×</button>
-    <h3 style="margin-bottom:8px">Giỏ Hàng</h3>
+    <button class="close" onclick="document.getElementById('cartBox').style.display='none'">×</button>
+    <h3 style="color:var(--forest);margin-bottom:8px">Giỏ Hàng L'ESSENCE</h3>
     <div id="cartItems"></div>
-    <div style="display:flex;gap:8px;margin-top:8px"><input id="promoInp" class="inp" style="margin-top:0" placeholder="HUNGFA10"><button class="btn-gold" type="button" onclick="applyPromo()">Áp dụng</button></div>
-    <div style="background:var(--cream);padding:10px;border-radius:8px;margin:10px 0;font-size:13.5px">
-      <div class="row"><span>Tạm tính</span><span id="sub">0đ</span></div>
-      <div class="row"><span>Giảm</span><span id="disc">-0đ</span></div>
-      <div class="row"><span>Ship</span><span id="ship">0đ</span></div>
-      <div class="row" style="border:none"><b>Tổng</b><b id="tot">0đ</b></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input id="promoInp" class="inp" style="margin-top:0" placeholder="Nhập mã HUNGFA10">
+      <button class="btn-gold" type="button" onclick="applyPromo()">Áp dụng</button>
+    </div>
+    <div id="promoMsg" style="font-size:12px;margin-top:4px"></div>
+    <div style="background:var(--cream);padding:12px;border-radius:10px;margin:10px 0;font-size:13.5px">
+      <div style="display:flex;justify-content:space-between"><span>Tạm tính:</span><span id="subTotal">0đ</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Giảm:</span><span id="discVal">-0đ</span></div>
+      <div style="display:flex;justify-content:space-between"><span>Ship:</span><span id="shipVal">0đ</span></div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:6px;margin-top:6px"><b>Tổng:</b><b id="total">0đ</b></div>
     </div>
     <form onsubmit="datHang(event)">
-      <input id="hp_o" class="hp" tabindex="-1" autocomplete="off">
-      <input id="ten" class="inp" placeholder="Họ tên *" required>
-      <input id="sdt" class="inp" placeholder="SĐT *" required>
-      <input id="dc" class="inp" placeholder="Địa chỉ *" required>
-      <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+      <input id="hp_order" type="text" tabindex="-1" autocomplete="off" class="hp-trap" aria-hidden="true">
+      <input id="ten" class="inp" placeholder="Họ và tên *" required>
+      <input id="sdt" class="inp" placeholder="Số điện thoại *" required>
+      <input id="dc" class="inp" placeholder="Địa chỉ giao hàng *" required>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:9px">
         <span id="capCode" style="background:var(--forest);color:var(--gold);padding:9px 12px;border-radius:8px;font-weight:800;letter-spacing:3px">----</span>
-        <input id="capInp" class="inp" style="margin-top:0" placeholder="Mã *" maxlength="4" required>
-        <button type="button" class="qbtn" style="width:36px;height:36px" onclick="genCaptcha()">↻</button>
+        <input id="capInp" class="inp" style="margin-top:0" placeholder="Mã xác nhận *" maxlength="4" required>
+        <button type="button" class="qty-btn" style="width:36px;height:36px" onclick="genCaptcha()">↻</button>
       </div>
-      <button class="btn-gold" style="width:100%;margin-top:12px;padding:12px">Đặt hàng COD</button>
+      <button class="btn-gold" style="width:100%;margin-top:12px;padding:13px">Đặt hàng COD</button>
     </form>
   </div>
 </div>
 
 <div id="trackModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
   <div class="m-box">
-    <button class="close" onclick="this.parentElement.parentElement.style.display='none'">×</button>
-    <h3>Tra Mã HFA / TCK</h3>
-    <div style="display:flex;gap:8px;margin-top:8px"><input id="tCode" class="inp" style="margin-top:0" placeholder="HFA-... hoặc TCK-..."><button class="btn-gold" type="button" onclick="doTrack()">Xem</button></div>
-    <div id="tRes" style="margin-top:12px;font-size:13.5px"></div>
+    <button class="close" onclick="document.getElementById('trackModal').style.display='none'">×</button>
+    <h3 style="color:var(--forest);margin-bottom:8px">Tra Mã Đơn (HFA-...) / Phiếu (TCK-...)</h3>
+    <div style="display:flex;gap:8px">
+      <input id="trackCode" class="inp" style="margin-top:0" placeholder="VD: HFA-123456 hoặc TCK-123456">
+      <button class="btn-gold" type="button" onclick="doTrack()">Kiểm tra</button>
+    </div>
+    <div id="trackResult" style="margin-top:14px;font-size:13.5px"></div>
   </div>
 </div>
 
-<footer>© 2026 Công ty Cổ phần Hùng FA • nguyenbuiphihung2007@gmail.com</footer>
+<footer>
+  <div class="f-grid">
+    <div class="f-col">
+      <h4>CÔNG TY CỔ PHẦN HÙNG FA</h4>
+      <p>Email: nguyenbuiphihung2007@gmail.com</p>
+      <p>Thành lập: 21/12/2026</p>
+    </div>
+    <div class="f-col">
+      <h4>KHÁM PHÁ</h4>
+      <a onclick="goPage('shop')">Bộ sưu tập</a>
+      <a onclick="goPage('quiz')">Tìm mùi hợp gu</a>
+      <a onclick="goPage('tech')">Công nghệ & Lab</a>
+      <a onclick="goPage('about')">Về Hùng FA</a>
+    </div>
+    <div class="f-col">
+      <h4>HỖ TRỢ</h4>
+      <a onclick="goPage('contact')">Khiếu nại & Liên hệ</a>
+      <a onclick="openTrack()">Tra mã HFA / TCK</a>
+    </div>
+  </div>
+  <div class="f-copy">© 2026 Công ty Cổ phần Hùng FA.</div>
+</footer>
 
 <script>
 const ADMIN_EMAIL = 'nguyenbuiphihung2007@gmail.com';
 const WEBHOOK_URL = ''; // Dán URL Google Apps Script Web App (/exec) vào đây
 
-const esc = s => String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const isPhone = p => /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/.test(p.replace(/\s+/g,''));
-const fmt = v => v.toLocaleString('vi-VN')+'đ';
-const _rl = {};
-function allow(k,max,ms){const n=Date.now(),r=_rl[k]||{c:0,t:n+ms};if(n>r.t){r.c=0;r.t=n+ms;}r.c++;_rl[k]=r;return r.c<=max;}
-const svgFb = l => 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="#142419"/><text x="300" y="210" text-anchor="middle" fill="#D4AF37" font-family="Arial" font-size="28" font-weight="bold">${l}</text></svg>`);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const isValidVNPhone = p => /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/.test(p.replace(/\s+/g,''));
+const fmt = v => v.toLocaleString('vi-VN') + 'đ';
 
-const sp=[
-  {id:1,n:"Rose Damask",c:"Hoa cỏ",p10:165000,p50:680000,d:"Hoa hồng chưng cất lạnh.",img:encodeURI("tải xuống.jfif"),fb:svgFb("Rose Damask")},
-  {id:2,n:"Pomelo Zest",c:"Cam chanh",p10:145000,p50:590000,d:"Vỏ bưởi tươi mát.",img:encodeURI("tải xuống (1).jfif"),fb:svgFb("Pomelo Zest")},
-  {id:3,n:"Matcha Leaf",c:"Cam chanh",p10:150000,p50:620000,d:"Trà xanh thanh khiết.",img:encodeURI("tải xuống (2).jfif"),fb:svgFb("Matcha Leaf")},
-  {id:4,n:"Sandalwood",c:"Gỗ ấm",p10:185000,p50:790000,d:"Gỗ đàn hương trầm ấm.",img:encodeURI("tải xuống (3).jfif"),fb:svgFb("Sandalwood")},
-  {id:5,n:"Lavender Field",c:"Hoa cỏ",p10:155000,p50:640000,d:"Oải hương cân bằng.",img:encodeURI("tải xuống (4).jfif"),fb:svgFb("Lavender")}
+const _rate = {};
+function checkRate(key, maxCount, windowMs){
+  const now = Date.now();
+  const r = _rate[key] || {count:0, resetAt:now + windowMs};
+  if(now > r.resetAt){ r.count = 0; r.resetAt = now + windowMs; }
+  r.count++; _rate[key] = r;
+  return r.count <= maxCount;
+}
+
+function makePlaceholder(label, accent){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420"><rect width="600" height="420" fill="#142419"/><text x="300" y="205" text-anchor="middle" fill="${accent}" font-family="Arial,sans-serif" font-size="28" font-weight="bold">L'ESSENCE</text><text x="300" y="245" text-anchor="middle" fill="#FAF8F3" font-family="Arial,sans-serif" font-size="18">${label}</text></svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+const sp = [
+  {id:1, n:"L'Essence Rose Damask", scent:"Hoa Hồng Tự Nhiên", c:"Hoa cỏ", u:"Hẹn hò", p10:165000, p50:680000, top:"Sương sớm, Cam Bergamot", mid:"Hoa hồng Damask, Phong lữ", base:"Xạ hương trắng, Tuyết tùng", d:"Chưng cất lạnh từ cánh hoa hồng tươi, dịu dàng và sang trọng.", img:encodeURI("tải xuống.jfif"), fb:makePlaceholder("Rose Damask","#E8A0B0")},
+  {id:2, n:"L'Essence Pomelo Zest", scent:"Vỏ Bưởi Hồng", c:"Cam chanh", u:"Đi làm", p10:145000, p50:590000, top:"Vỏ bưởi đào, Chanh vàng", mid:"Hoa bưởi, Bạc hà", base:"Cỏ hương bài, Hổ phách", d:"Thanh mát vỏ bưởi đào, phù hợp thời tiết nóng ẩm.", img:encodeURI("tải xuống (1).jfif"), fb:makePlaceholder("Pomelo Zest","#F2B84B")},
+  {id:3, n:"L'Essence Matcha Leaf", scent:"Trà Xanh Thái Nguyên", c:"Cam chanh", u:"Công sở", p10:150000, p50:620000, top:"Trà xanh non, Cam chanh", mid:"Hoa nhài, Trà Sen", base:"Xạ hương sạch, Gỗ guaiac", d:"Thanh khiết, nhẹ nhàng và dễ chịu trong văn phòng.", img:encodeURI("tải xuống (2).jfif"), fb:makePlaceholder("Matcha Leaf","#8CC67E")},
+  {id:4, n:"L'Essence Sandalwood", scent:"Gỗ Đàn Hương", c:"Gỗ ấm", u:"Tiệc tối", p10:185000, p50:790000, top:"Bạch đậu khấu, Tiêu hồng", mid:"Đàn hương, Tuyết tùng", base:"Hổ phách, Benzoin", d:"Trầm ấm, chững chạc, lưu hương 10–12 giờ.", img:encodeURI("tải xuống (3).jfif"), fb:makePlaceholder("Sandalwood","#D4AF37")},
+  {id:5, n:"L'Essence Lavender Field", scent:"Hoa Oải Hương", c:"Hoa cỏ", u:"Unisex", p10:155000, p50:640000, top:"Oải hương, Hương thảo", mid:"Xô thơm, Diên vĩ", base:"Đậu Tonka, Rêu sồi", d:"Thảo mộc thư thái, cân bằng cho cả nam và nữ.", img:encodeURI("tải xuống (4).jfif"), fb:makePlaceholder("Lavender","#B29CE8")}
 ];
-let curCat='All',cart=[],orders=[],tickets=[],promo=0,cap='',sec=9918;
 
-async function sig(d){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(d)+'|HUNGFA_V1'));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
-async function saveSec(k,d){localStorage.setItem(k,JSON.stringify({d,s:await sig(d)}));}
-async function loadSec(k,f){try{const p=JSON.parse(localStorage.getItem(k)||'null');return p&&p.s===(await sig(p.d))?p.d:f;}catch{return f;}}
-function sanCart(r){return Array.isArray(r)?r.map(x=>{const q=Math.min(20,Math.max(1,parseInt(x.qty,10)||1));if(x.key==='combo')return{key:'combo',name:'Combo 3x10ml',price:399000,qty:q};const p=sp.find(i=>i.id===+x.id);if(!p)return null;const sz=String(x.key).endsWith('-50')?50:10;return{key:`${p.id}-${sz}`,id:p.id,name:`${p.n} (${sz}ml)`,price:sz===50?p.p50:p.p10,qty:q};}).filter(Boolean):[];}
+let curCat='All', cart=[], orders=[], tickets=[], curItem=null, curSize=10, promoRate=0, curCap='', flashSec=9918;
 
-function goPage(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.p===p));}
-function setCat(c,el){curCat=c;document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderShop();}
-function card(i){return`<article class="card"><div class="p-img"><img src="${i.img}" alt="${esc(i.n)}" onerror="this.onerror=null;this.src='${i.fb}'"></div><div class="p-body"><div class="p-name">${esc(i.n)}</div><div class="p-desc">${esc(i.d)}</div><div class="p-foot"><b>${fmt(i.p10)}</b><button class="btn-gold" style="padding:6px 12px;font-size:12px" onclick="addToCart(${i.id},10)">+ 10ml</button></div></div></article>`;}
-function renderHome(){const h=document.getElementById('heroImg');h.src=sp[0].img;h.onerror=()=>{h.onerror=null;h.src=sp[0].fb;};document.getElementById('homeGrid').innerHTML=sp.map(card).join('');}
-function renderShop(){const q=(document.getElementById('kw')?.value||'').toLowerCase();const l=sp.filter(i=>(curCat==='All'||i.c===curCat)&&(!q||`${i.n} ${i.d}`.toLowerCase().includes(q)));document.getElementById('shopGrid').innerHTML=l.map(card).join('');}
-function genCaptcha(){cap=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');document.getElementById('capCode').textContent=cap;}
-function addToCart(id,sz){const p=sp.find(x=>x.id===id),k=`${id}-${sz}`,f=cart.find(x=>x.key===k);if(f)f.qty=Math.min(20,f.qty+1);else cart.push({key:k,id,name:`${p.n} (${sz}ml)`,price:sz===50?p.p50:p.p10,qty:1});saveCart();openCart();}
-function addCombo3(){const f=cart.find(x=>x.key==='combo');if(f)f.qty=Math.min(20,f.qty+1);else cart.push({key:'combo',name:'Combo 3x10ml',price:399000,qty:1});saveCart();openCart();}
-function chg(k,d){const i=cart.findIndex(x=>x.key===k);if(i<0)return;cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);saveCart();renderCart();}
-function saveCart(){cart=sanCart(cart);saveSec('hfa_cart',cart);document.getElementById('cnt').textContent=cart.reduce((s,x)=>s+x.qty,0);}
-function openCart(){genCaptcha();renderCart();document.getElementById('cartBox').style.display='flex';}
-function applyPromo(){if(!allow('pr',5,60000))return;promo=document.getElementById('promoInp').value.trim().toUpperCase()==='HUNGFA10'?0.1:0;renderCart();}
-function copyCode(){navigator.clipboard?.writeText('HUNGFA10').catch(()=>{});promo=0.1;goPage('shop');openCart();}
+async function signData(payload){
+  const enc = new TextEncoder().encode(JSON.stringify(payload) + '|HUNGFA_2026_V1');
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+async function saveSecure(key, data){ localStorage.setItem(key, JSON.stringify({data, sig: await signData(data)})); }
+async function loadSecure(key, fallback){
+  try{
+    const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+    if(!parsed || !parsed.sig) return fallback;
+    return (await signData(parsed.data)) === parsed.sig ? parsed.data : fallback;
+  } catch { return fallback; }
+}
+function sanitizeCart(raw){
+  if(!Array.isArray(raw)) return [];
+  return raw.map(r => {
+    const qty = Math.min(20, Math.max(1, parseInt(r.qty, 10) || 1));
+    if(r.key === 'combo-3x10') return {key:'combo-3x10', id:0, name:'Combo Discovery 3x10ml', price:399000, qty};
+    const p = sp.find(x => x.id === Number(r.id));
+    if(!p) return null;
+    const sz = String(r.key).endsWith('-50') ? 50 : 10;
+    return {key:`${p.id}-${sz}`, id:p.id, name:`${p.n} (${sz}ml)`, price:sz===50?p.p50:p.p10, qty};
+  }).filter(Boolean);
+}
+
+function genCaptcha(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  curCap = Array.from({length:4}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+  const el = document.getElementById('capCode');
+  if(el) el.textContent = curCap;
+}
+function toggleDrawer(o){ document.getElementById('mobileDrawer').style.display = o ? 'block' : 'none'; }
+function goPage(p){
+  document.querySelectorAll('.page-view').forEach(x => x.classList.remove('active'));
+  (document.getElementById('page-'+p) || document.getElementById('page-home')).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.p===p));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function jumpFilter(c){ curCat=c; goPage('shop'); renderShop(); }
+function setCat(c,el){ curCat=c; document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); el.classList.add('active'); renderShop(); }
+
+function cardHTML(i){
+  return `<article class="p-card"><div class="p-img" onclick="openDetail(${i.id})"><img src="${i.img}" alt="${esc(i.n)}" onerror="this.onerror=null;this.src='${i.fb}'"><span class="p-badge">${esc(i.u)}</span><span class="p-scent">${esc(i.scent)}</span></div><div class="p-body"><div class="p-cat">${esc(i.c)}</div><div class="p-name" onclick="openDetail(${i.id})">${esc(i.n)}</div><div class="p-notes">${esc(i.d)}</div><div class="p-foot"><div class="p-price">Từ ${fmt(i.p10)}</div><button class="btn-quick" onclick="addToCart(${i.id},10)">+ 10ml</button></div></div></article>`;
+}
+function renderHome(){
+  const h = document.getElementById('heroImg'); h.src = sp[0].img; h.onerror = () => { h.onerror=null; h.src=sp[0].fb; };
+  document.getElementById('homeGrid').innerHTML = sp.map(cardHTML).join('');
+}
+function renderShop(){
+  const q = (document.getElementById('kw')?.value || '').trim().toLowerCase();
+  const list = sp.filter(i => (curCat==='All' || i.c===curCat) && (!q || `${i.n} ${i.scent} ${i.c} ${i.d}`.toLowerCase().includes(q)));
+  document.getElementById('shopGrid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p style="grid-column:1/-1;text-align:center">Không có sản phẩm phù hợp.</p>';
+}
+function openDetail(id){
+  curItem = sp.find(x=>x.id===id); if(!curItem) return;
+  const img = document.getElementById('dImg'); img.src = curItem.img; img.onerror = () => { img.onerror=null; img.src=curItem.fb; };
+  document.getElementById('dCat').textContent = `${curItem.c} • ${curItem.scent}`;
+  document.getElementById('dName').textContent = curItem.n;
+  document.getElementById('dDesc').textContent = curItem.d;
+  document.getElementById('dTop').textContent = curItem.top;
+  document.getElementById('dMid').textContent = curItem.mid;
+  document.getElementById('dBase').textContent = curItem.base;
+  pick(10); document.getElementById('detailModal').style.display='flex';
+}
+function pick(sz){ curSize=sz; document.getElementById('b10').classList.toggle('active',sz===10); document.getElementById('b50').classList.toggle('active',sz===50); if(curItem) document.getElementById('dPrice').textContent=fmt(sz===50?curItem.p50:curItem.p10); }
+function addFromDetail(){ if(!curItem) return; addToCart(curItem.id,curSize); document.getElementById('detailModal').style.display='none'; }
+function addToCart(id,sz){
+  const p = sp.find(x=>x.id===id); if(!p) return;
+  const key=`${id}-${sz}`, f=cart.find(x=>x.key===key);
+  if(f) f.qty=Math.min(20,f.qty+1); else cart.push({key,id,name:`${p.n} (${sz}ml)`,price:sz===50?p.p50:p.p10,qty:1});
+  saveCart(); openCart();
+}
+function addCombo3(){
+  const f=cart.find(x=>x.key==='combo-3x10');
+  if(f) f.qty=Math.min(20,f.qty+1); else cart.push({key:'combo-3x10',id:0,name:'Combo Discovery 3x10ml',price:399000,qty:1});
+  saveCart(); openCart();
+}
+function changeQty(key,d){ const i=cart.findIndex(x=>x.key===key); if(i===-1) return; cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); saveCart(); renderCart(); }
+function saveCart(){ cart=sanitizeCart(cart); saveSecure('hungfa_cart_sec',cart); document.getElementById('cnt').textContent=cart.reduce((s,x)=>s+x.qty,0); }
+function openCart(){ cart=sanitizeCart(cart); genCaptcha(); renderCart(); document.getElementById('cartBox').style.display='flex'; }
+function applyPromo(){
+  const m=document.getElementById('promoMsg');
+  if(!checkRate('promo',5,60000)){ m.textContent='Thử lại sau 60s.'; return; }
+  promoRate = document.getElementById('promoInp').value.trim().toUpperCase()==='HUNGFA10' ? 0.1 : 0;
+  m.textContent = promoRate ? 'Đã áp dụng HUNGFA10 (-10%).' : 'Mã không hợp lệ.';
+  renderCart();
+}
 function renderCart(){
-  document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`<div class="row"><span><b>${esc(x.name)}</b> (${fmt(x.price)})</span><div><button class="qbtn" type="button" onclick="chg('${esc(x.key)}',-1)">-</button> ${x.qty} <button class="qbtn" type="button" onclick="chg('${esc(x.key)}',1)">+</button></div></div>`).join(''):'<p style="color:var(--muted)">Giỏ trống.</p>';
-  const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),disc=Math.round(sub*promo),after=sub-disc,ship=(sub===0||after>=500000)?0:30000;
-  document.getElementById('sub').textContent=fmt(sub);document.getElementById('disc').textContent='-'+fmt(disc);document.getElementById('ship').textContent=ship?fmt(ship):'Miễn phí';document.getElementById('tot').textContent=fmt(after+ship);
+  const box=document.getElementById('cartItems');
+  box.innerHTML = cart.length ? cart.map(x=>`<div class="cart-row"><div><b>${esc(x.name)}</b><div style="font-size:12px;color:var(--muted)">${fmt(x.price)}</div></div><div class="qty-box"><button class="qty-btn" type="button" onclick="changeQty('${esc(x.key)}',-1)">-</button><span>${x.qty}</span><button class="qty-btn" type="button" onclick="changeQty('${esc(x.key)}',1)">+</button></div></div>`).join('') : '<p style="color:var(--muted)">Giỏ trống.</p>';
+  const sub=cart.reduce((s,x)=>s+x.price*x.qty,0), disc=Math.round(sub*promoRate), after=sub-disc, ship=(sub===0||after>=500000)?0:30000;
+  document.getElementById('subTotal').textContent=fmt(sub);
+  document.getElementById('discVal').textContent='-'+fmt(disc);
+  document.getElementById('shipVal').textContent=ship===0?'Miễn phí':fmt(ship);
+  document.getElementById('total').textContent=fmt(after+ship);
 }
-async function sendWebhook(payload){
-  if(!WEBHOOK_URL)return false;
-  const r=await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-  return r.ok;
+
+async function dispatchPayload(payload){
+  if(!WEBHOOK_URL) return false;
+  const res = await fetch(WEBHOOK_URL, {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)
+  });
+  return res.ok;
 }
-function mailFallback(sub,body){window.open(`mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`,'_blank');}
+function mailtoFallback(subject, body){
+  window.open(`mailto:${encodeURIComponent(ADMIN_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank');
+}
 
 async function datHang(e){
-  e.preventDefault();if(document.getElementById('hp_o').value||!allow('ord',2,30000)||!cart.length)return;
-  if(document.getElementById('capInp').value.trim().toUpperCase()!==cap){genCaptcha();return alert('Sai mã xác nhận.');}
-  const phone=document.getElementById('sdt').value.trim();if(!isPhone(phone))return alert('SĐT chưa đúng.');
+  e.preventDefault();
+  if(document.getElementById('hp_order')?.value || !checkRate('order',2,30000) || !cart.length) return;
+  if(document.getElementById('capInp').value.trim().toUpperCase()!==curCap){ genCaptcha(); return alert('Sai mã xác nhận.'); }
+  const name=document.getElementById('ten').value.trim(), phone=document.getElementById('sdt').value.trim(), addr=document.getElementById('dc').value.trim();
+  if(!isValidVNPhone(phone)) return alert('SĐT Việt Nam chưa đúng.');
+  if(addr.length<8) return alert('Nhập địa chỉ chi tiết hơn.');
+
+  cart=sanitizeCart(cart);
   const code='HFA-'+Math.floor(100000+Math.random()*900000);
-  const order={kind:'order',code,status:'Mới đặt',name:document.getElementById('ten').value.trim(),phone,addr:document.getElementById('dc').value.trim(),promo:promo?'HUNGFA10':'',total:document.getElementById('tot').textContent,items:cart.map(x=>`${x.name} x${x.qty}`)};
-  orders.unshift(order);await saveSec('hfa_ord',orders);
-  const ok=await sendWebhook(order);
-  cart=[];promo=0;saveCart();document.getElementById('cartBox').style.display='none';e.target.reset();
-  if(ok)alert(`Đã gửi đơn ${code} về Sheet & ${ADMIN_EMAIL}.`);
-  else{alert(`Đã lưu ${code}. Mở mail tới ${ADMIN_EMAIL}.`);mailFallback(`Đơn ${code}`,JSON.stringify(order,null,2));}
+  const order={
+    kind:'order', code, status:'Mới đặt (chờ xác nhận)',
+    name, phone, addr,
+    promo: promoRate ? 'HUNGFA10' : '',
+    total: document.getElementById('total').textContent,
+    items: cart.map(x=>`${x.name} x${x.qty}`),
+    createdAt: new Date().toLocaleString('vi-VN')
+  };
+  orders.unshift(order); await saveSecure('hungfa_orders_sec', orders);
+  const synced = await dispatchPayload(order);
+  cart=[]; promoRate=0; saveCart();
+  document.getElementById('cartBox').style.display='none'; e.target.reset(); genCaptcha();
+  if(synced) alert(`Đã gửi đơn ${code} về Sheet & ${ADMIN_EMAIL}.`);
+  else { alert(`Đã lưu ${code}. Mở mail tới ${ADMIN_EMAIL}.`); mailtoFallback(`[L'ESSENCE] Đơn ${code}`, JSON.stringify(order, null, 2)); }
 }
+
 async function sendTicket(e){
-  e.preventDefault();if(document.getElementById('hp_t').value||!allow('tck',2,30000))return;
+  e.preventDefault();
+  if(document.getElementById('hp_contact')?.value || !checkRate('ticket',2,30000)) return;
   const code='TCK-'+Math.floor(100000+Math.random()*900000);
-  const t={kind:'ticket',code,status:'Mới tạo',type:document.getElementById('tType').value,orderCode:document.getElementById('tOrder').value.trim().toUpperCase(),name:document.getElementById('tName').value.trim(),phone:document.getElementById('tPhone').value.trim(),message:document.getElementById('tMsg').value.trim()};
-  tickets.unshift(t);await saveSec('hfa_tck',tickets);
-  const ok=await sendWebhook(t);e.target.reset();
-  document.getElementById('tNotice').innerHTML=`Mã phiếu: <b>${esc(code)}</b> (${ok?'Đã gửi Sheet & mail':'Mở mail thủ công'}).`;
-  if(!ok)mailFallback(`Phiếu ${code}`,JSON.stringify(t,null,2));
+  const ticket={
+    kind:'ticket', code, status:'Mới tạo',
+    type: document.getElementById('tType').value,
+    orderCode: document.getElementById('tOrder').value.trim().toUpperCase(),
+    name: document.getElementById('tName').value.trim(),
+    phone: document.getElementById('tPhone').value.trim(),
+    message: document.getElementById('tMsg').value.trim(),
+    createdAt: new Date().toLocaleString('vi-VN')
+  };
+  tickets.unshift(ticket); await saveSecure('hungfa_tickets_sec', tickets);
+  const synced = await dispatchPayload(ticket);
+  e.target.reset();
+  document.getElementById('ticketNotice').innerHTML = synced
+    ? `Đã tạo phiếu <b>${esc(code)}</b> và gửi tới <b>${esc(ADMIN_EMAIL)}</b>.`
+    : `Đã lưu phiếu <b>${esc(code)}</b>. Đang mở mail tới <b>${esc(ADMIN_EMAIL)}</b>.`;
+  if(!synced) mailtoFallback(`[L'ESSENCE] Phiếu ${code}`, JSON.stringify(ticket, null, 2));
 }
-function openTrack(){document.getElementById('tCode').value=orders[0]?.code||tickets[0]?.code||'';document.getElementById('trackModal').style.display='flex';if(document.getElementById('tCode').value)doTrack();}
+
+function openTrack(){
+  const latest = orders[0]?.code || tickets[0]?.code || '';
+  document.getElementById('trackCode').value = latest;
+  document.getElementById('trackModal').style.display='flex';
+  if(latest) doTrack();
+}
 function doTrack(){
-  if(!allow('tr',6,60000))return;
-  const c=document.getElementById('tCode').value.trim().toUpperCase();
-  const o=orders.find(x=>x.code===c),t=tickets.find(x=>x.code===c);
-  document.getElementById('tRes').innerHTML=o?`<b>Đơn ${esc(o.code)}</b> • ${esc(o.status)} • ${esc(o.total)}`:t?`<b>Phiếu ${esc(t.code)}</b> • ${esc(t.type)} • ${esc(t.message)}`:'Không tìm thấy.';
+  const res=document.getElementById('trackResult');
+  if(!checkRate('track',6,60000)){ res.innerHTML='<p style="color:#B02A37">Thử lại sau 60s.</p>'; return; }
+  const code=document.getElementById('trackCode').value.trim().toUpperCase();
+  const o=orders.find(x=>x.code===code), t=tickets.find(x=>x.code===code);
+  if(o) res.innerHTML=`<div style="background:var(--cream);padding:12px;border-radius:10px"><b>Đơn ${esc(o.code)}</b> • ${esc(o.status)}<br>Khách: ${esc(o.name)} (${esc(o.phone)})<br>Tổng: ${esc(o.total)}</div>`;
+  else if(t) res.innerHTML=`<div style="background:var(--cream);padding:12px;border-radius:10px"><b>Phiếu ${esc(t.code)}</b> • ${esc(t.status)}<br>Loại: ${esc(t.type)} | Đơn: ${esc(t.orderCode||'—')}<br>${esc(t.message)}</div>`;
+  else res.innerHTML=`<p style="color:#B02A37">Không tìm thấy mã <b>${esc(code)}</b>.</p>`;
 }
-setInterval(()=>{sec=sec>0?sec-1:9918;const p=n=>String(n).padStart(2,'0');document.getElementById('cdH').textContent=p(Math.floor(sec/3600));document.getElementById('cdM').textContent=p(Math.floor((sec%3600)/60));document.getElementById('cdS').textContent=p(sec%60);},1000);
-renderHome();renderShop();genCaptcha();
-(async()=>{cart=sanCart(await loadSec('hfa_cart',[]));orders=await loadSec('hfa_ord',[]);tickets=await loadSec('hfa_tck',[]);saveCart();})();
+
+function showQuizResult(id){
+  const p=sp.find(x=>x.id===id);
+  if(p) document.getElementById('quizRes').innerHTML=`<div style="background:var(--cream);border:1px solid var(--gold);border-radius:12px;padding:14px"><b>${esc(p.n)}</b><p style="font-size:13px;margin:6px 0">${esc(p.d)}</p><button class="btn-gold" onclick="addToCart(${p.id},10)">Thêm 10ml (${fmt(p.p10)})</button></div>`;
+}
+function closePromo(){ document.getElementById('promoPopup').style.display='none'; }
+function copyCodeAndShop(){ navigator.clipboard?.writeText('HUNGFA10').catch(()=>{}); document.getElementById('promoInp').value='HUNGFA10'; applyPromo(); closePromo(); goPage('shop'); }
+function toggleFloatAd(s){ document.getElementById('floatAdCard').style.display=s?'block':'none'; document.getElementById('floatAdReopen').style.display=s?'none':'flex'; }
+
+setInterval(()=>{
+  flashSec = flashSec>0 ? flashSec-1 : 9918;
+  const p=n=>String(n).padStart(2,'0');
+  document.getElementById('cdH').textContent=p(Math.floor(flashSec/3600));
+  document.getElementById('cdM').textContent=p(Math.floor((flashSec%3600)/60));
+  document.getElementById('cdS').textContent=p(flashSec%60);
+},1000);
+
+const proofs=["Minh Anh vừa đặt Combo 3x10ml","Hoàng Nam vừa chốt Sandalwood 50ml","Thảo Vy dùng mã HUNGFA10"];
+let pi=0;
+setInterval(()=>{ const t=document.getElementById('socialToast'); t.textContent='✨ '+proofs[pi++%proofs.length]; t.style.display='block'; setTimeout(()=>t.style.display='none',4000); },9000);
+
+renderHome(); renderShop(); genCaptcha();
+if(!sessionStorage.getItem('hfa_pop')){ setTimeout(()=>{ document.getElementById('promoPopup').style.display='flex'; sessionStorage.setItem('hfa_pop','1'); },2800); }
+(async()=>{
+  cart=sanitizeCart(await loadSec('hungfa_cart_sec',[]));
+  orders=await loadSec('hungfa_orders_sec',[]);
+  tickets=await loadSec('hungfa_tickets_sec',[]);
+  saveCart();
+})();
 </script>
 </body>
 </html>
